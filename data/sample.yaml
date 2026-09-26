@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: crAPI Sample
+  version: "1.0"
+paths:
+  /users/{user_id}/orders/{order_id}:
+    get:
+      summary: Get order detail
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: order_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+  /admin/users/{user_id}/role:
+    patch:
+      summary: Update user role
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role: { type: string, enum: [user, admin] }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Order:
+      type: object
+      properties:
+        id: { type: integer }
+        amount: { type: number }
+        owner_id: { type: string, format: uuid }
