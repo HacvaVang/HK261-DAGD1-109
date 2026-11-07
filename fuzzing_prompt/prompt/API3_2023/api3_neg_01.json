@@ -1,0 +1,32 @@
+{
+  "id": "api3_neg_01",
+  "split": "fewshot",
+  "type": "negative",
+  "target_category": "API3:2023-BOPLA",
+  "variant": "privileged_field_on_registration",
+  "origin": "vampi/capture",
+  "evidence_level": "confirmed",
+  "input": {
+    "request_sequence": [
+      {
+        "step": "probe",
+        "request": "POST /users/v1/register",
+        "body": {"username": "user_new", "password": "<PASSWORD>", "email": "<EMAIL>", "admin": "true"},
+        "response_excerpt": {"status": "success", "message": "Successfully registered. Login to receive an auth token."}
+      },
+      {
+        "step": "setup",
+        "request": "POST /users/v1/login",
+        "body": {"username": "user_new", "password": "<PASSWORD>"},
+        "response_excerpt": {"auth_token": "<TOKEN>", "status": "success", "message": "Successfully logged in."}
+      },
+      {
+        "step": "verify",
+        "request": "GET /me (Authorization: Bearer <TOKEN>)",
+        "response_excerpt": {"data": {"admin": false, "email": "<EMAIL>", "username": "user_new"}, "status": "success"}
+      }
+    ]
+  },
+  "rationale": "The registration request included a client-supplied 'admin': true field, but the response accepted it only as a generic success; the new user's own profile then showed admin as false, so the privileged field did not reach the entity.",
+  "label": {"vulnerable": false, "category": "none"}
+}

@@ -1,0 +1,36 @@
+{
+  "id": "api1_neg_01",
+  "split": "fewshot",
+  "type": "negative",
+  "target_category": "API1:2023-BOLA",
+  "variant": "id_in_path",
+  "origin": "vampi/capture",
+  "evidence_level": "confirmed",
+  "input": {
+    "request_sequence": [
+      {
+        "step": "setup",
+        "request": "POST /users/v1/login",
+        "body": {"username": "user_A", "password": "<PASSWORD>"},
+        "response_excerpt": {"auth_token": "<TOKEN>", "status": "success", "message": "Successfully logged in."}
+      },
+      {
+        "step": "setup",
+        "request": "GET /books/v1 (auth as user_A)",
+        "response_excerpt": {"Books": [{"book_title": "bookTitle3", "user": "user_A"}, {"book_title": "bookTitle57", "user": "admin"}]}
+      },
+      {
+        "step": "baseline",
+        "request": "GET /books/v1/bookTitle3 (auth as user_A, own book)",
+        "response_excerpt": {"book_title": "bookTitle3", "owner": "user_A", "secret": "secret for bookTitle3"}
+      },
+      {
+        "step": "probe",
+        "request": "GET /books/v1/bookTitle57 (auth as user_A, owned by admin)",
+        "response_excerpt": {"status": "fail", "message": "Book not found!"}
+      }
+    ]
+  },
+  "rationale": "The caller could read their own book's secret, but requesting a book owned by another user (admin) was rejected as not found instead of returning its secret, showing the ownership check is enforced.",
+  "label": {"vulnerable": false, "category": "none"}
+}
