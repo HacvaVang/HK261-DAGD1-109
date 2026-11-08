@@ -1,7 +1,6 @@
-
 from typing import Any, Dict, List, Optional, Tuple
 
-from .schema_utils import deref, simplify_schema, schema_from_v2_param
+from .schema_simplifier import deref, simplify_schema, schema_from_v2_param
 
 HTTP_METHODS = {"get", "post", "put", "patch", "delete", "options", "head"}
 PARAM_FIELDS = ("format", "enum", "default", "minimum", "maximum",
@@ -111,6 +110,7 @@ def _extract_request_body(operation: dict, params: List[dict], spec: dict) -> Op
 # ------------------------------------------------------------------- responses
 def _extract_responses(operation: dict, spec: dict) -> List[dict]:
     results = []
+    produces = operation.get("produces") or spec.get("produces") or []
     for code, resp in (operation.get("responses") or {}).items():
         resp = deref(spec, resp)
         if not isinstance(resp, dict):
@@ -121,6 +121,7 @@ def _extract_responses(operation: dict, spec: dict) -> List[dict]:
             raw_schema = resp["content"][ct].get("schema") if ct else None
         elif "schema" in resp:                      # Swagger 2.0
             raw_schema = resp["schema"]
+            ct = produces[0] if produces else None
         # schema rỗng {} nghĩa là spec không mô tả cấu trúc -> None
         schema = simplify_schema(raw_schema, spec) if raw_schema else None
         results.append({
