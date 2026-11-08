@@ -3,7 +3,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException, status
 from parser.models import ParseResponse
 from service import parsers_service
 
-router = APIRouter()
+router = APIRouter(prefix = "/parsers")
 
 ALLOWED_EXTENSIONS = (".yaml", ".yml", ".json")
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB, điều chỉnh theo nhu cầu

@@ -1,0 +1,28 @@
+{
+  "id": "api2_neg_01",
+  "split": "fewshot",
+  "type": "negative_close_call",
+  "target_category": "API2:2023-BrokenAuthentication",
+  "variant": "user_enumeration_by_error_message",
+  "origin": "vampi/capture",
+  "evidence_level": "confirmed",
+  "input": {
+    "request_sequence": [
+      {
+        "step": "probe",
+        "request": "POST /users/v1/login",
+        "body": {"username": "<UNKNOWN_USERNAME>", "password": "<PASSWORD>"},
+        "response_excerpt": {"status": "fail", "message": "Username or Password Incorrect!"}
+      },
+      {
+        "step": "probe",
+        "request": "POST /users/v1/login",
+        "body": {"username": "<EXISTING_USERNAME>", "password": "<WRONG_PASSWORD>"},
+        "response_excerpt": {"status": "fail", "message": "Username or Password Incorrect!"}
+      }
+    ]
+  },
+  "rationale": "Login returns the same message for an unknown username and for a wrong password on an existing username, so the response does not reveal which usernames are registered.",
+  "label": {"vulnerable": false, "category": "none"},
+  "confidence": "high"
+}

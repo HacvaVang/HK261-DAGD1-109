@@ -1,0 +1,26 @@
+{
+  "id": "api5_neg_01",
+  "split": "fewshot",
+  "type": "negative",
+  "target_category": "API5:2023-BFLA",
+  "variant": "admin_only_delete_enforced",
+  "origin": "vampi/capture",
+  "evidence_level": "confirmed",
+  "input": {
+    "request_sequence": [
+      {
+        "step": "setup",
+        "request": "POST /users/v1/login",
+        "body": {"username": "user_A", "password": "<PASSWORD>"},
+        "response_excerpt": {"auth_token": "<TOKEN>", "status": "success", "message": "Successfully logged in."}
+      },
+      {
+        "step": "probe",
+        "request": "DELETE /users/v1/user_B (Authorization: Bearer <TOKEN>, auth as user_A, non-admin)",
+        "response_excerpt": {"status": "fail", "message": "Only Admins may delete users!"}
+      }
+    ]
+  },
+  "rationale": "A non-admin user authenticated with a valid token attempted to delete another user's account, and the server rejected it specifically because the caller is not an admin, showing the role check is enforced server-side.",
+  "label": {"vulnerable": false, "category": "none"}
+}

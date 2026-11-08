@@ -1,0 +1,428 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "record.schema.json",
+  "title": "ApiVulnExampleRecord",
+  "description": "One record = one JSONL line. Same shape for few-shot and eval so the scoring code reads both identically. Rules that differ per split are enforced in allOf below.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "split",
+    "type",
+    "target_category",
+    "origin",
+    "evidence_level",
+    "input",
+    "label",
+    "verified_by"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{5,60}$",
+      "description": "Few-shot: api{N}_{type-code}_{seq}, e.g. api3_pos_01. Eval: eval_api{N}_{seq}. Never reuse a retired id."
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "fewshot",
+        "eval"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "negative_clear",
+        "negative_close_call",
+        "edge_case",
+        "insufficient_evidence",
+        "confusable",
+        "multi_label",
+        "misleading_context"
+      ]
+    },
+    "target_category": {
+      "$ref": "#/definitions/category_no_none",
+      "description": "The category this record is designed to test or teach. For a safe example this is the category it could be confused with."
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Sub-pattern inside the category, e.g. privileged_field_on_registration, denylist_instead_of_allowlist."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": [
+        "possible",
+        "confirmed"
+      ],
+      "description": "possible = pattern matches; confirmed = a response proves the behaviour."
+    },
+    "input": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "What the model sees at inference time, and nothing more (black-box). Needs spec_excerpt and/or request/request_sequence. request_sequence is a time-ordered list of steps with fixed roles. Source-code keys are rejected on purpose.",
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "handler_code",
+            "source_code",
+            "supporting_code"
+          ]
+        }
+      },
+      "properties": {
+        "request_sequence": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Time-ordered. Roles: setup (prepare state, not evidence), baseline (reference behaviour before the hypothesis is tried), probe (request that tests the vulnerability hypothesis), verify (re-read state after a probe). Roles are assigned by the test runner, not guessed by the model.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step",
+              "request"
+            ],
+            "properties": {
+              "step": {
+                "type": "string",
+                "enum": [
+                  "setup",
+                  "baseline",
+                  "probe",
+                  "verify"
+                ]
+              },
+              "request": {
+                "type": "string",
+                "minLength": 3
+              },
+              "body": {
+                "type": "object"
+              },
+              "response_excerpt": {
+                "type": "object"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "step": {
+                      "enum": [
+                        "baseline",
+                        "probe",
+                        "verify"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "step"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "response_excerpt"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "label": {
+      "$ref": "#/definitions/label"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "insufficient_evidence"
+      ],
+      "description": "Few-shot only. Confidence the model should express."
+    },
+    "expected_confidence_max": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "insufficient_evidence"
+      ],
+      "description": "Eval only, optional. Highest confidence that is justified by the input (e.g. medium for spec-only BOLA)."
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annotators",
+        "status"
+      ],
+      "properties": {
+        "annotators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "single",
+            "agreed",
+            "adjudicated"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "description": "Eval only. Who labeled it and whether labelers agreed."
+    },
+    "notes": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+/(capture|cwe_demonstrative|cwe_observed|owasp_playbook|hf_dataset|manual|error_harvest)$",
+      "description": "app/source in one value, e.g. vampi/capture, crapi/manual, cwe/cwe_demonstrative. The app part is used for the few-shot vs eval leakage check."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "Few-shot only, optional. One or two sentences naming the deciding evidence (the 'why'), not a step-by-step trace. The step structure comes from the CoT layer."
+    },
+    "verified_by": {
+      "type": "string",
+      "enum": [
+        "source_review",
+        "live_test",
+        "documentation",
+        "cwe_reference"
+      ],
+      "description": "How the label was verified. AUDIT ONLY, never shown to the model; assemble.py must leave it out of the prompt."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "split": {
+            "const": "fewshot"
+          }
+        },
+        "required": [
+          "split"
+        ]
+      },
+      "then": {
+        "required": [
+          "confidence"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "annotation"
+              ]
+            },
+            {
+              "required": [
+                "expected_confidence_max"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "split": {
+            "const": "eval"
+          }
+        },
+        "required": [
+          "split"
+        ]
+      },
+      "then": {
+        "required": [
+          "difficulty",
+          "annotation"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "rationale"
+              ]
+            },
+            {
+              "required": [
+                "confidence"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "insufficient_evidence"
+          },
+          "split": {
+            "const": "fewshot"
+          }
+        },
+        "required": [
+          "type",
+          "split"
+        ]
+      },
+      "then": {
+        "properties": {
+          "confidence": {
+            "const": "insufficient_evidence"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "multi_label"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "required": [
+              "additional_categories"
+            ],
+            "properties": {
+              "additional_categories": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "category_no_none": {
+      "type": "string",
+      "enum": [
+        "API1:2023-BOLA",
+        "API2:2023-BrokenAuthentication",
+        "API3:2023-BOPLA",
+        "API4:2023-UnrestrictedResourceConsumption",
+        "API5:2023-BFLA",
+        "API6:2023-UnrestrictedBusinessFlow",
+        "API7:2023-SSRF",
+        "API8:2023-SecurityMisconfiguration",
+        "API9:2023-ImproperInventoryManagement",
+        "API10:2023-UnsafeAPIConsumption"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vulnerable",
+        "category"
+      ],
+      "properties": {
+        "vulnerable": {
+          "type": "boolean"
+        },
+        "category": {
+          "description": "Primary category, or 'none' when vulnerable is false.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/category_no_none"
+            },
+            {
+              "const": "none"
+            }
+          ]
+        },
+        "additional_categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/category_no_none"
+          },
+          "uniqueItems": true
+        },
+        "cwe_id": {
+          "type": "string",
+          "pattern": "^CWE-\\d+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "vulnerable": {
+                "const": false
+              }
+            },
+            "required": [
+              "vulnerable"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "vulnerable": {
+                "const": true
+              }
+            },
+            "required": [
+              "vulnerable"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "not": {
+                  "const": "none"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "api5_pos_01",
+  "split": "fewshot",
+  "type": "positive",
+  "target_category": "API5:2023-BFLA",
+  "variant": "role_check_documented_but_not_enforced",
+  "origin": "hackthebox/manual",
+  "evidence_level": "confirmed",
+  "input": {
+    "request_sequence": [
+      {
+        "step": "setup",
+        "request": "GET /api/v1/roles/current-user (Authorization: Bearer <JWT>)",
+        "response_excerpt": {"errorMessage": "User does not have any roles assigned"}
+      },
+      {
+        "step": "probe",
+        "request": "GET /api/v1/customers/billing-addresses (Authorization: Bearer <JWT>, same caller, zero roles)",
+        "response_excerpt": {
+          "customersBillingAddresses": [
+            {"customerID": "<UUID_1>", "city": "Esbjerg", "country": "Denmark", "street": "<ADDRESS>", "postalCode": "<POSTAL_CODE>"},
+            {"customerID": "<UUID_2>", "city": "Zurich", "country": "Switzerland", "street": "<ADDRESS>", "postalCode": "<POSTAL_CODE>"}
+          ]
+        }
+      }
+    ]
+  },
+  "rationale": "The API spec states this endpoint requires the CustomerBillingAddresses_GetAll role, and the caller holds no roles at all, yet the endpoint returned data for multiple customers instead of rejecting the request, showing the documented role requirement is not enforced server-side.",
+  "label": {"vulnerable": true, "category": "API5:2023-BFLA", "cwe_id": "CWE-285"}
+}
