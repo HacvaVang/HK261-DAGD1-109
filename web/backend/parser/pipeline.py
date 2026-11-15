@@ -1,6 +1,6 @@
-
 from .loader import load_spec, detect_spec_version, SpecLoadError
 from .extractors.endpoint_extractor import extract_endpoints
+from .graph.dependency_graph import build_dependency_graph, attach_depends_on
 from .models import ParseResultModel, EndpointModel
 
 
@@ -16,11 +16,17 @@ def run(content: bytes, filename: str = "spec.yaml") -> ParseResultModel:
     title = spec.get("info", {}).get("title")
 
     raw_endpoints = extract_endpoints(spec)
+
+    # Dependency Graph: gắn endpoint_id + depends_on vào từng endpoint
+    graph = build_dependency_graph(raw_endpoints)
+    raw_endpoints = attach_depends_on(raw_endpoints, graph)
+
     endpoints = [EndpointModel(**e) for e in raw_endpoints]
 
     return ParseResultModel(
         spec_version=version,
         title=title,
         endpoint_count=len(endpoints),
+        dependency_stats=graph["stats"],
         endpoints=endpoints,
     )

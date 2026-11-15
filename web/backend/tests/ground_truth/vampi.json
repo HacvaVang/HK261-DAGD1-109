@@ -1,0 +1,54 @@
+{
+ "app": "vAmPI",
+ "spec": "specs/vampi-openapi3.yml",
+ "nonauth": [
+  {
+   "consumer": "GET /users/v1/{username}",
+   "param": "username",
+   "accepted_producers": [
+    "GET /users/v1",
+    "GET /users/v1/_debug",
+    "GET /me"
+   ]
+  },
+  {
+   "consumer": "DELETE /users/v1/{username}",
+   "param": "username",
+   "accepted_producers": [
+    "GET /users/v1",
+    "GET /users/v1/_debug",
+    "GET /me"
+   ]
+  },
+  {
+   "consumer": "PUT /users/v1/{username}/email",
+   "param": "username",
+   "accepted_producers": [
+    "GET /users/v1",
+    "GET /users/v1/_debug",
+    "GET /me"
+   ]
+  },
+  {
+   "consumer": "PUT /users/v1/{username}/password",
+   "param": "username",
+   "accepted_producers": [
+    "GET /users/v1",
+    "GET /users/v1/_debug",
+    "GET /me"
+   ]
+  },
+  {
+   "consumer": "GET /books/v1/{book_title}",
+   "param": "book_title",
+   "accepted_producers": [
+    "GET /books/v1"
+   ]
+  }
+ ],
+ "auth": {
+  "producers": [
+   "POST /users/v1/login"
+  ]
+ }
+}
