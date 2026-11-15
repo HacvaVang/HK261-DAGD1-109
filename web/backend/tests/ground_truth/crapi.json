@@ -1,0 +1,158 @@
+{
+ "app": "crAPI",
+ "spec": "specs/crapi-openapi-spec.json",
+ "nonauth": [
+  {
+   "consumer": "GET /identity/api/v2/vehicle/{vehicleId}/location",
+   "param": "vehicleId",
+   "accepted_producers": [
+    "GET /identity/api/v2/vehicle/vehicles",
+    "POST /community/api/v2/community/posts",
+    "GET /community/api/v2/community/posts/{postId}",
+    "GET /community/api/v2/community/posts/recent"
+   ]
+  },
+  {
+   "consumer": "GET /workshop/api/shop/orders/{order_id}",
+   "param": "order_id",
+   "accepted_producers": [
+    "POST /workshop/api/shop/orders",
+    "GET /workshop/api/shop/orders/all"
+   ]
+  },
+  {
+   "consumer": "PUT /workshop/api/shop/orders/{order_id}",
+   "param": "order_id",
+   "accepted_producers": [
+    "POST /workshop/api/shop/orders",
+    "GET /workshop/api/shop/orders/all"
+   ]
+  },
+  {
+   "consumer": "POST /workshop/api/shop/orders/return_order",
+   "param": "order_id",
+   "accepted_producers": [
+    "POST /workshop/api/shop/orders",
+    "GET /workshop/api/shop/orders/all"
+   ]
+  },
+  {
+   "consumer": "POST /workshop/api/shop/orders",
+   "param": "product_id",
+   "accepted_producers": [
+    "GET /workshop/api/shop/products",
+    "POST /workshop/api/shop/products"
+   ]
+  },
+  {
+   "consumer": "PUT /workshop/api/shop/orders/{order_id}",
+   "param": "product_id",
+   "accepted_producers": [
+    "GET /workshop/api/shop/products",
+    "POST /workshop/api/shop/products"
+   ]
+  },
+  {
+   "consumer": "GET /identity/api/v2/user/videos/{video_id}",
+   "param": "video_id",
+   "accepted_producers": [
+    "POST /identity/api/v2/user/videos",
+    "GET /identity/api/v2/user/dashboard"
+   ]
+  },
+  {
+   "consumer": "PUT /identity/api/v2/user/videos/{video_id}",
+   "param": "video_id",
+   "accepted_producers": [
+    "POST /identity/api/v2/user/videos",
+    "GET /identity/api/v2/user/dashboard"
+   ]
+  },
+  {
+   "consumer": "DELETE /identity/api/v2/user/videos/{video_id}",
+   "param": "video_id",
+   "accepted_producers": [
+    "POST /identity/api/v2/user/videos",
+    "GET /identity/api/v2/user/dashboard"
+   ]
+  },
+  {
+   "consumer": "DELETE /identity/api/v2/admin/videos/{video_id}",
+   "param": "video_id",
+   "accepted_producers": [
+    "POST /identity/api/v2/user/videos",
+    "GET /identity/api/v2/user/dashboard"
+   ]
+  },
+  {
+   "consumer": "GET /identity/api/v2/user/videos/convert_video",
+   "param": "video_id",
+   "accepted_producers": [
+    "POST /identity/api/v2/user/videos",
+    "GET /identity/api/v2/user/dashboard"
+   ]
+  },
+  {
+   "consumer": "GET /community/api/v2/community/posts/{postId}",
+   "param": "postId",
+   "accepted_producers": [
+    "POST /community/api/v2/community/posts",
+    "GET /community/api/v2/community/posts/recent"
+   ]
+  },
+  {
+   "consumer": "POST /community/api/v2/community/posts/{postId}/comment",
+   "param": "postId",
+   "accepted_producers": [
+    "POST /community/api/v2/community/posts",
+    "GET /community/api/v2/community/posts/recent"
+   ]
+  },
+  {
+   "consumer": "GET /workshop/api/mechanic/mechanic_report",
+   "param": "report_id",
+   "accepted_producers": [
+    "GET /workshop/api/mechanic/receive_report",
+    "GET /workshop/api/mechanic/service_requests"
+   ]
+  },
+  {
+   "consumer": "POST /workshop/api/merchant/contact_mechanic",
+   "param": "vin",
+   "accepted_producers": [
+    "GET /identity/api/v2/vehicle/vehicles",
+    "GET /workshop/api/mechanic/mechanic_report"
+   ]
+  },
+  {
+   "consumer": "GET /workshop/api/mechanic/receive_report",
+   "param": "vin",
+   "accepted_producers": [
+    "GET /identity/api/v2/vehicle/vehicles",
+    "GET /workshop/api/mechanic/mechanic_report"
+   ]
+  },
+  {
+   "consumer": "POST /workshop/api/merchant/contact_mechanic",
+   "param": "mechanic_code",
+   "accepted_producers": [
+    "GET /workshop/api/mechanic/",
+    "GET /workshop/api/mechanic/mechanic_report"
+   ]
+  },
+  {
+   "consumer": "GET /workshop/api/mechanic/receive_report",
+   "param": "mechanic_code",
+   "accepted_producers": [
+    "GET /workshop/api/mechanic/",
+    "GET /workshop/api/mechanic/mechanic_report"
+   ]
+  }
+ ],
+ "auth": {
+  "producers": [
+   "POST /identity/api/auth/login",
+   "POST /identity/api/auth/v2.7/user/login-with-token"
+  ]
+ }
+}

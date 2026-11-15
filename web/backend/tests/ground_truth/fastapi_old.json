@@ -1,0 +1,102 @@
+{
+ "app": "FastAPI-old",
+ "spec": "(d\u1ef1ng t\u1eeb spec c\u0169)",
+ "nonauth": [
+  {
+   "consumer": "GET /api/tenants/{tenant}/entities/lists",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/entities/types/{type}/values/{value}",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "POST /api/tenants/{tenant}/enrichments/types/{type}/values/{value}",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "POST /api/tenants/{tenant}/graphs/ingest",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "POST /api/tenants/{tenant}/graphs/ingest/batch",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/graphs/get-types",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/graphs/filter-relationships",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/graphs/clusters",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/graphs/clusters/types/{type}",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/graphs/entities/types/{type}/values/{value}",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/graphs/path/types/{type}/values/{value}/dest-types/{dest_type}/dest-values/{dest_value}",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/logs/audit-logs",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  },
+  {
+   "consumer": "GET /api/tenants/{tenant}/logs/events/{event_id}",
+   "param": "tenant",
+   "accepted_producers": [
+    "GET /api/tenants"
+   ]
+  }
+ ],
+ "auth": {
+  "producers": [
+   "POST /api/auth/login"
+  ]
+ }
+}

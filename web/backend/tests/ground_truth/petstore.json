@@ -1,0 +1,92 @@
+{
+ "app": "Petstore (kiểm thử mù)",
+ "spec": "specs/petstore3.yaml",
+ "nonauth": [
+  {
+   "consumer": "GET /pet/{petId}",
+   "param": "petId",
+   "accepted_producers": [
+    "POST /pet",
+    "GET /pet/findByStatus",
+    "GET /pet/findByTags"
+   ]
+  },
+  {
+   "consumer": "POST /pet/{petId}",
+   "param": "petId",
+   "accepted_producers": [
+    "POST /pet",
+    "GET /pet/findByStatus",
+    "GET /pet/findByTags"
+   ]
+  },
+  {
+   "consumer": "DELETE /pet/{petId}",
+   "param": "petId",
+   "accepted_producers": [
+    "POST /pet",
+    "GET /pet/findByStatus",
+    "GET /pet/findByTags"
+   ]
+  },
+  {
+   "consumer": "POST /pet/{petId}/uploadImage",
+   "param": "petId",
+   "accepted_producers": [
+    "POST /pet",
+    "GET /pet/findByStatus",
+    "GET /pet/findByTags"
+   ]
+  },
+  {
+   "consumer": "GET /store/order/{orderId}",
+   "param": "orderId",
+   "accepted_producers": [
+    "POST /store/order"
+   ]
+  },
+  {
+   "consumer": "DELETE /store/order/{orderId}",
+   "param": "orderId",
+   "accepted_producers": [
+    "POST /store/order"
+   ]
+  },
+  {
+   "consumer": "GET /user/{username}",
+   "param": "username",
+   "accepted_producers": [
+    "POST /user",
+    "POST /user/createWithList"
+   ]
+  },
+  {
+   "consumer": "PUT /user/{username}",
+   "param": "username",
+   "accepted_producers": [
+    "POST /user",
+    "POST /user/createWithList"
+   ]
+  },
+  {
+   "consumer": "DELETE /user/{username}",
+   "param": "username",
+   "accepted_producers": [
+    "POST /user",
+    "POST /user/createWithList"
+   ]
+  },
+  {
+   "consumer": "POST /store/order",
+   "param": "petId",
+   "accepted_producers": [
+    "POST /pet",
+    "GET /pet/findByStatus",
+    "GET /pet/findByTags"
+   ]
+  }
+ ],
+ "auth": {
+  "producers": []
+ }
+}
