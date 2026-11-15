@@ -4,14 +4,39 @@ services:
     restart: unless-stopped
     environment:
       - PYTHONPATH=/app/backend
+      - WATCHFILES_FORCE_POLLING=true
     ports:
       - "8000:8000"
     volumes:
       - .:/app
       - ./backend/data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - app
-    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/backend
+
+  # Lab: vAmPI có lỗ hổng (để đo TP)
+  vampi:
+    image: erev0s/vampi:latest
+    restart: unless-stopped
+    environment:
+      - vulnerable=1
+    ports:
+      - "5001:5000"
+    networks:
+      - app
+
+  # Lab: vAmPI đã vá (để đo FP)
+  vampi-secure:
+    image: erev0s/vampi:latest
+    restart: unless-stopped
+    environment:
+      - vulnerable=0
+    ports:
+      - "5002:5000"
+    networks:
+      - app
 
   # frontend:
   #   image: nginx:alpine
