@@ -1,6 +1,7 @@
 from .loader import load_spec, detect_spec_version, SpecLoadError
 from .extractors.endpoint_extractor import extract_endpoints
 from .graph.dependency_graph import build_dependency_graph, attach_depends_on
+from .graph.resource_tree import build_resource_tree
 from .models import ParseResultModel, EndpointModel
 
 
@@ -21,6 +22,9 @@ def run(content: bytes, filename: str = "spec.yaml") -> ParseResultModel:
     graph = build_dependency_graph(raw_endpoints)
     raw_endpoints = attach_depends_on(raw_endpoints, graph)
 
+    # Resource Tree: cây tài nguyên theo path, node item kèm nguồn cung cấp id (từ depends_on)
+    tree = build_resource_tree(raw_endpoints)
+
     endpoints = [EndpointModel(**e) for e in raw_endpoints]
 
     return ParseResultModel(
@@ -28,5 +32,6 @@ def run(content: bytes, filename: str = "spec.yaml") -> ParseResultModel:
         title=title,
         endpoint_count=len(endpoints),
         dependency_stats=graph["stats"],
+        resource_tree=tree,
         endpoints=endpoints,
     )

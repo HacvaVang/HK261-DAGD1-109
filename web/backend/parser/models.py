@@ -63,11 +63,46 @@ class EndpointModel(BaseModel):
     depends_on: List[DependencyEdge] = []
 
 
+class IdSourceModel(BaseModel):
+    producer: str                       # endpoint_id cung cấp giá trị id
+    producer_field: Optional[str] = None
+    kind: str
+    confidence: str
+    score: int = 0
+
+
+class ResourceOperationModel(BaseModel):
+    endpoint_id: str
+    method: str
+    action: str                         # "list" | "create" | "read" | "update" | "delete" | "action"
+    auth_required: bool = False
+
+
+class ResourceNodeModel(BaseModel):
+    segment: str
+    path: str
+    kind: str                           # "namespace" | "collection" | "item" | "action"
+    resource: Optional[str] = None
+    id_param: Optional[str] = None      # chỉ có ở node item
+    operations: List[ResourceOperationModel] = []
+    id_sources: List[IdSourceModel] = []
+    children: List["ResourceNodeModel"] = []
+
+
+ResourceNodeModel.model_rebuild()
+
+
+class ResourceTreeModel(BaseModel):
+    root: ResourceNodeModel
+    stats: Dict[str, Any] = {}
+
+
 class ParseResultModel(BaseModel):
     spec_version: Optional[str] = None
     title: Optional[str] = None
     endpoint_count: int
     dependency_stats: Optional[Dict[str, Any]] = None
+    resource_tree: Optional[ResourceTreeModel] = None
     endpoints: List[EndpointModel]
 
 

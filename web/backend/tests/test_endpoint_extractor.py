@@ -116,3 +116,45 @@ def test_pipeline_attaches_depends_on():
     assert res.dependency_stats["edges"] > 0
     assert all(e.endpoint_id == f"{e.method} {e.path}" for e in res.endpoints)
     assert any(e.depends_on for e in res.endpoints)
+
+
+# ----------------------------------------------------------- Resource Tree (pipeline)
+def _find(node, path):
+    if node.path == path:
+        return node
+    for c in node.children:
+        r = _find(c, path)
+        if r:
+            return r
+    return None
+
+
+def test_resource_tree_petstore():
+    from parser.pipeline import run
+    res = run((HERE / "specs" / "petstore3.yaml").read_bytes(), "petstore3.yaml")
+    root = res.resource_tree.root
+    pet = _find(root, "/pet")
+    item = _find(root, "/pet/{petId}")
+    assert (pet.kind, pet.resource) == ("collection", "pet")
+    assert (item.kind, item.resource, item.id_param) == ("item", "pet", "petId")
+    assert {o.method: o.action for o in item.operations} == {"GET": "read", "POST": "update", "DELETE": "delete"}
+    assert "POST /pet" in {s.producer for s in item.id_sources}
+    assert "POST /store/order" not in {s.producer for s in item.id_sources}   # khóa ngoại, không phải nguồn
+    assert (_find(root, "/pet/findByStatus").kind, _find(root, "/pet/findByStatus").resource) == ("action", "pet")
+    assert res.resource_tree.stats["items_without_id_source"] == []
+
+
+def test_resource_tree_compresses_namespaces():
+    from parser.pipeline import run
+    res = run((HERE / "specs" / "crapi-openapi-spec.json").read_bytes(), "crapi.json")
+    root = res.resource_tree.root
+    assert "community/api/v2" in {c.segment for c in root.children}
+    item = _find(root, "/identity/api/v2/vehicle/{vehicleId}")
+    assert item.resource == "vehicle"
+    assert "GET /identity/api/v2/vehicle/vehicles" in {s.producer for s in item.id_sources}
+    every_ep = {e.endpoint_id for e in res.endpoints}
+    in_tree, stack = set(), [root]
+    while stack:
+        n = stack.pop(); stack.extend(n.children)
+        in_tree |= {o.endpoint_id for o in n.operations}
+    assert in_tree == every_ep                                              # không mất endpoint nào
