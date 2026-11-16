@@ -1,0 +1,16 @@
+{
+    "status_code": "200",
+    "checker_name": "NameSpaceRuleChecker",
+    "reproducible": false,
+    "verb": "GET",
+    "endpoint": "/books/v1",
+    "status_text": "OK",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "GET /books/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nAUTHORIZATION TOKEN\r\n\r\n",
+            "response": "HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:37 GMT\r\nContent-Type: application/json\r\nContent-Length: 230\r\nConnection: close\r\n\r\n{\n  \"Books\": [\n    {\n      \"book_title\": \"bookTitle51\",\n      \"user\": \"name1\"\n    },\n    {\n      \"book_title\": \"bookTitle78\",\n      \"user\": \"name2\"\n    },\n    {\n      \"book_title\": \"bookTitle96\",\n      \"user\": \"admin\"\n    }\n  ]\n}\n"
+        }
+    ]
+}

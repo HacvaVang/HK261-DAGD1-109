@@ -1,0 +1,160 @@
+
+                    The last request contains trigger_object: users/v1
+                    The last request rendering is:
+GET /users/v1/_debug HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /users/v1/_debug
+Hijacked values: {}
+
+                    The last request contains trigger_object: users/v1
+                    The last request rendering is:
+PUT /users/v1/name1/password HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+Content-Type: application/json
+_OMITTED_AUTH_TOKEN_
+
+{
+    "password":"pass4"}
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 204
+PUT /users/v1/fuzzstring/password
+Hijacked values: {}
+
+                    The last request contains trigger_object: users/v1
+                    The last request rendering is:
+POST /users/v1/login HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+Content-Type: application/json
+_OMITTED_AUTH_TOKEN_
+
+{
+    "username":"name1",
+    "password":"pass1"}
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+POST /users/v1/login
+Hijacked values: {}
+
+                    The last request contains trigger_object: users/v1
+                    The last request rendering is:
+POST /users/v1/register HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+Content-Type: application/json
+_OMITTED_AUTH_TOKEN_
+
+{
+    "username":"name1",
+    "password":"pass1",
+    "email":"user@tempmail.com"}
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+POST /users/v1/register
+Hijacked values: {}
+
+                    The last request contains trigger_object: books/v1
+                    The last request rendering is:
+POST /books/v1 HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+Content-Type: application/json
+_OMITTED_AUTH_TOKEN_
+
+{
+    "book_title":"book99",
+    "secret":"pass1secret"}
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 500
+POST /books/v1
+Hijacked values: {}
+
+                    The last request contains trigger_object: users/v1
+                    The last request rendering is:
+GET /users/v1/name1 HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /users/v1/fuzzstring
+Hijacked values: {}
+
+                    The last request contains trigger_object: books/v1
+                    The last request rendering is:
+GET /books/v1 HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /books/v1
+Hijacked values: {}
+
+                    The last request contains trigger_object: users/v1
+                    The last request rendering is:
+GET /users/v1 HTTP/1.1
+Accept: application/json
+Host: localhost:5000
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /users/v1
+Hijacked values: {}

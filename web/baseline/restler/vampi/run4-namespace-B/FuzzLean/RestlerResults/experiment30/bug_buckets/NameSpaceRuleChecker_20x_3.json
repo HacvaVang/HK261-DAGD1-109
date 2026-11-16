@@ -1,0 +1,16 @@
+{
+    "status_code": "200",
+    "checker_name": "NameSpaceRuleChecker",
+    "reproducible": false,
+    "verb": "POST",
+    "endpoint": "/users/v1/login",
+    "status_text": "OK",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "POST /users/v1/login HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"username\":\"name1\",\n    \"password\":\"pass1\"}\r\n",
+            "response": "HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:33 GMT\r\nContent-Type: application/json\r\nContent-Length: 81\r\nConnection: close\r\n\r\n{ \"status\": \"fail\", \"message\": \"Password is not correct for the given username.\"}"
+        }
+    ]
+}

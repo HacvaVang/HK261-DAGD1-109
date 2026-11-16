@@ -1,0 +1,21 @@
+################################################################################
+ NameSpaceRuleChecker_20x
+
+ Hash: NameSpaceRuleChecker_20x_3fca96768c5d3836d81802b63013d52db4a50a4d
+
+ To attempt to reproduce this bug using restler, run restler with the command
+ line option of --replay_log <path_to_this_log>.
+ If an authentication token is required, you must also specify the token_refresh_cmd.
+
+ This log may contain specific values for IDs or names that were generated
+ during fuzzing, using the fuzzing dictionary. Such names will be re-played
+ without modification. You must update the replay log manually with any changes
+ required to execute the requests in your environment (for example, replacing
+ pre-created account, subscription, or other resource IDs, as needed).
+################################################################################
+
+-> GET /users/v1/_debug HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nAUTHORIZATION TOKEN\r\n\r\n
+! producer_timing_delay 0
+! max_async_wait_time 0
+PREVIOUS RESPONSE: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:32 GMT\r\nContent-Type: application/json\r\nContent-Length: 382\r\nConnection: close\r\n\r\n{\n  "users": [\n    {\n      "admin": false,\n      "email": "mail1@mail.com",\n      "password": "pass1",\n      "username": "name1"\n    },\n    {\n      "admin": false,\n      "email": "mail2@mail.com",\n      "password": "pass2",\n      "username": "name2"\n    },\n    {\n      "admin": true,\n      "email": "admin@mail.com",\n      "password": "pass1",\n      "username": "admin"\n    }\n  ]\n}\n'
+

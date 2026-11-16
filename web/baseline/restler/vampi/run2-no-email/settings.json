@@ -1,0 +1,11 @@
+{
+  "max_combinations": 20,
+  "max_request_execution_time": 10,
+  "time_budget": 0.75,
+  "authentication": {
+    "token": {
+      "token_refresh_cmd": "python3 /work/get_token.py http://vampi:5000",
+      "token_refresh_interval": 300
+    }
+  }
+}
