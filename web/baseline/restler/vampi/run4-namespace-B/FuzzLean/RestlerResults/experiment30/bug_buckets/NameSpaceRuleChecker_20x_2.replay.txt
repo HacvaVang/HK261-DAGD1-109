@@ -1,0 +1,21 @@
+################################################################################
+ NameSpaceRuleChecker_20x
+
+ Hash: NameSpaceRuleChecker_20x_9b554119bf9d7a5d63ea810b618d62a70e64afdc
+
+ To attempt to reproduce this bug using restler, run restler with the command
+ line option of --replay_log <path_to_this_log>.
+ If an authentication token is required, you must also specify the token_refresh_cmd.
+
+ This log may contain specific values for IDs or names that were generated
+ during fuzzing, using the fuzzing dictionary. Such names will be re-played
+ without modification. You must update the replay log manually with any changes
+ required to execute the requests in your environment (for example, replacing
+ pre-created account, subscription, or other resource IDs, as needed).
+################################################################################
+
+-> PUT /users/v1/name1/password HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "password":"pass4"}\r\n
+! producer_timing_delay 0
+! max_async_wait_time 0
+PREVIOUS RESPONSE: 'HTTP/1.1 204 NO CONTENT\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:33 GMT\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n'
+

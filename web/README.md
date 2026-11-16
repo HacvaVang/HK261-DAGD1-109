@@ -1,0 +1,207 @@
+# Web – Backend parser và môi trường Lab
+
+Phần **System Pipeline & Integration** của đề tài *AI-Assisted API Vulnerability Scanner*.
+Hiện gồm:
+
+- **Parser** (FastAPI): đọc đặc tả OpenAPI/Swagger, chuẩn hóa sang dữ liệu trung gian, trích xuất
+  **đồ thị phụ thuộc** giữa các endpoint và **Resource Tree**. Đây là đầu vào cho phần prompt / sinh kịch bản.
+- **Lab**: các ứng dụng có lỗ hổng chạy bằng Docker (vAmPI, crAPI, Juice Shop).
+- **Baseline**: kết quả quét bằng OWASP ZAP trên các lab, để so sánh với hệ thống sau này.
+
+Chưa có: gọi LLM, sinh payload, thực thi request lên lab, feedback loop, báo cáo (xem [Tình trạng](#tình-trạng)).
+
+## Cấu trúc
+
+```
+web/
+├── docker-compose.yml        # api (parser) + các lab vAmPI, Juice Shop
+├── Dockerfile, requirements.txt
+├── backend/
+│   ├── main.py               # FastAPI app
+│   ├── api/parsers_api.py    # POST /parsers/parse-swagger
+│   ├── service/              # bắt lỗi, đóng gói ParseResponse
+│   ├── parser/
+│   │   ├── loader.py         # đọc YAML/JSON, nhận diện phiên bản spec
+│   │   ├── extractors/       # trích endpoint, tham số, body, response, auth; đơn giản hóa schema ($ref, allOf...)
+│   │   ├── graph/
+│   │   │   ├── dependency_graph.py   # đồ thị phụ thuộc
+│   │   │   └── resource_tree.py      # cây tài nguyên
+│   │   ├── models.py         # Pydantic model của dữ liệu trung gian
+│   │   └── pipeline.py       # ghép các bước trên
+│   └── tests/
+│       ├── test_endpoint_extractor.py   # pytest
+│       ├── evaluate_dependencies.py     # đo recall/precision của đồ thị phụ thuộc
+│       ├── specs/                       # spec crAPI, vAmPI, Petstore v3
+│       └── ground_truth/                # quan hệ phụ thuộc viết tay cho từng app
+└── baseline/zap/             # báo cáo ZAP và bảng đối chiếu
+```
+
+crAPI có file compose riêng ở `../crapi/docker-compose.yml` vì gồm khoảng 10 container.
+
+## Chạy
+
+Cần Docker Desktop. Chạy từ thư mục `web/`:
+
+```bash
+docker compose up -d --build      # api ở :8000, vAmPI ở :5001/:5002, Juice Shop ở :3000
+```
+
+Code trong `backend/` được mount vào container và tự reload khi sửa, không cần build lại.
+
+Kiểm tra: mở http://localhost:8000/docs (Swagger UI của FastAPI).
+
+> Trên Git Bash (Windows), thêm `MSYS_NO_PATHCONV=1` trước các lệnh `docker compose exec -w /app/backend ...`,
+> nếu không đường dẫn `/app/backend` sẽ bị đổi thành đường dẫn Windows. PowerShell không cần.
+
+## API
+
+### `POST /parsers/parse-swagger`
+
+Gửi file spec dạng `multipart/form-data`, field `spec_file`. Nhận `.yaml`, `.yml`, `.json`, tối đa 5MB.
+Hỗ trợ Swagger 2.0 và OpenAPI 3.x.
+
+```bash
+curl -F "spec_file=@backend/tests/specs/vampi-openapi3.yml" http://localhost:8000/parsers/parse-swagger
+```
+
+Kết quả (rút gọn):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "spec_version": "3.0.1",
+    "title": "VAmPI",
+    "endpoint_count": 14,
+    "dependency_stats": { "edges": 19, "by_kind": {"resource_id": 13, "auth_token": 6},
+                          "login_endpoint": "POST /users/v1/login" },
+    "resource_tree": { "root": { ... }, "stats": { ... } },
+    "endpoints": [ ... ]
+  }
+}
+```
+
+Lỗi spec (không đọc được, sai định dạng) trả `"status": "error"` kèm `message`.
+
+### Dữ liệu trung gian
+
+**Mỗi endpoint** (`endpoints[]`):
+
+| Trường | Nội dung |
+|---|---|
+| `endpoint_id` | `"METHOD path"`, ví dụ `"GET /users/v1/{username}"` |
+| `auth_required`, `auth_schemes` | có cần xác thực không, dùng scheme nào |
+| `path_params`, `query_params`, `header_params` | tên, kiểu, bắt buộc, ràng buộc (`enum`, `minimum`, `pattern`...). `type_inferred: true` nếu spec không khai báo kiểu |
+| `request_body`, `responses` | content type và JSON schema đã đơn giản hóa (giải `$ref`, gộp `allOf`) |
+| `depends_on` | danh sách cạnh phụ thuộc: tham số nào lấy giá trị từ endpoint nào |
+
+**Mỗi cạnh phụ thuộc** (`depends_on[]`):
+
+| Trường | Nội dung |
+|---|---|
+| `param`, `location` | tham số cần giá trị (`path` / `query` / `body` / `header`) |
+| `producer`, `producer_field` | endpoint cung cấp giá trị, và field trong response của nó |
+| `kind` | `resource_id` (id lấy từ response), `path_structure` (suy từ cấu trúc path, khi spec không mô tả response), `auth_token` (token từ endpoint đăng nhập) |
+| `confidence`, `score`, `evidence` | độ tin cậy và lý do, để kiểm tra lại |
+
+Ví dụ: `PUT /users/v1/{username}/password` có `username` lấy từ `GET /users/v1`, và `Authorization`
+lấy từ `POST /users/v1/login`. Đây chính là chuỗi gọi cần cho một kịch bản BOLA.
+
+**Resource Tree** (`resource_tree.root`): cây theo path, mỗi node có:
+
+| Trường | Nội dung |
+|---|---|
+| `kind` | `namespace` (tiền tố như `/identity/api/v2`), `collection` (`/pet`), `item` (`/pet/{petId}`), `action` (`/pet/findByStatus`, `/vehicle/add_vehicle`) |
+| `resource` | tên tài nguyên, số ít |
+| `operations` | các endpoint trên node, mỗi cái có nhãn `list` / `create` / `read` / `update` / `delete` / `action` và `auth_required` |
+| `id_sources` | (chỉ node `item`) những endpoint cung cấp giá trị id, lấy từ đồ thị phụ thuộc |
+
+`resource_tree.stats.items_without_id_source` liệt kê các node item chưa tìm được nguồn id.
+
+Có thể in cây dạng text để xem nhanh:
+
+```python
+from parser.graph.resource_tree import render_text
+print(render_text(result.resource_tree.model_dump()))
+```
+
+```
+pet  [collection pet]  POST:create*, PUT:update*
+  findByStatus  [action pet]  GET:list*
+  {petId}  [item pet]  DELETE:delete*, GET:read*, POST:update*  id<- GET /pet/findByStatus | GET /pet/findByTags | POST /pet
+```
+
+(`*` = cần xác thực)
+
+## Test và đo độ chính xác
+
+```bash
+docker compose exec -w /app/backend api python -m pytest tests -v
+docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
+```
+
+Kết quả hiện tại: **14 test pass**. Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
+
+| App | Recall | Precision |
+|---|---|---|
+| crAPI | 18/18 | 37/38 |
+| vAmPI | 5/5 | 13/13 |
+| FastAPI-old | 13/13 | 13/13 |
+| Petstore (kiểm thử mù, không tinh chỉnh theo spec này) | 10/10 | 23/23 |
+| **Tổng** | **46/46 = 100%** | **86/87 = 99%** |
+
+Phụ thuộc xác thực đo riêng (mọi endpoint cần auth trỏ đúng về endpoint đăng nhập) vì quá dễ, gộp vào sẽ làm
+đẹp số liệu. Cạnh thừa còn lại ở crAPI (`vehicleId` lấy từ response của comment) nhiều khả năng là thiếu sót của
+ground truth.
+
+Ground truth nằm ở `backend/tests/ground_truth/*.json`, mỗi quan hệ ghi `consumer`, `param` và danh sách
+`accepted_producers`. Muốn thêm app mới: thêm spec vào `tests/specs/`, viết file ground truth, thêm tên file vào
+cuối `evaluate_dependencies.py`.
+
+## Lab
+
+| Lab | Cách chạy | Địa chỉ | Ghi chú |
+|---|---|---|---|
+| vAmPI (có lỗ hổng) | `web/docker-compose.yml`, service `vampi` | http://localhost:5001 | gọi `/createdb` để nạp dữ liệu mẫu; user `name1` / `pass1` |
+| vAmPI (đã vá) | service `vampi-secure` | http://localhost:5002 | dùng để đo cảnh báo giả |
+| Juice Shop | service `juice-shop` | http://localhost:3000 | spec chỉ phủ vài endpoint B2B (`/api-docs`) |
+| crAPI | `cd ../crapi && docker compose -p crapi up -d` | http://localhost:8888, mail: http://localhost:8025 | khởi động mất vài phút; tắt bằng `docker compose -p crapi down` |
+
+Lab thứ ba thay cho DVGA (GraphQL, không có OpenAPI) đang chờ thầy duyệt.
+
+## Baseline OWASP ZAP
+
+Quét bằng `zap-api-scan.py` theo spec, mỗi lab chạy hai lần: không xác thực và có token.
+Báo cáo HTML/JSON/MD trong `baseline/zap/<lab>/`, bảng đối chiếu trong:
+
+- [`baseline/zap/vampi_baseline.md`](baseline/zap/vampi_baseline.md): ZAP phát hiện **0/9** lỗ hổng đã biết
+- [`baseline/zap/crapi_baseline.md`](baseline/zap/crapi_baseline.md): ZAP phát hiện **1/15** challenge (SSRF), kèm 2 cảnh báo SQLi nghi là báo giả
+
+ZAP không phát hiện được lỗ hổng BOLA, BFLA hay BOPLA nào ở cả hai lab.
+
+## Baseline RESTler
+
+Build image từ `microsoft/restler-fuzzer`, chạy `compile` → `test` → `fuzz-lean`.
+Chi tiết từng lần chạy, cấu hình và đánh giá từng bug: [`baseline/restler/vampi_baseline.md`](baseline/restler/vampi_baseline.md).
+
+- vAmPI, checker mặc định: **2/9** (SQLi qua lỗi 500, RegexDoS qua timeout)
+- vAmPI, có chỉ đích danh `trigger_objects` cho checker 2 user: thêm 2 (đổi mật khẩu người khác, `_debug`),
+  kèm 6 báo giả
+- Đồ thị phụ thuộc RESTler tự suy ra trên vAmPI: recall **0/5** (parser của đề tài: 5/5)
+
+So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_deps.py <dependencies.json> <ground_truth>.json`
+(chạy trong container `api`, từ `/app`).
+
+## Tình trạng
+
+| Việc (theo mô tả đề tài) | Tình trạng |
+|---|---|
+| Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
+| Đồ thị phụ thuộc (KPI > 85%) | Xong, recall 100% / precision 99% trên REST |
+| Resource Tree | Xong, chưa có ground truth để đo |
+| Lab vAmPI, crAPI, Juice Shop | Xong; lab thay DVGA chờ duyệt |
+| Baseline ZAP | Xong cho vAmPI, crAPI |
+| Baseline RESTler | Xong cho vAmPI; crAPI chưa |
+| Orchestrator / Test Runner, CI/CD | Chưa |
+| Feedback Loop | Chưa |
+| Báo cáo (SARIF / PDF / Markdown) | Chưa |

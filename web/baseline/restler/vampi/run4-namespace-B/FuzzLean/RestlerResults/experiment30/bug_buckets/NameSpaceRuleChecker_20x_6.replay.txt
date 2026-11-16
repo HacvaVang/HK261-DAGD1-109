@@ -1,0 +1,21 @@
+################################################################################
+ NameSpaceRuleChecker_20x
+
+ Hash: NameSpaceRuleChecker_20x_62009526b0b8587557fcc55ab232f09886b0b8b8
+
+ To attempt to reproduce this bug using restler, run restler with the command
+ line option of --replay_log <path_to_this_log>.
+ If an authentication token is required, you must also specify the token_refresh_cmd.
+
+ This log may contain specific values for IDs or names that were generated
+ during fuzzing, using the fuzzing dictionary. Such names will be re-played
+ without modification. You must update the replay log manually with any changes
+ required to execute the requests in your environment (for example, replacing
+ pre-created account, subscription, or other resource IDs, as needed).
+################################################################################
+
+-> GET /books/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nAUTHORIZATION TOKEN\r\n\r\n
+! producer_timing_delay 0
+! max_async_wait_time 0
+PREVIOUS RESPONSE: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:37 GMT\r\nContent-Type: application/json\r\nContent-Length: 230\r\nConnection: close\r\n\r\n{\n  "Books": [\n    {\n      "book_title": "bookTitle51",\n      "user": "name1"\n    },\n    {\n      "book_title": "bookTitle78",\n      "user": "name2"\n    },\n    {\n      "book_title": "bookTitle96",\n      "user": "admin"\n    }\n  ]\n}\n'
+

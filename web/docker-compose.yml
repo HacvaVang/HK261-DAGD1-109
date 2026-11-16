@@ -38,6 +38,15 @@ services:
     networks:
       - app
 
+  # Lab: OWASP Juice Shop (chủ yếu để chạy baseline ZAP; spec OpenAPI chỉ phủ vài endpoint B2B)
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    networks:
+      - app
+
   # frontend:
   #   image: nginx:alpine
   #   volumes:

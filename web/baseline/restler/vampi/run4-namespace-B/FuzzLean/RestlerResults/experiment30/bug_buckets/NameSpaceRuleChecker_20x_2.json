@@ -1,0 +1,16 @@
+{
+    "status_code": "204",
+    "checker_name": "NameSpaceRuleChecker",
+    "reproducible": false,
+    "verb": "PUT",
+    "endpoint": "/users/v1/{username}/password",
+    "status_text": "NO CONTENT",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "PUT /users/v1/name1/password HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"password\":\"pass4\"}\r\n",
+            "response": "HTTP/1.1 204 NO CONTENT\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:33 GMT\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n"
+        }
+    ]
+}

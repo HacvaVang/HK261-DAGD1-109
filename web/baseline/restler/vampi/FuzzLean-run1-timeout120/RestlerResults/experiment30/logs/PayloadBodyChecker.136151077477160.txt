@@ -1,0 +1,34 @@
+fuzzing valid True
+fuzzing invalid True
+start with examples True
+size dep budget True
+use feedback True
+skip_uuid_substitution False
+recipe None
+Start fuzzing request: PUT /users/v1/{username}/email
+#node: 2
+Fuzz using dynamic feedback
+#N: 2, #max: 200, #width: 20
+Task begin Invalid-JSON
+Tracker begin (Invalid-JSON):
+    Valid: 0
+    Invalid: 8
+    misc: 1 (8: 8)
+Tracker end
+Task end Invalid-JSON
+
+Task begin Structure
+Tracker begin (Structure):
+    Valid: 0
+    Invalid: 4
+    misc: 1 (4: 4)
+Tracker end
+Task end Structure
+
+Task begin Type
+Tracker begin (Type):
+    Valid: 0
+    Invalid: 36
+    misc: 9 (36: 4 4 4 4 4 4 4 4 4)
+Tracker end
+Task end Type

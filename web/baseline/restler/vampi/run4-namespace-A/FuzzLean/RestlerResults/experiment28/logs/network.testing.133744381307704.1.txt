@@ -1,0 +1,618 @@
+2026-11-16 09:11:01.632: Will refresh token: python3 /work/get_token.py http://vampi:5000
+
+Generation-1: Rendering Sequence-1
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 678e4a9c5d7505fed4c8ac4e1066dca6dd141189
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		- restler_static_string: '_debug'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:02.639: Sending: 'GET /users/v1/_debug HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: feb3616e-eaca-4df2-a91c-406345bf0d8d\r\n\r\n'
+
+2026-11-16 09:11:02.672: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:02 GMT\r\nContent-Type: application/json\r\nContent-Length: 382\r\nConnection: close\r\n\r\n{\n  "users": [\n    {\n      "admin": false,\n      "email": "mail1@mail.com",\n      "password": "pass1",\n      "username": "name1"\n    },\n    {\n      "admin": false,\n      "email": "mail2@mail.com",\n      "password": "pass2",\n      "username": "name2"\n    },\n    {\n      "admin": true,\n      "email": "admin@mail.com",\n      "password": "pass1",\n      "username": "admin"\n    }\n  ]\n}\n'
+
+2026-11-16 09:11:02.684: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:02.700: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-2
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 6bccc70cd68ca2aafa19dd26840560ab747d9ebb
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'me'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:02.856: Sending: 'GET /me HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 34fe9c51-c15d-40e4-bda5-bde827ae849f\r\n\r\n'
+
+2026-11-16 09:11:02.872: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:02.887: Sending: 'GET /me HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 34fe9c51-c15d-40e4-bda5-bde827ae849f\r\n\r\n'
+
+2026-11-16 09:11:02.910: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:02 GMT\r\nContent-Type: application/json\r\nContent-Length: 95\r\nConnection: close\r\n\r\n{"data": {"admin": false, "email": "mail1@mail.com", "username": "name1"}, "status": "success"}'
+
+2026-11-16 09:11:02.919: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:02.934: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-3
+
+	Request: 1 (Remaining candidate combinations: 6)
+	Request hash: 9671ff560f1e36cdf5a8ce157ec779e2c0f8a491
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [name1, fuzzstring, ...]
+		- restler_static_string: '/'
+		- restler_static_string: 'password'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "password":'
+		+ restler_fuzzable_string: ["pass4", "fuzzstring", ...]
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:03.145: Sending: 'PUT /users/v1/name1/password HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 27\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 9ea89a0c-90af-4cb4-bd34-7f2538c1d30b\r\n\r\n{\n    "password":"pass4"}\r\n'
+
+2026-11-16 09:11:03.161: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:03.175: Sending: 'PUT /users/v1/name1/password HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 27\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 9ea89a0c-90af-4cb4-bd34-7f2538c1d30b\r\n\r\n{\n    "password":"pass4"}\r\n'
+
+2026-11-16 09:11:03.214: Received: 'HTTP/1.1 204 NO CONTENT\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:03 GMT\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n'
+
+2026-11-16 09:11:03.222: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:03.237: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-4
+
+	Request: 1 (Remaining candidate combinations: 5)
+	Request hash: 9b234efa34108cb881e82f3d75c80a47b715983c
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		- restler_static_string: 'login'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		+ restler_fuzzable_string: ["name1", "fuzzstring", ...]
+		- restler_static_string: ',\n    "password":'
+		+ restler_fuzzable_string: ["pass1", "fuzzstring", ...]
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:03.399: Sending: 'POST /users/v1/login HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 51\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: fa55cb8e-0222-4efd-9a06-c7d4b78b872d\r\n\r\n{\n    "username":"name1",\n    "password":"pass1"}\r\n'
+
+2026-11-16 09:11:03.417: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:03.435: Sending: 'POST /users/v1/login HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 51\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: fa55cb8e-0222-4efd-9a06-c7d4b78b872d\r\n\r\n{\n    "username":"name1",\n    "password":"pass1"}\r\n'
+
+2026-11-16 09:11:03.464: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:03 GMT\r\nContent-Type: application/json\r\nContent-Length: 81\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Password is not correct for the given username."}'
+
+2026-11-16 09:11:03.472: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:03.489: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-5
+
+	Request: 1 (Remaining candidate combinations: 9)
+	Request hash: ad774fff1145088ee418e32166064fcccc6d4127
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		- restler_static_string: 'register'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		+ restler_fuzzable_string: ["name1", "fuzzstring", ...]
+		- restler_static_string: ',\n    "password":'
+		+ restler_fuzzable_string: ["pass1", "fuzzstring", ...]
+		- restler_static_string: ',\n    "email":'
+		+ restler_fuzzable_string: ["user@tempmail.com", "fuzzstring", ...]
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:03.651: Sending: 'POST /users/v1/register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 84\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 8e518e98-6971-445c-8744-2d075a5c479e\r\n\r\n{\n    "username":"name1",\n    "password":"pass1",\n    "email":"user@tempmail.com"}\r\n'
+
+2026-11-16 09:11:03.669: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:03.720: Sending: 'POST /users/v1/register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 84\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 8e518e98-6971-445c-8744-2d075a5c479e\r\n\r\n{\n    "username":"name1",\n    "password":"pass1",\n    "email":"user@tempmail.com"}\r\n'
+
+2026-11-16 09:11:03.763: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:03 GMT\r\nContent-Type: application/json\r\nContent-Length: 69\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "User already exists. Please Log in."}'
+
+2026-11-16 09:11:03.818: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:03.840: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-6
+
+	Request: 1 (Remaining candidate combinations: 5)
+	Request hash: ae3854c85225b0b51949816e092da4a3eb4da8b1
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'books'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "book_title":'
+		+ restler_fuzzable_string: ["book99", "fuzzstring", ...]
+		- restler_static_string: ',\n    "secret":'
+		+ restler_fuzzable_string: ["pass1secret", "fuzzstring", ...]
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:04.064: Sending: 'POST /books/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 58\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 999a26ed-8b33-4162-8fe5-6e9eddc75864\r\n\r\n{\n    "book_title":"book99",\n    "secret":"pass1secret"}\r\n'
+
+2026-11-16 09:11:04.085: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:04.106: Sending: 'POST /books/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 58\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 999a26ed-8b33-4162-8fe5-6e9eddc75864\r\n\r\n{\n    "book_title":"book99",\n    "secret":"pass1secret"}\r\n'
+
+2026-11-16 09:11:04.179: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:04 GMT\r\nContent-Type: application/json\r\nContent-Length: 56\r\nConnection: close\r\n\r\n{"message": "Book has been added.", "status": "success"}'
+
+2026-11-16 09:11:04.189: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:04.206: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-7
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: ae44d6ba2a1e0478a794c87961c46c75fa01910f
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'createdb'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:04.387: Sending: 'GET /createdb HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: fa83d021-cb8b-4043-a230-f3603df0e3de\r\n\r\n'
+
+2026-11-16 09:11:04.402: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:04.418: Sending: 'GET /createdb HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: fa83d021-cb8b-4043-a230-f3603df0e3de\r\n\r\n'
+
+2026-11-16 09:11:04.490: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:04 GMT\r\nContent-Type: application/json\r\nContent-Length: 36\r\nConnection: close\r\n\r\n{ "message": "Database populated." }'
+
+2026-11-16 09:11:04.497: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:04.513: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-8
+
+	Request: 1 (Remaining candidate combinations: 4)
+	Request hash: af1cad1f1eb2bf503dc605137043029f04849e33
+
+		- restler_static_string: 'DELETE '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [name1, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:04.712: Sending: 'DELETE /users/v1/name1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 77dd3ff3-8863-4f50-971d-ff442194b061\r\n\r\n'
+
+2026-11-16 09:11:04.734: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:04.754: Sending: 'DELETE /users/v1/name1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 77dd3ff3-8863-4f50-971d-ff442194b061\r\n\r\n'
+
+2026-11-16 09:11:04.775: Received: 'HTTP/1.1 401 UNAUTHORIZED\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:04 GMT\r\nContent-Type: application/json\r\nContent-Length: 63\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Only Admins may delete users!"}'
+
+2026-11-16 09:11:04.789: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:04.812: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-8
+
+	Request: 1 (Remaining candidate combinations: 3)
+	Request hash: af1cad1f1eb2bf503dc605137043029f04849e33
+
+		- restler_static_string: 'DELETE '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [name1, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:04.959: Sending: 'DELETE /users/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 48c2df06-8156-4c00-856a-9d87badbcc8c\r\n\r\n'
+
+2026-11-16 09:11:04.984: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:05.012: Sending: 'DELETE /users/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 48c2df06-8156-4c00-856a-9d87badbcc8c\r\n\r\n'
+
+2026-11-16 09:11:05.066: Received: 'HTTP/1.1 401 UNAUTHORIZED\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:05 GMT\r\nContent-Type: application/json\r\nContent-Length: 63\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Only Admins may delete users!"}'
+
+2026-11-16 09:11:05.079: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:05.105: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-8
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: af1cad1f1eb2bf503dc605137043029f04849e33
+
+		- restler_static_string: 'DELETE '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [name1, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:05.353: Sending: 'DELETE /users/v1/name1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: ae23cb35-bed3-4cd1-8a02-a8df13933586\r\n\r\n'
+
+2026-11-16 09:11:05.388: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:05.415: Sending: 'DELETE /users/v1/name1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: ae23cb35-bed3-4cd1-8a02-a8df13933586\r\n\r\n'
+
+2026-11-16 09:11:05.445: Received: 'HTTP/1.1 401 UNAUTHORIZED\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:05 GMT\r\nContent-Type: application/json\r\nContent-Length: 63\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Only Admins may delete users!"}'
+
+2026-11-16 09:11:05.466: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:05.494: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-8
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: af1cad1f1eb2bf503dc605137043029f04849e33
+
+		- restler_static_string: 'DELETE '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [name1, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:05.672: Sending: 'DELETE /users/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: e874d063-a10d-4372-847c-25870a472657\r\n\r\n'
+
+2026-11-16 09:11:05.700: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:05.726: Sending: 'DELETE /users/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: e874d063-a10d-4372-847c-25870a472657\r\n\r\n'
+
+2026-11-16 09:11:05.755: Received: 'HTTP/1.1 401 UNAUTHORIZED\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:05 GMT\r\nContent-Type: application/json\r\nContent-Length: 63\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Only Admins may delete users!"}'
+
+2026-11-16 09:11:05.775: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:05.797: Checker: NameSpaceRuleChecker kicks out
+
+2026-11-16 09:11:05.835: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:05.844: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-9
+
+	Request: 1 (Remaining candidate combinations: 4)
+	Request hash: ba67ec4635f39a8a824bc25ef29276f3d76533fe
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [name1, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:06.031: Sending: 'GET /users/v1/name1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: a7b00cb7-d7ba-4cd7-b124-2a24933a6aa1\r\n\r\n'
+
+2026-11-16 09:11:06.059: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:06.088: Sending: 'GET /users/v1/name1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: a7b00cb7-d7ba-4cd7-b124-2a24933a6aa1\r\n\r\n'
+
+2026-11-16 09:11:06.131: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:06 GMT\r\nContent-Type: application/json\r\nContent-Length: 48\r\nConnection: close\r\n\r\n{"username": "name1", "email": "mail1@mail.com"}'
+
+2026-11-16 09:11:06.144: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:06.170: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-10
+
+	Request: 1 (Remaining candidate combinations: 4)
+	Request hash: c70e5420fe48130089c4d6574393f24536aeadf8
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'books'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [bookTitle77, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:06.344: Sending: 'GET /books/v1/bookTitle77 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: d1a08c7b-b42b-4ef1-afc9-0fd3d2cf2084\r\n\r\n'
+
+2026-11-16 09:11:06.360: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:06.378: Sending: 'GET /books/v1/bookTitle77 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: d1a08c7b-b42b-4ef1-afc9-0fd3d2cf2084\r\n\r\n'
+
+2026-11-16 09:11:06.422: Received: 'HTTP/1.1 404 NOT FOUND\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:06 GMT\r\nContent-Type: application/json\r\nContent-Length: 49\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Book not found!"}'
+
+2026-11-16 09:11:06.436: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:06.451: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-10
+
+	Request: 1 (Remaining candidate combinations: 3)
+	Request hash: c70e5420fe48130089c4d6574393f24536aeadf8
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'books'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [bookTitle77, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:06.582: Sending: 'GET /books/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: d9142f3e-5f9f-42d9-a8ad-8b401717a3b2\r\n\r\n'
+
+2026-11-16 09:11:06.604: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:06.652: Sending: 'GET /books/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: d9142f3e-5f9f-42d9-a8ad-8b401717a3b2\r\n\r\n'
+
+2026-11-16 09:11:06.678: Received: 'HTTP/1.1 404 NOT FOUND\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:06 GMT\r\nContent-Type: application/json\r\nContent-Length: 49\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Book not found!"}'
+
+2026-11-16 09:11:06.694: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:06.711: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-10
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: c70e5420fe48130089c4d6574393f24536aeadf8
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'books'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [bookTitle77, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:06.816: Sending: 'GET /books/v1/bookTitle77 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 753df98a-52a7-4552-9797-a26678f37917\r\n\r\n'
+
+2026-11-16 09:11:06.833: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:06.853: Sending: 'GET /books/v1/bookTitle77 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 753df98a-52a7-4552-9797-a26678f37917\r\n\r\n'
+
+2026-11-16 09:11:06.878: Received: 'HTTP/1.1 404 NOT FOUND\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:06 GMT\r\nContent-Type: application/json\r\nContent-Length: 49\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Book not found!"}'
+
+2026-11-16 09:11:06.892: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:06.906: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-10
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: c70e5420fe48130089c4d6574393f24536aeadf8
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'books'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: '/'
+		+ restler_fuzzable_string: [bookTitle77, fuzzstring, ...]
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:07.029: Sending: 'GET /books/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: b869b48e-ddd5-497f-974d-5bb8708cb798\r\n\r\n'
+
+2026-11-16 09:11:07.047: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:07.065: Sending: 'GET /books/v1/fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: b869b48e-ddd5-497f-974d-5bb8708cb798\r\n\r\n'
+
+2026-11-16 09:11:07.085: Received: 'HTTP/1.1 404 NOT FOUND\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:07 GMT\r\nContent-Type: application/json\r\nContent-Length: 49\r\nConnection: close\r\n\r\n{ "status": "fail", "message": "Book not found!"}'
+
+2026-11-16 09:11:07.099: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:07.114: Checker: NameSpaceRuleChecker kicks out
+
+2026-11-16 09:11:07.145: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:07.152: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-11
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: de858f1b3fbbea3360cd73d4d5d82c3dd09b0d61
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'books'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:07.282: Sending: 'GET /books/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: f0b08818-0e31-4a08-9872-348cc26a4b63\r\n\r\n'
+
+2026-11-16 09:11:07.296: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:07.313: Sending: 'GET /books/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: f0b08818-0e31-4a08-9872-348cc26a4b63\r\n\r\n'
+
+2026-11-16 09:11:07.350: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:07 GMT\r\nContent-Type: application/json\r\nContent-Length: 230\r\nConnection: close\r\n\r\n{\n  "Books": [\n    {\n      "book_title": "bookTitle54",\n      "user": "name1"\n    },\n    {\n      "book_title": "bookTitle64",\n      "user": "name2"\n    },\n    {\n      "book_title": "bookTitle71",\n      "user": "admin"\n    }\n  ]\n}\n'
+
+2026-11-16 09:11:07.356: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:07.370: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-12
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: f030bbbd32966cde41037b98a8849c46b76e4bc1
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:07.520: Sending: 'GET / HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 5112a1ea-d1fe-4fbc-bd66-16087cb0e331\r\n\r\n'
+
+2026-11-16 09:11:07.534: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:07.550: Sending: 'GET / HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 5112a1ea-d1fe-4fbc-bd66-16087cb0e331\r\n\r\n'
+
+2026-11-16 09:11:07.568: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:07 GMT\r\nContent-Type: application/json\r\nContent-Length: 271\r\nConnection: close\r\n\r\n{ "message": "VAmPI the Vulnerable API", "help": "VAmPI is a vulnerable on purpose API. It was created in order to evaluate the efficiency of third party tools in identifying vulnerabilities in APIs but it can also be used in learning/teaching purposes.", "vulnerable":1}'
+
+2026-11-16 09:11:07.580: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:07.595: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-13
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: fc93a5f92d40789557b4fcc7c41e5ffecf7690f8
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'v1'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:5000\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-11-16 09:11:07.778: Sending: 'GET /users/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: eebdb131-3742-4d15-ad6b-bdfe0db04af0\r\n\r\n'
+
+2026-11-16 09:11:07.801: Empty response received.  Re-creating connection and re-trying.
+2026-11-16 09:11:07.824: Sending: 'GET /users/v1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:5000\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: eebdb131-3742-4d15-ad6b-bdfe0db04af0\r\n\r\n'
+
+2026-11-16 09:11:07.846: Received: 'HTTP/1.1 200 OK\r\nServer: Werkzeug/2.2.3 Python/3.11.15\r\nDate: Mon, 16 Nov 2026 09:11:07 GMT\r\nContent-Type: application/json\r\nContent-Length: 236\r\nConnection: close\r\n\r\n{\n  "users": [\n    {\n      "email": "mail1@mail.com",\n      "username": "name1"\n    },\n    {\n      "email": "mail2@mail.com",\n      "username": "name2"\n    },\n    {\n      "email": "admin@mail.com",\n      "username": "admin"\n    }\n  ]\n}\n'
+
+2026-11-16 09:11:07.858: Checker: NameSpaceRuleChecker kicks in
+
+2026-11-16 09:11:07.872: Checker: NameSpaceRuleChecker kicks out
+
