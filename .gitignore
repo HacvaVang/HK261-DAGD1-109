@@ -59,3 +59,11 @@ docker-compose.override.yml
 
 # Logs
 audit_log.json
+
+#Prompt file
+prompt_architecture/assembled/*
+
+debug_prompt.txt
+debug_stats.json
+output.description
+result.json
