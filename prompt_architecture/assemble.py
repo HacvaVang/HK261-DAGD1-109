@@ -11,7 +11,7 @@ Cấu trúc:
     │   ├── mass_assignment.jsonl
     │   └── excessive_data_exposure.jsonl
     ├── 03_cot_template.md
-    └── 04_output_schema.json
+    └── 04_output.schema.json
 
 Ví dụ:
     # Mặc định: gộp cả 4 layer
@@ -60,7 +60,7 @@ ALL_CATEGORIES = [
 LAYER_FILES = {
     "system_prompt": LAYERS_DIR / "01_system_prompt.md",
     "cot_template": LAYERS_DIR / "03_cot_template.md",
-    "output_schema": LAYERS_DIR / "04_output_schema.json",
+    "output_schema": LAYERS_DIR / "04_output.schema.json",
 }
 
 
