@@ -1,0 +1,1797 @@
+{
+  "status": "success",
+  "message": null,
+  "data": {
+    "spec_version": "3.0.1",
+    "title": "VAmPI",
+    "endpoint_count": 14,
+    "dependency_stats": {
+      "endpoints": 14,
+      "edges": 19,
+      "by_kind": {
+        "resource_id": 13,
+        "auth_token": 6
+      },
+      "login_endpoint": "POST /users/v1/login"
+    },
+    "resource_tree": {
+      "root": {
+        "segment": "/",
+        "path": "/",
+        "kind": "namespace",
+        "resource": null,
+        "id_param": null,
+        "operations": [
+          {
+            "endpoint_id": "GET /",
+            "method": "GET",
+            "action": "list",
+            "auth_required": false
+          }
+        ],
+        "id_sources": [],
+        "children": [
+          {
+            "segment": "books",
+            "path": "/books",
+            "kind": "namespace",
+            "resource": null,
+            "id_param": null,
+            "operations": [],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "v1",
+                "path": "/books/v1",
+                "kind": "collection",
+                "resource": "book",
+                "id_param": null,
+                "operations": [
+                  {
+                    "endpoint_id": "GET /books/v1",
+                    "method": "GET",
+                    "action": "list",
+                    "auth_required": false
+                  },
+                  {
+                    "endpoint_id": "POST /books/v1",
+                    "method": "POST",
+                    "action": "create",
+                    "auth_required": true
+                  }
+                ],
+                "id_sources": [],
+                "children": [
+                  {
+                    "segment": "{book_title}",
+                    "path": "/books/v1/{book_title}",
+                    "kind": "item",
+                    "resource": "book",
+                    "id_param": "book_title",
+                    "operations": [
+                      {
+                        "endpoint_id": "GET /books/v1/{book_title}",
+                        "method": "GET",
+                        "action": "read",
+                        "auth_required": true
+                      }
+                    ],
+                    "id_sources": [
+                      {
+                        "producer": "GET /books/v1",
+                        "producer_field": "Books[].book_title",
+                        "kind": "resource_id",
+                        "confidence": "medium",
+                        "score": 4
+                      }
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "segment": "createdb",
+            "path": "/createdb",
+            "kind": "collection",
+            "resource": "createdb",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /createdb",
+                "method": "GET",
+                "action": "list",
+                "auth_required": false
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "me",
+            "path": "/me",
+            "kind": "collection",
+            "resource": "me",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /me",
+                "method": "GET",
+                "action": "list",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "users",
+            "path": "/users",
+            "kind": "namespace",
+            "resource": null,
+            "id_param": null,
+            "operations": [],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "v1",
+                "path": "/users/v1",
+                "kind": "collection",
+                "resource": "user",
+                "id_param": null,
+                "operations": [
+                  {
+                    "endpoint_id": "GET /users/v1",
+                    "method": "GET",
+                    "action": "list",
+                    "auth_required": false
+                  }
+                ],
+                "id_sources": [],
+                "children": [
+                  {
+                    "segment": "_debug",
+                    "path": "/users/v1/_debug",
+                    "kind": "collection",
+                    "resource": "debug",
+                    "id_param": null,
+                    "operations": [
+                      {
+                        "endpoint_id": "GET /users/v1/_debug",
+                        "method": "GET",
+                        "action": "list",
+                        "auth_required": false
+                      }
+                    ],
+                    "id_sources": [],
+                    "children": []
+                  },
+                  {
+                    "segment": "login",
+                    "path": "/users/v1/login",
+                    "kind": "action",
+                    "resource": "user",
+                    "id_param": null,
+                    "operations": [
+                      {
+                        "endpoint_id": "POST /users/v1/login",
+                        "method": "POST",
+                        "action": "action",
+                        "auth_required": false
+                      }
+                    ],
+                    "id_sources": [],
+                    "children": []
+                  },
+                  {
+                    "segment": "register",
+                    "path": "/users/v1/register",
+                    "kind": "action",
+                    "resource": "user",
+                    "id_param": null,
+                    "operations": [
+                      {
+                        "endpoint_id": "POST /users/v1/register",
+                        "method": "POST",
+                        "action": "create",
+                        "auth_required": false
+                      }
+                    ],
+                    "id_sources": [],
+                    "children": []
+                  },
+                  {
+                    "segment": "{username}",
+                    "path": "/users/v1/{username}",
+                    "kind": "item",
+                    "resource": "user",
+                    "id_param": "username",
+                    "operations": [
+                      {
+                        "endpoint_id": "DELETE /users/v1/{username}",
+                        "method": "DELETE",
+                        "action": "delete",
+                        "auth_required": true
+                      },
+                      {
+                        "endpoint_id": "GET /users/v1/{username}",
+                        "method": "GET",
+                        "action": "read",
+                        "auth_required": false
+                      }
+                    ],
+                    "id_sources": [
+                      {
+                        "producer": "GET /me",
+                        "producer_field": "data.username",
+                        "kind": "resource_id",
+                        "confidence": "medium",
+                        "score": 4
+                      },
+                      {
+                        "producer": "GET /users/v1",
+                        "producer_field": "users[].username",
+                        "kind": "resource_id",
+                        "confidence": "medium",
+                        "score": 4
+                      },
+                      {
+                        "producer": "GET /users/v1/_debug",
+                        "producer_field": "users[].username",
+                        "kind": "resource_id",
+                        "confidence": "medium",
+                        "score": 4
+                      }
+                    ],
+                    "children": [
+                      {
+                        "segment": "email",
+                        "path": "/users/v1/{username}/email",
+                        "kind": "collection",
+                        "resource": "email",
+                        "id_param": null,
+                        "operations": [
+                          {
+                            "endpoint_id": "PUT /users/v1/{username}/email",
+                            "method": "PUT",
+                            "action": "update",
+                            "auth_required": true
+                          }
+                        ],
+                        "id_sources": [],
+                        "children": []
+                      },
+                      {
+                        "segment": "password",
+                        "path": "/users/v1/{username}/password",
+                        "kind": "collection",
+                        "resource": "password",
+                        "id_param": null,
+                        "operations": [
+                          {
+                            "endpoint_id": "PUT /users/v1/{username}/password",
+                            "method": "PUT",
+                            "action": "update",
+                            "auth_required": true
+                          }
+                        ],
+                        "id_sources": [],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "nodes_by_kind": {
+          "namespace": 3,
+          "collection": 7,
+          "item": 2,
+          "action": 2
+        },
+        "items_without_id_source": []
+      }
+    },
+    "endpoints": [
+      {
+        "endpoint_id": "GET /createdb",
+        "path": "/createdb",
+        "method": "GET",
+        "operation_id": "api_views.main.populate_db",
+        "summary": "Creates and populates the database with dummy data",
+        "tags": [
+          "db-init"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Creates and populates the database with dummy data",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Database populated.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "GET /",
+        "path": "/",
+        "method": "GET",
+        "operation_id": "api_views.main.basic",
+        "summary": "VAmPI home",
+        "tags": [
+          "home"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Home - Help",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "VAmPI the Vulnerable API",
+                  "nullable": false
+                },
+                "help": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "VAmPI is a vulnerable on purpose API. It was created in order to evaluate the efficiency of third party tools in identifying vulnerabilities in APIs but it can also be used in learning/teaching purposes.",
+                  "nullable": false
+                },
+                "vulnerable": {
+                  "type": "number",
+                  "type_inferred": false,
+                  "example": 1,
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "GET /users/v1",
+        "path": "/users/v1",
+        "method": "GET",
+        "operation_id": "api_views.users.get_all_users",
+        "summary": "Retrieves all users",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "See basic info about all users",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "users": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "example": "mail1@mail.com",
+                        "nullable": false
+                      },
+                      "username": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "example": "name1",
+                        "nullable": false
+                      }
+                    },
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "GET /users/v1/_debug",
+        "path": "/users/v1/_debug",
+        "method": "GET",
+        "operation_id": "api_views.users.debug",
+        "summary": "Retrieves all details for all users",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "See all details of the users",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "users": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "admin": {
+                        "type": "boolean",
+                        "type_inferred": false,
+                        "example": false,
+                        "nullable": false
+                      },
+                      "email": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "example": "mail1@mail.com",
+                        "nullable": false
+                      },
+                      "password": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "example": "pass1",
+                        "nullable": false
+                      },
+                      "username": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "example": "name1",
+                        "nullable": false
+                      }
+                    },
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "POST /users/v1/register",
+        "path": "/users/v1/register",
+        "method": "POST",
+        "operation_id": "api_views.users.register_user",
+        "summary": "Register new user",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "name1",
+                "nullable": false
+              },
+              "password": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "pass1",
+                "nullable": false
+              },
+              "email": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "user@tempmail.com",
+                "nullable": false
+              }
+            },
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successfully created user",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Successfully registered. Login to receive an auth token.",
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "success",
+                    "fail"
+                  ],
+                  "example": "success",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "400",
+            "description": "Invalid request",
+            "content_type": null,
+            "json_schema": null
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "POST /users/v1/login",
+        "path": "/users/v1/login",
+        "method": "POST",
+        "operation_id": "api_views.users.login_user",
+        "summary": "Login to VAmPI",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "name1",
+                "nullable": false
+              },
+              "password": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "pass1",
+                "nullable": false
+              }
+            },
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Sucessfully logged in user",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "auth_token": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2NzAxNjA2MTcsImlhdCI6MTY3MDE2MDU1Nywic3ViIjoiSm9obi5Eb2UifQ.n17N4AxTbL4_z65-NR46meoytauPDjImUxrLiUMSTQw",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Successfully logged in.",
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "success",
+                    "fail"
+                  ],
+                  "example": "success",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "400",
+            "description": "Invalid request",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Password is not correct for the given username.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "GET /me",
+        "path": "/me",
+        "method": "GET",
+        "operation_id": "api_views.users.me",
+        "summary": "Retrieves currently logged in user",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "bearerAuth"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Display current user info",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "type_inferred": false,
+                  "properties": {
+                    "admin": {
+                      "type": "boolean",
+                      "type_inferred": false,
+                      "example": false,
+                      "nullable": false
+                    },
+                    "email": {
+                      "type": "string",
+                      "type_inferred": false,
+                      "example": "mail1@mail.com",
+                      "nullable": false
+                    },
+                    "username": {
+                      "type": "string",
+                      "type_inferred": false,
+                      "example": "name1",
+                      "nullable": false
+                    }
+                  },
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "success",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "401",
+            "description": "Unauthorized access due to expired, invalid, or missing token",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "Signature expired. Please log in again.",
+                    "Invalid token. Please log in again."
+                  ],
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /users/v1/login",
+            "producer_field": "auth_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "GET",
+        "operation_id": "api_views.users.get_by_username",
+        "summary": "Retrieves user by username",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [
+          {
+            "name": "username",
+            "location": "path",
+            "type": "string",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successfully display user info",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "name1",
+                  "nullable": false
+                },
+                "email": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "mail1@mail.com",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "404",
+            "description": "User not found",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "User not found",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /me",
+            "producer_field": "data.username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (data.username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1/_debug",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "DELETE /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "DELETE",
+        "operation_id": "api_views.users.delete_user",
+        "summary": "Deletes user by username (Only Admins)",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "bearerAuth"
+        ],
+        "path_params": [
+          {
+            "name": "username",
+            "location": "path",
+            "type": "string",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successfully deleted user",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "User deleted.",
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "success",
+                    "fail"
+                  ],
+                  "example": "success",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "401",
+            "description": "User not authorized",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Only Admins may delete users!",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "404",
+            "description": "User not found",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "User not found!",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /me",
+            "producer_field": "data.username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (data.username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1/_debug",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /users/v1/login",
+            "producer_field": "auth_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "PUT /users/v1/{username}/email",
+        "path": "/users/v1/{username}/email",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_email",
+        "summary": "Update users email",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "bearerAuth"
+        ],
+        "path_params": [
+          {
+            "name": "username",
+            "location": "path",
+            "type": "string",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "email": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "mail3@mail.com",
+                "nullable": false
+              }
+            },
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "204",
+            "description": "Successfully updated user email",
+            "content_type": null,
+            "json_schema": null
+          },
+          {
+            "status_code": "400",
+            "description": "Invalid request",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Please Provide a valid email address.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "401",
+            "description": "User not authorized",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Invalid token. Please log in again.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /me",
+            "producer_field": "data.username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (data.username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1/_debug",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /users/v1/login",
+            "producer_field": "auth_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "PUT /users/v1/{username}/password",
+        "path": "/users/v1/{username}/password",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_password",
+        "summary": "Update users password",
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "bearerAuth"
+        ],
+        "path_params": [
+          {
+            "name": "username",
+            "location": "path",
+            "type": "string",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "password": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "pass4",
+                "nullable": false
+              }
+            },
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "204",
+            "description": "Successfully updated users password",
+            "content_type": null,
+            "json_schema": null
+          },
+          {
+            "status_code": "400",
+            "description": "Invalid request",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Malformed Data",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "401",
+            "description": "User not authorized",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Invalid token. Please log in again.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /me",
+            "producer_field": "data.username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (data.username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "path",
+            "producer": "GET /users/v1/_debug",
+            "producer_field": "users[].username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (users[].username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /users/v1/login",
+            "producer_field": "auth_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /books/v1",
+        "path": "/books/v1",
+        "method": "GET",
+        "operation_id": "api_views.books.get_all_books",
+        "summary": "Retrieves all books",
+        "tags": [
+          "books"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "See all books",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "Books": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "book_title": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "user": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "POST /books/v1",
+        "path": "/books/v1",
+        "method": "POST",
+        "operation_id": "api_views.books.add_new_book",
+        "summary": "Add new book",
+        "tags": [
+          "books"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "bearerAuth"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "book_title": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "book99",
+                "nullable": false
+              },
+              "secret": {
+                "type": "string",
+                "type_inferred": false,
+                "example": "pass1secret",
+                "nullable": false
+              }
+            },
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successfully added a book",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Book has been added.",
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "success",
+                    "fail"
+                  ],
+                  "example": "success",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "400",
+            "description": "Invalid request",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Book Already exists!",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "401",
+            "description": "User not authorized",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Invalid token. Please log in again.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /users/v1/login",
+            "producer_field": "auth_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /books/v1/{book_title}",
+        "path": "/books/v1/{book_title}",
+        "method": "GET",
+        "operation_id": "api_views.books.get_by_title",
+        "summary": "Retrieves book by title along with secret",
+        "tags": [
+          "books"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "bearerAuth"
+        ],
+        "path_params": [
+          {
+            "name": "book_title",
+            "location": "path",
+            "type": "string",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successfully retrieve book info",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "array",
+              "type_inferred": false,
+              "items": {
+                "type": "object",
+                "type_inferred": false,
+                "properties": {
+                  "book_title": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "example": "bookTitle77",
+                    "nullable": false
+                  },
+                  "owner": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "example": "name1",
+                    "nullable": false
+                  },
+                  "secret": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "example": "secret for bookTitle77",
+                    "nullable": false
+                  }
+                },
+                "nullable": false
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "401",
+            "description": "User not authorized",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Invalid token. Please log in again.",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "404",
+            "description": "Book not found",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "fail"
+                  ],
+                  "example": "fail",
+                  "nullable": false
+                },
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "example": "Book not found!",
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "book_title",
+            "location": "path",
+            "producer": "GET /books/v1",
+            "producer_field": "Books[].book_title",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (Books[].book_title)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /users/v1/login",
+            "producer_field": "auth_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

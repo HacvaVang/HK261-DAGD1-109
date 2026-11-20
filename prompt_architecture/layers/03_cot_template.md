@@ -1,5 +1,3 @@
-# LAYER 3 --- CHAIN OF THOUGHT
-
 Thực hiện tuần tự các bước dưới đây. Chỉ cung cấp phần giải thích ngắn gọn, kết luận và bằng chứng hỗ trợ; không tiết lộ quá trình suy luận nội bộ chi tiết.
 
 ### Bước 1: Tìm hiểu cấu trúc API (Understand API Structure)

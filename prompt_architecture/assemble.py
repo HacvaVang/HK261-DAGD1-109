@@ -77,17 +77,10 @@ def read_text_file(path: Path) -> str:
 
 
 def load_system_prompt() -> str:
-    """Layer 1: System Prompt."""
     return read_text_file(LAYER_FILES["system_prompt"])
 
 
 def load_few_shot(categories: list[str]) -> str:
-    """
-    Layer 2: Few-shot Examples.
-
-    Đọc các file JSONL tương ứng với category được chọn.
-    Mỗi dòng trong file phải là một JSON object.
-    """
     blocks = []
 
     for category in categories:
@@ -166,12 +159,10 @@ def load_few_shot(categories: list[str]) -> str:
 
 
 def load_cot_template() -> str:
-    """Layer 3: Chain-of-Thought Template."""
     return read_text_file(LAYER_FILES["cot_template"])
 
 
 def load_output_schema() -> str:
-    """Layer 4: Output Schema."""
     return read_text_file(LAYER_FILES["output_schema"])
 
 
@@ -186,8 +177,6 @@ def add_section(title: str, content: str) -> str:
 
 def assemble_prompt(args: argparse.Namespace) -> str:
     """
-    Gộp các layer được bật thành một prompt hoàn chỉnh.
-
     Layer được thêm theo đúng thứ tự:
         1. System Prompt
         2. Few-shot Examples
