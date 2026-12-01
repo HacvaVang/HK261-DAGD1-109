@@ -11,7 +11,7 @@
 | Lần | Thư mục | Chế độ / cấu hình | Độ phủ | Bug bucket |
 |---|---|---|---|---|
 | 0 | `Test/` | `test` (mỗi request 1 lần) | 12/14 | 0 |
-| 1 | `FuzzLean-run1-timeout120/` | `fuzz-lean`, checker mặc định, timeout 120s | – | 1: `InvalidValueChecker_timeout` ở `PUT /users/v1/{username}/email` |
+| 1 | `FuzzLean-run1-timeout120/` | `fuzz-lean`, checker mặc định, timeout 120s (theo `restler-fuzzer` commit `6d984de`) | – | 1: `InvalidValueChecker_timeout` ở `PUT /users/v1/{username}/email` |
 | 2 | `run2-no-email/` | như lần 1, bỏ endpoint email khỏi spec, timeout 10s | 11/13 | 1: `InvalidValueChecker_500` ở `GET /users/v1/{username}` |
 | 3 | `run3-two-users/` | như lần 2, 2 user, token làm mới mỗi 50s | 10/13 | 1 (giống lần 2) |
 | 4A | `run4-namespace-A/` | chỉ bật `NameSpaceRule`, để mặc định | 11/13 | 0 (checker không được kích hoạt lần nào) |
@@ -56,18 +56,22 @@ vào các tham số này. Đây cũng là lý do `NameSpaceRule` không tự kí
 
 ## Đối chiếu với lỗ hổng đã biết của vAmPI
 
-| Lỗ hổng | OWASP 2023 | RESTler (mặc định) | RESTler (có hướng dẫn, 4B) | ZAP |
-|---|---|---|---|---|
-| SQL Injection `GET /users/v1/{username}` | API8 | **Có** (lỗi 500 lộ câu SQL) | – | Không |
-| Đổi mật khẩu người khác | API1 BOLA | Không | **Có** | Không |
-| Đọc sách của người khác `GET /books/v1/{book_title}` | API1 BOLA | Không | Không | Không |
-| Mass Assignment `admin: true` khi đăng ký | API3 BOPLA | Không | Không | Không |
-| Lộ dữ liệu `_debug` | API3 BOPLA | Không | **Có** | Không |
-| Liệt kê user / mật khẩu | API2 | Không | Không | Không |
-| RegexDoS đổi email | API4 | **Có** (timeout) | – | Không |
-| Không giới hạn tần suất | API4 | Không | Không | Không |
-| JWT ký bằng khóa yếu | API2 | Không | Không | Không |
-| **Tổng** | | **2/9** | **+2 → 4/9** | **0/9** |
+Phạm vi nghiên cứu (theo định hướng của thầy, 2026-11-18): **BOLA (API1), BOPLA (API3), BFLA (API5)**.
+Lỗi 500 hay timeout chỉ là bug/crash, không tự động tính là lỗ hổng; hai phát hiện "SQLi" và "RegexDoS" của
+RESTler dưới đây là do người phân tích suy ra từ nội dung response, và đều nằm ngoài phạm vi.
+
+| Lỗ hổng | OWASP 2023 | Phạm vi | RESTler (mặc định) | RESTler (có hướng dẫn, 4B) | ZAP |
+|---|---|---|---|---|---|
+| Đổi mật khẩu người khác | API1 BOLA | **Trong** | Không | **Có** | Không |
+| Đọc sách của người khác `GET /books/v1/{book_title}` | API1 BOLA | **Trong** | Không | Không | Không |
+| Mass Assignment `admin: true` khi đăng ký | API3 BOPLA | **Trong** | Không | Không | Không |
+| Lộ dữ liệu `_debug` | API3 BOPLA | **Trong** | Không | **Có** | Không |
+| **Tổng trong phạm vi** | | | **0/4** | **2/4** (+6 báo giả) | **0/4** |
+| SQL Injection `GET /users/v1/{username}` | Injection | Ngoài | lỗi 500 lộ câu SQL | – | Không |
+| RegexDoS đổi email | API4 | Ngoài | timeout | – | Không |
+| Liệt kê user / mật khẩu | API2 | Ngoài | Không | Không | Không |
+| Không giới hạn tần suất | API4 | Ngoài | Không | Không | Không |
+| JWT ký bằng khóa yếu | API2 | Ngoài | Không | Không | Không |
 
 ## Chạy lại
 

@@ -28,26 +28,30 @@ Hai lần quét báo SQLi ở hai chỗ khác nhau, còn chỗ có SQLi thật (
 Danh sách theo tài liệu challenge của crAPI (bỏ các challenge của chatbot). Cần đối chiếu lại với
 `docs/challenges.md` trong repo crAPI trước khi đưa vào báo cáo.
 
-| # | Challenge | OWASP API 2023 | ZAP |
-|---|---|---|---|
-| 1 | Xem vị trí xe của người khác (`/vehicle/{vehicleId}/location`) | API1 BOLA | Không |
-| 2 | Xem báo cáo mechanic của người khác (`mechanic_report?report_id=`) | API1 BOLA | Không |
-| 3 | Đặt lại mật khẩu người khác (dò OTP ở check-otp v2) | API2 Broken Auth | Không (chỉ báo SQLi giả ở đây) |
-| 4 | API lộ thông tin nhạy cảm của user khác (email, vehicleid trong posts) | API3 BOPLA | Không |
-| 5 | API lộ thuộc tính nội bộ của video | API3 BOPLA | Không |
-| 6 | DoS lớp 7 qua `contact_mechanic` (`repeat_request_if_failed`) | API4 | Không |
-| 7 | Xóa video của người khác (endpoint admin) | API5 BFLA | Không |
-| 8 | Nhận hàng miễn phí (sửa trạng thái/số lượng đơn hàng) | API3 BOPLA | Không |
-| 9 | Tăng số dư > $1000 | API3 BOPLA | Không |
-| 10 | Sửa thuộc tính nội bộ của video (`conversion_params`) | API3 BOPLA | Không |
-| 11 | SSRF: bắt crAPI gọi google.com (`contact_mechanic`) | API7 SSRF | **Có** (báo là RFI) |
-| 12 | NoSQL injection lấy coupon miễn phí (`validate-coupon`) | API8 / Injection | Không |
-| 13 | SQL injection dùng lại coupon đã dùng (`apply_coupon`) | API8 / Injection | Không |
-| 14 | Endpoint không kiểm tra xác thực | API2 Broken Auth | Không |
-| 15 | Giả mạo JWT | API2 Broken Auth | Không |
+Phạm vi nghiên cứu (theo định hướng của thầy, 2026-11-18): **BOLA (API1), BOPLA (API3), BFLA (API5)**;
+các challenge khác ngoài phạm vi, chỉ ghi để tham khảo.
 
-**Kết quả baseline: ZAP phát hiện 1/15 challenge** (SSRF, chỉ ở lần có xác thực),
-cùng ít nhất 2 cảnh báo SQLi nghi là báo giả. Không phát hiện được lỗ hổng BOLA, BFLA hay BOPLA nào.
+| # | Challenge | OWASP API 2023 | Phạm vi | ZAP |
+|---|---|---|---|---|
+| 1 | Xem vị trí xe của người khác (`/vehicle/{vehicleId}/location`) | API1 BOLA | **Trong** | Không |
+| 2 | Xem báo cáo mechanic của người khác (`mechanic_report?report_id=`) | API1 BOLA | **Trong** | Không |
+| 4 | API lộ thông tin nhạy cảm của user khác (email, vehicleid trong posts) | API3 BOPLA | **Trong** | Không |
+| 5 | API lộ thuộc tính nội bộ của video | API3 BOPLA | **Trong** | Không |
+| 7 | Xóa video của người khác (endpoint admin) | API5 BFLA | **Trong** | Không |
+| 8 | Nhận hàng miễn phí (sửa trạng thái/số lượng đơn hàng) | API3 BOPLA | **Trong** | Không |
+| 9 | Tăng số dư > $1000 | API3 BOPLA | **Trong** | Không |
+| 10 | Sửa thuộc tính nội bộ của video (`conversion_params`) | API3 BOPLA | **Trong** | Không |
+| 3 | Đặt lại mật khẩu người khác (dò OTP ở check-otp v2) | API2 Broken Auth | Ngoài | Không (chỉ báo SQLi giả ở đây) |
+| 6 | DoS lớp 7 qua `contact_mechanic` (`repeat_request_if_failed`) | API4 | Ngoài | Không |
+| 11 | SSRF: bắt crAPI gọi google.com (`contact_mechanic`) | API7 SSRF | Ngoài | **Có** (báo là RFI) |
+| 12 | NoSQL injection lấy coupon miễn phí (`validate-coupon`) | Injection | Ngoài | Không |
+| 13 | SQL injection dùng lại coupon đã dùng (`apply_coupon`) | Injection | Ngoài | Không |
+| 14 | Endpoint không kiểm tra xác thực | API2 Broken Auth | Ngoài | Không |
+| 15 | Giả mạo JWT | API2 Broken Auth | Ngoài | Không |
+
+**Kết quả baseline trong phạm vi: ZAP phát hiện 0/8.** Ngoài phạm vi: 1/7 (SSRF, chỉ ở lần có xác thực),
+cùng ít nhất 2 cảnh báo SQLi nghi là báo giả (dấu hiệu chỉ là lỗi 500 hoặc so sánh response; lỗi 500 bản thân nó
+chỉ là bug, không tính là lỗ hổng).
 
 ## Chạy lại
 
