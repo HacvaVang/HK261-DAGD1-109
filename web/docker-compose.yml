@@ -18,7 +18,7 @@ services:
 
   # Lab: vAmPI có lỗ hổng (để đo TP)
   vampi:
-    image: erev0s/vampi:latest
+    image: erev0s/vampi:latest@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
     restart: unless-stopped
     environment:
       - vulnerable=1
@@ -29,7 +29,7 @@ services:
 
   # Lab: vAmPI đã vá (để đo FP)
   vampi-secure:
-    image: erev0s/vampi:latest
+    image: erev0s/vampi:latest@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
     restart: unless-stopped
     environment:
       - vulnerable=0
@@ -40,7 +40,7 @@ services:
 
   # Lab: OWASP Juice Shop (chủ yếu để chạy baseline ZAP; spec OpenAPI chỉ phủ vài endpoint B2B)
   juice-shop:
-    image: bkimminich/juice-shop:latest
+    image: bkimminich/juice-shop:latest@sha256:877fc77b12d72b42e486eb09b6b1711cc56514306d92006b284e7e7cf076a809
     restart: unless-stopped
     ports:
       - "3000:3000"
