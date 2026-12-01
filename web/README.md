@@ -156,15 +156,20 @@ Kết quả hiện tại: **17 test pass** (gồm 3 test trong `test_pins.py` ki
 
 | App | Recall | Precision |
 |---|---|---|
-| crAPI | 18/18 | 37/38 |
+| crAPI | 18/18 | 38/38 |
 | vAmPI | 5/5 | 13/13 |
 | FastAPI-old | 13/13 | 13/13 |
 | Petstore (kiểm thử mù, không tinh chỉnh theo spec này) | 10/10 | 23/23 |
-| **Tổng** | **46/46 = 100%** | **86/87 = 99%** |
+| **Tổng** | **46/46 = 100%** | **87/87 = 100%** |
 
 Phụ thuộc xác thực đo riêng (mọi endpoint cần auth trỏ đúng về endpoint đăng nhập) vì quá dễ, gộp vào sẽ làm
-đẹp số liệu. Cạnh thừa còn lại ở crAPI (`vehicleId` lấy từ response của comment) nhiều khả năng là thiếu sót của
-ground truth.
+đẹp số liệu.
+
+Ground truth crAPI được rà lại ngày 2026-12-01 theo các challenge trong phạm vi (BOLA, BOPLA, BFLA): thêm
+`POST .../posts/{postId}/comment` làm producer của `vehicleId` (response có `author.vehicleid`) và
+`POST /workshop/api/merchant/contact_mechanic` làm producer của `report_id` (response có `report_link ...?report_id=`).
+Mục `out_of_band` ghi các giá trị không lấy được từ API (`vin`, `pincode` của `add_vehicle` nằm trong email), không
+tính vào recall/precision.
 
 Ground truth nằm ở `backend/tests/ground_truth/*.json`, mỗi quan hệ ghi `consumer`, `param` và danh sách
 `accepted_producers`. Muốn thêm app mới: thêm spec vào `tests/specs/`, viết file ground truth, thêm tên file vào
@@ -213,7 +218,7 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Việc (theo mô tả đề tài) | Tình trạng |
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
-| Đồ thị phụ thuộc (KPI > 85%) | Xong, recall 100% / precision 99% trên REST |
+| Đồ thị phụ thuộc (KPI > 85%) | Xong, recall 100% / precision 100% trên 4 spec |
 | Resource Tree | Xong, chưa có ground truth để đo |
 | Lab vAmPI, crAPI, Juice Shop | Xong; lab thay DVGA đã được duyệt, đang chọn |
 | Ghim phiên bản spec và Docker image | Xong ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |

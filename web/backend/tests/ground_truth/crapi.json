@@ -9,7 +9,8 @@
     "GET /identity/api/v2/vehicle/vehicles",
     "POST /community/api/v2/community/posts",
     "GET /community/api/v2/community/posts/{postId}",
-    "GET /community/api/v2/community/posts/recent"
+    "GET /community/api/v2/community/posts/recent",
+    "POST /community/api/v2/community/posts/{postId}/comment"
    ]
   },
   {
@@ -113,7 +114,8 @@
    "param": "report_id",
    "accepted_producers": [
     "GET /workshop/api/mechanic/receive_report",
-    "GET /workshop/api/mechanic/service_requests"
+    "GET /workshop/api/mechanic/service_requests",
+    "POST /workshop/api/merchant/contact_mechanic"
    ]
   },
   {
@@ -154,5 +156,13 @@
    "POST /identity/api/auth/login",
    "POST /identity/api/auth/v2.7/user/login-with-token"
   ]
- }
+ },
+ "out_of_band": [
+  {
+   "consumer": "POST /identity/api/v2/vehicle/add_vehicle",
+   "params": ["vin", "pincode"],
+   "source": "MailHog (email khi đăng ký), không có endpoint nào trong spec trả về",
+   "note": "Không tính vào recall/precision. Cần cho fixture tài khoản có xe."
+  }
+ ]
 }
