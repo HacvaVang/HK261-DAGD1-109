@@ -1,0 +1,60 @@
+This file contains the failing requests, ordered by the number of blocked dependent requests.
+To improve coverage, fix the failing requests in the order listed in this file.
+
+Note: some requests are labeled as 'sequence failure'.
+This means the request depends on another request that is failing intermittently.
+For example, a DELETE request for a resource may be skipped because the resource
+PUT request failed due to exceeding quota.  The same PUT request succeeded earlier (and may
+succeed later depending on the resource clean-up behavior in the service), so it is
+considered an intermittent failure.
+
+-----------------------------------------------
+Request: Get /workshop/api/mechanic
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> GET /workshop/api/mechanic HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 301 Moved Permanently\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:32:38 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 0\r\nConnection: keep-alive\r\nLocation: /workshop/api/mechanic/\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> GET /workshop/api/mechanic HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 301 Moved Permanently\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:32:38 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 0\r\nConnection: keep-alive\r\nLocation: /workshop/api/mechanic/\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n
+
+
+-----------------------------------------------
+Request: Post /identity/api/v2/vehicle/add_vehicle
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "pincode":"9896",\n    "vin":"0IOJO38SMVL663989"}\r\n
+	< HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:55:49 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{"message":"Sorry, This Vehicle is already added.","status":403}\r\n0\r\n\r\n
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "pincode":"9896",\n    "vin":"fuzzstring"}\r\n
+	< HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:56:02 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{"message":"Sorry, This Vehicle is already added.","status":403}\r\n0\r\n\r\n
+
+
+	+++ Combination 3 +++:
+	Request sequence: 
+	> POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "pincode":"fuzzstring",\n    "vin":"0IOJO38SMVL663989"}\r\n
+	< HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:56:02 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n1df\r\n{"message":"Validation failed","details":"org.springframework.validation.BeanPropertyBindingResult: 1 errors\nField error in object 'vehicleForm' on field 'pincode': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]"}\r\n0\r\n\r\n
+
+
+	+++ Combination 4 +++:
+	Request sequence: 
+	> POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "pincode":"fuzzstring",\n    "vin":"fuzzstring"}\r\n
+	< HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:56:03 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n1df\r\n{"message":"Validation failed","details":"org.springframework.validation.BeanPropertyBindingResult: 1 errors\nField error in object 'vehicleForm' on field 'pincode': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]"}\r\n0\r\n\r\n
+
+
+	+++ Combination 5 +++:
+	Request sequence: 
+	> POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{"pincode":"9896","vin":"0IOJO38SMVL663989"}
+	< HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 18:56:03 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{"message":"Sorry, This Vehicle is already added.","status":403}\r\n0\r\n\r\n
+
+

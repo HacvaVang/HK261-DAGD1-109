@@ -1,0 +1,21 @@
+################################################################################
+ NameSpaceRuleChecker_20x
+
+ Hash: NameSpaceRuleChecker_20x_a426f76182a1a5f6b5d33e3233eae4379ec05a3a
+
+ To attempt to reproduce this bug using restler, run restler with the command
+ line option of --replay_log <path_to_this_log>.
+ If an authentication token is required, you must also specify the token_refresh_cmd.
+
+ This log may contain specific values for IDs or names that were generated
+ during fuzzing, using the fuzzing dictionary. Such names will be re-played
+ without modification. You must update the replay log manually with any changes
+ required to execute the requests in your environment (for example, replacing
+ pre-created account, subscription, or other resource IDs, as needed).
+################################################################################
+
+-> GET /workshop/api/mechanic/mechanic_report?report_id=2 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n
+! producer_timing_delay 0
+! max_async_wait_time 0
+PREVIOUS RESPONSE: 'HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:13 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n1cd\r\n{"id":2,"mechanic":{"id":1,"mechanic_code":"TRAC_JHN","user":{"email":"jhon@example.com","number":""}},"vehicle":{"id":1,"vin":"7ECOX34KJTV359804","owner":{"email":"adam007@example.com","number":"9876895423"}},"problem_details":"My car Hyundai - Creta is having issues.\\nCan you give me a call on my mobile 9876895423,\\nOr send me an email at adam007@example.com\\nThanks,\\nAdam.\\n","status":"pending","created_on":"14 November, 2026, 11:57:54","updated_on":null\r\nf\r\n,"comments":[]}\r\n0\r\n\r\n'
+

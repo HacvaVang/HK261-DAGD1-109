@@ -1,0 +1,21 @@
+################################################################################
+ NameSpaceRuleChecker_20x
+
+ Hash: NameSpaceRuleChecker_20x_59b62dd5c54ace6ce6fa3981cbcda58c7a94b5d3
+
+ To attempt to reproduce this bug using restler, run restler with the command
+ line option of --replay_log <path_to_this_log>.
+ If an authentication token is required, you must also specify the token_refresh_cmd.
+
+ This log may contain specific values for IDs or names that were generated
+ during fuzzing, using the fuzzing dictionary. Such names will be re-played
+ without modification. You must update the replay log manually with any changes
+ required to execute the requests in your environment (for example, replacing
+ pre-created account, subscription, or other resource IDs, as needed).
+################################################################################
+
+-> GET /workshop/api/mechanic/service_requests?limit=30&offset=0 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n
+! producer_timing_delay 0
+! max_async_wait_time 0
+PREVIOUS RESPONSE: 'HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:34 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n34\r\n{"service_requests":[],"next_offset":null,"previous_\r\n17\r\noffset":null,"count":0}\r\n0\r\n\r\n'
+

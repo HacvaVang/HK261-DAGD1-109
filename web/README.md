@@ -201,14 +201,18 @@ ZAP không phát hiện được lỗ hổng BOLA, BFLA hay BOPLA nào ở cả 
 
 ## Baseline RESTler
 
-Build image từ `microsoft/restler-fuzzer`, chạy `compile` → `test` → `fuzz-lean`.
-Chi tiết từng lần chạy, cấu hình và đánh giá từng bug: [`baseline/restler/vampi_baseline.md`](baseline/restler/vampi_baseline.md).
+Build image từ `microsoft/restler-fuzzer`, chạy `compile` → `test` → `fuzz-lean`. Chi tiết từng lần chạy, cấu hình
+và đánh giá từng bug: [`baseline/restler/vampi_baseline.md`](baseline/restler/vampi_baseline.md),
+[`baseline/restler/crapi_baseline.md`](baseline/restler/crapi_baseline.md).
 
 - vAmPI, checker mặc định: trong phạm vi **0/4**. Hai bug RESTler báo (lỗi 500 ở `GET /users/v1/{username}`,
   timeout ở đổi email) là dấu hiệu của SQLi và RegexDoS, đều ngoài phạm vi
 - vAmPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **2/4** (đổi mật khẩu người khác,
   `_debug`), kèm 6 báo giả
-- Đồ thị phụ thuộc RESTler tự suy ra trên vAmPI: recall **0/5** (parser của đề tài: 5/5)
+- crAPI, checker mặc định: trong phạm vi **0/8** (3 bug đều là lỗi 500, ngoài phạm vi)
+- crAPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **1/8** (BOLA `mechanic_report`, cần
+  xác nhận), kèm 5 báo giả (endpoint list theo user) và 4 lỗi 500
+- Đồ thị phụ thuộc RESTler tự suy ra: recall **0/5** trên vAmPI, **7/18** trên crAPI (parser của đề tài: 5/5, 18/18)
 
 So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_deps.py <dependencies.json> <ground_truth>.json`
 (chạy trong container `api`, từ `/app`).
@@ -223,7 +227,7 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Lab vAmPI, crAPI, Juice Shop | Xong; lab thay DVGA đã được duyệt, đang chọn |
 | Ghim phiên bản spec và Docker image | Xong ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
 | Baseline ZAP | Xong cho vAmPI, crAPI |
-| Baseline RESTler | Xong cho vAmPI; crAPI chưa |
+| Baseline RESTler | Xong cho vAmPI và crAPI |
 | Orchestrator / Test Runner, CI/CD | Chưa |
 | Feedback Loop | Chưa |
 | Báo cáo (SARIF / PDF / Markdown) | Chưa |

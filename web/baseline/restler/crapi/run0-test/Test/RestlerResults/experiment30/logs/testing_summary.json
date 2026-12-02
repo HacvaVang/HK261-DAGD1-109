@@ -1,0 +1,22 @@
+{
+    "final_spec_coverage": "17 / 44",
+    "rendered_requests": "0 / 44",
+    "rendered_requests_valid_status": "17 / 0",
+    "num_fully_valid": 17,
+    "num_sequence_failures": 0,
+    "num_invalid_by_failed_resource_creations": 0,
+    "total_object_creations": 0,
+    "total_requests_sent": {
+        "gc": 0,
+        "main_driver": 91
+    },
+    "bug_buckets": {
+        "main_driver_500": 5
+    },
+    "reproducible_bug_buckets": {
+        "main_driver_500": 5
+    },
+    "settings": {
+        "random_seed": 12345
+    }
+}

@@ -1,0 +1,197 @@
+Testing request: /workshop/api/management/users/all GET
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_int
+Fuzzing request block 17, type: restler_fuzzable_int
+Tested 200 combinations for request /workshop/api/management/users/all GET, combination 1
+Testing request: /identity/api/v2/vehicle/vehicles GET
+Testing request: /identity/api/auth/login POST
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 20, type: restler_fuzzable_string
+Fuzzing request block 22, type: restler_fuzzable_string
+Tested 200 combinations for request /identity/api/auth/login POST, combination 1
+Testing request: /workshop/api/mechanic GET
+Testing request: /workshop/api/mechanic GET
+Testing request: /community/api/v2/community/posts/recent GET
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 16, type: restler_fuzzable_int
+Fuzzing request block 19, type: restler_fuzzable_int
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+
+Suspect sequence: 500
+GET /community/api/v2/community/posts/recent
+Tested 200 combinations for request /community/api/v2/community/posts/recent GET, combination 1
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 22, type: restler_fuzzable_string
+Fuzzing request block 24, type: restler_fuzzable_string
+Tested 200 combinations for request /identity/api/v2/vehicle/add_vehicle POST, combination 1
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 22, type: restler_fuzzable_string
+Fuzzing request block 25, type: restler_fuzzable_string
+Tested 200 combinations for request /identity/api/v2/vehicle/add_vehicle POST, combination 5
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Testing request: /identity/api/v2/vehicle/add_vehicle POST
+Testing request: /workshop/api/shop/products POST
+Found 3 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 20, type: restler_fuzzable_string
+Fuzzing request block 22, type: restler_fuzzable_string
+Fuzzing request block 24, type: restler_fuzzable_string
+Tested 300 combinations for request /workshop/api/shop/products POST, combination 1
+Testing request: /workshop/api/mechanic/receive_report GET
+Found 3 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 12, type: restler_fuzzable_string
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report
+
+Suspect sequence: 500
+GET /workshop/api/mechanic/receive_report

@@ -1,0 +1,25 @@
+{
+    "final_spec_coverage": "13 / 37",
+    "rendered_requests": "0 / 37",
+    "rendered_requests_valid_status": "13 / 0",
+    "num_fully_valid": 13,
+    "num_sequence_failures": 0,
+    "num_invalid_by_failed_resource_creations": 0,
+    "total_object_creations": 0,
+    "total_requests_sent": {
+        "gc": 0,
+        "main_driver": 86,
+        "NameSpaceRuleChecker": 6
+    },
+    "bug_buckets": {
+        "NameSpaceRuleChecker_20x": 6,
+        "main_driver_500": 4
+    },
+    "reproducible_bug_buckets": {
+        "NameSpaceRuleChecker_20x": 0,
+        "main_driver_500": 4
+    },
+    "settings": {
+        "random_seed": 12345
+    }
+}

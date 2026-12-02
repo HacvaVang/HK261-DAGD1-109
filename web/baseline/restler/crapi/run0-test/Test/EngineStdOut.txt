@@ -1,0 +1,43 @@
+2026-12-01 15:11:15.844: Initializing: Garbage collection every 30 seconds.
+2026-12-01 15:11:16.897: Generation: 1 
+2026-12-01 15:11:53.170: Terminating garbage collection. Waiting for max 300 seconds. 
+Traceback (most recent call last):
+  File "/RESTler/engine/engine/core/fuzzer.py", line 43, in run
+    self._num_total_sequences = driver.generate_sequences(
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._fuzzing_requests, self._checkers, self._fuzzing_jobs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._garbage_collector
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/RESTler/engine/engine/core/driver.py", line 832, in generate_sequences
+    seq_collection = render_with_cache(seq_collection, fuzzing_pool, checkers,
+                                    generation, global_lock, seq_rendering_cache,
+                                    garbage_collector)
+  File "/RESTler/engine/engine/core/driver.py", line 460, in render_with_cache
+    valid_renderings = render_one(prefix_seq_to_render, sequences_count, checkers, generation, global_lock, garbage_collector)
+  File "/RESTler/engine/engine/core/driver.py", line 219, in render_one
+    renderings = current_seq.render(candidate_values_pool, global_lock)
+  File "/RESTler/engine/engine/core/sequences.py", line 637, in render
+    self.send_rendered_request(request, rendered_data, parser, tracked_parameters,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               updated_writer_variables, replay_blocks, lock)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/RESTler/engine/engine/core/sequences.py", line 384, in send_rendered_request
+    response = request_utilities.send_request_data(rendered_data)
+  File "/RESTler/engine/engine/core/request_utilities.py", line 453, in send_request_data
+    success, response = main_sock.sendRecv(rendered_data,
+                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+        req_timeout_sec, reconnect=reconnect)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/RESTler/engine/engine/transport_layer/messaging.py", line 116, in sendRecv
+    received_response = self._recvResponse(req_timeout_sec, http_method_name)
+  File "/RESTler/engine/engine/transport_layer/messaging.py", line 296, in _recvResponse
+    data += decode_buf(buf)
+            ~~~~~~~~~~^^^^^
+  File "/RESTler/engine/engine/transport_layer/messaging.py", line 274, in decode_buf
+    return buf.decode(UTF8)
+           ~~~~~~~~~~^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 391: invalid start byte
+
