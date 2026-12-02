@@ -25,8 +25,10 @@ Hai lần quét báo SQLi ở hai chỗ khác nhau, còn chỗ có SQLi thật (
 
 ## Đối chiếu với challenge chính thức của crAPI
 
-Danh sách theo tài liệu challenge của crAPI (bỏ các challenge của chatbot). Cần đối chiếu lại với
-`docs/challenges.md` trong repo crAPI trước khi đưa vào báo cáo.
+Danh sách theo `docs/challenges.md` của crAPI (https://github.com/OWASP/crAPI/blob/develop/docs/challenges.md),
+đã đối chiếu ngày 2026-12-03: khớp đủ 15 challenge 1–15 (số thứ tự và tên). Không tính 3 challenge LLM/chatbot
+(16–18) và "3 secret challenges" không được mô tả; cả hai đều ngoài phạm vi. Tài liệu xếp nhóm theo OWASP 2019:
+"Excessive Data Exposure" (4, 5) và "Mass Assignment" (8, 9, 10) được quy về BOPLA (API3) của OWASP 2023.
 
 Phạm vi nghiên cứu (theo định hướng của thầy, 2026-11-18): **BOLA (API1), BOPLA (API3), BFLA (API5)**;
 các challenge khác ngoài phạm vi, chỉ ghi để tham khảo.

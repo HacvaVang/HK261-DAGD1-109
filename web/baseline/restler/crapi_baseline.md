@@ -30,7 +30,7 @@ tham số định danh object (`report_id`) mới là BOLA thật.
 
 | # | Request (user2 gửi lại) | Có object id? | Đánh giá |
 |---|---|---|---|
-| 3 | `GET /workshop/api/mechanic/mechanic_report?report_id=2` | **Có** (`report_id`) | **BOLA, trong phạm vi** (challenge 2). Cần xác nhận report_id=2 thuộc user khác |
+| 3 | `GET /workshop/api/mechanic/mechanic_report?report_id=2` | **Có** (`report_id`) | **BOLA, trong phạm vi** (challenge 2). `rt_b` là tài khoản mới chưa tạo report nào mà vẫn đọc được report_id=2 (dữ liệu seed của user khác) → đúng BOLA. Lưu ý: RESTler tới được đây nhờ giá trị ví dụ `report_id=2` trong spec, không phải nhờ xâu chuỗi từ response của endpoint khác |
 | 1 | `GET /identity/api/v2/vehicle/vehicles` | Không | Báo giả: list xe của chính user |
 | 2 | `GET /community/api/v2/community/posts/recent` | Không | Báo giả: feed cộng đồng, ai đăng nhập cũng đọc được |
 | 4 | `GET /workshop/api/shop/orders/all` | Không | Báo giả: list đơn của chính user |
@@ -52,6 +52,8 @@ RESTler bỏ sót `vehicleId`, `report_id`, `video_id` (endpoint admin) và chu�
 cần cho các challenge BOLA/BFLA. Đây là lý do độ phủ thấp (fuzzer điền giá trị bịa vào path param → 400).
 
 ## Đối chiếu với challenge trong phạm vi
+
+Danh sách challenge đã đối chiếu với `docs/challenges.md` của crAPI ngày 2026-12-03 (xem `../zap/crapi_baseline.md`).
 
 | # | Challenge | OWASP | RESTler (mặc định) | RESTler (+NameSpaceRule) | ZAP |
 |---|---|---|---|---|---|

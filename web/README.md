@@ -210,8 +210,8 @@ và đánh giá từng bug: [`baseline/restler/vampi_baseline.md`](baseline/rest
 - vAmPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **2/4** (đổi mật khẩu người khác,
   `_debug`), kèm 6 báo giả
 - crAPI, checker mặc định: trong phạm vi **0/8** (3 bug đều là lỗi 500, ngoài phạm vi)
-- crAPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **1/8** (BOLA `mechanic_report`, cần
-  xác nhận), kèm 5 báo giả (endpoint list theo user) và 4 lỗi 500
+- crAPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **1/8** (BOLA `mechanic_report`:
+  tài khoản mới đọc được report của user khác), kèm 5 báo giả (endpoint list theo user) và 4 lỗi 500
 - Đồ thị phụ thuộc RESTler tự suy ra: recall **0/5** trên vAmPI, **7/18** trên crAPI (parser của đề tài: 5/5, 18/18)
 
 So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_deps.py <dependencies.json> <ground_truth>.json`

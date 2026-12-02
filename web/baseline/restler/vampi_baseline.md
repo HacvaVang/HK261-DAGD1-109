@@ -52,9 +52,14 @@ vào các tham số này. Đây cũng là lý do `NameSpaceRule` không tự kí
 | 7 | `GET /users/v1` | 200 | Báo giả: endpoint công khai |
 | 8 | `POST /books/v1` | 200, "Book has been added" | Báo giả: thao tác bình thường |
 
-2 đúng / 8 báo, tỷ lệ báo giả 75%. Bucket #2 mới dựa vào mã 204; chưa kiểm tra lại mật khẩu đã đổi thật.
+2 đúng / 8 báo, tỷ lệ báo giả 75%. Bucket #2 dựa vào mã 204 (request thành công khi user2 đổi mật khẩu của user1);
+README vAmPI liệt kê đây là lỗ hổng "Unauthorized Password Change" có sẵn, nên khớp với tài liệu. `fuzzstring` trong
+path là do RESTler không nối được `{username}`; khi thay bằng username thật thì đúng là endpoint không kiểm tra chủ sở hữu.
 
 ## Đối chiếu với lỗ hổng đã biết của vAmPI
+
+Danh sách đã đối chiếu với README của vAmPI ngày 2026-12-03, khớp đủ 9 mục (xem `../zap/vampi_baseline.md`).
+README xác nhận token mặc định sống 60 giây (`tokentimetolive=60`), đúng với ghi chú về `token_refresh_interval` ở trên.
 
 Phạm vi nghiên cứu (theo định hướng của thầy, 2026-11-18): **BOLA (API1), BOPLA (API3), BFLA (API5)**.
 Lỗi 500 hay timeout chỉ là bug/crash, không tự động tính là lỗ hổng; hai phát hiện "SQLi" và "RegexDoS" của

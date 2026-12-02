@@ -15,7 +15,9 @@
 
 ## Đối chiếu với lỗ hổng đã biết của vAmPI
 
-Danh sách lỗ hổng lấy theo README của vAmPI (cần đối chiếu lại với README trước khi đưa vào báo cáo).
+Danh sách lỗ hổng lấy theo mục "List of Vulnerabilities" trong README của vAmPI
+(https://github.com/erev0s/VAmPI), đã đối chiếu ngày 2026-12-03: khớp đủ 9 mục. README không gắn endpoint cho
+từng lỗ hổng; cột endpoint dưới đây là do nhóm suy ra từ bảng endpoint của README.
 Phạm vi nghiên cứu (theo định hướng của thầy, 2026-11-18): **BOLA (API1), BOPLA (API3), BFLA (API5)**;
 các loại khác ngoài phạm vi, chỉ ghi để tham khảo.
 
