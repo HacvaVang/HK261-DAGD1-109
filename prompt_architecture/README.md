@@ -1,0 +1,261 @@
+# Prompt Architecture
+
+Thư mục `prompt_architecture` quản lý các thành phần dùng để xây dựng prompt phân tích bảo mật API, lưu prompt đã ghép và gửi dữ liệu OpenAPI IR tới mô hình LLM chạy local bằng Ollama.
+
+Luồng sử dụng chính:
+
+```text
+layers/ + prompt/ --> assemble.py --> assembled/*.md
+                                        |
+                                        v
+openapi_ir/*.json --> test_prompt.py --> Ollama --> result.json
+```
+
+## Cấu trúc thư mục
+
+```text
+prompt_architecture/
+|-- README.md
+|-- assemble.py
+|-- test_prompt.py
+|-- "Cách để tải LLM local để chạy system prompt.md"
+|-- layers/
+|   |-- 01_system_prompt.md
+|   |-- 01_system_prompt_revised.md
+|   |-- 03_cot_template.md
+|   `-- 04_output.schema.json
+|-- prompt/
+|   |-- API1_2023/
+|   |-- API2_2023/
+|   |-- API3_2023/
+|   |-- API5_2023/
+|   |-- API7_2023/
+|   `-- sample/
+|       |-- record.schema.json
+|       |-- sample_eval.jsonl
+|       |-- sample_fewshot.jsonl
+|       `-- validate_data.py
+|-- assembled/
+|   `-- <version>_<timestamp>.md
+`-- openapi_ir/
+    `-- *.json
+```
+
+### Thành phần chính
+
+- `assemble.py`: ghép các layer thành prompt hoàn chỉnh và lưu file mới vào `assembled/`.
+- `test_prompt.py`: đọc prompt mới nhất trong `assembled/`, đọc dữ liệu trong `openapi_ir/`, gọi Ollama và lưu phản hồi JSON.
+- `layers/01_system_prompt.md` và `01_system_prompt_revised.md`: nội dung system prompt dùng để định nghĩa vai trò, taxonomy và quy tắc phân tích. Script assembly mặc định sử dụng bản `_revised`.
+- `layers/03_cot_template.md`: hướng dẫn quy trình phân tích từng bước.
+- `layers/04_output.schema.json`: JSON Schema bắt buộc cho phản hồi của mô hình.
+- `prompt/`: các bộ dữ liệu Few-shot/Eval được tổ chức theo API Security category.
+- `prompt/sample/record.schema.json`: JSON Schema dùng để kiểm tra từng dòng dữ liệu Few-shot/Eval.
+- `prompt/sample/validate_data.py`: kiểm tra dữ liệu Few-shot/Eval, trùng lặp, coverage và rò rỉ dữ liệu giữa hai tập.
+- `openapi_ir/`: dữ liệu IR được chuẩn hóa từ OpenAPI/Swagger để mô hình phân tích.
+- `assembled/`: lịch sử các prompt đã được ghép. Tên file có dạng `<version>_<YYYYMMDD_HHMMSS>.md`.
+
+## Yêu cầu
+
+- Windows với PowerShell.
+- Python 3.10 trở lên.
+- Ollama.
+- Model `llama3.1:8b`.
+- Gói Python `jsonschema` chỉ cần cho bước validation Few-shot/Eval.
+
+## 1. Cài Ollama và tải model
+
+Mở PowerShell và chạy:
+
+```powershell
+irm https://ollama.com/install.ps1 | iex
+ollama --version
+ollama pull llama3.1:8b
+ollama run llama3.1:8b
+```
+
+Sau khi kiểm tra model bằng `ollama run llama3.1:8b`, thoát phiên chat bằng lệnh `/bye` và để Ollama chạy nền.
+
+Kiểm tra API Ollama:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:11434/api/tags"
+```
+
+## 2. Chuẩn bị Python
+
+Chạy từ thư mục gốc của repository:
+
+```powershell
+cd D:\DACN\AI-Assisted-API-Vulnerability-Scanner-for-automated-security-testing
+py -m pip install jsonschema
+```
+
+Không bắt buộc tạo virtual environment, nhưng khuyến nghị:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install jsonschema
+```
+
+## 3. Ghép prompt
+
+Di chuyển vào thư mục `prompt_architecture`:
+
+```powershell
+cd prompt_architecture
+```
+
+Ghép đầy đủ prompt:
+
+```powershell
+python assemble.py --version v1
+```
+
+Script tạo một file mới dưới `assembled/`, ví dụ:
+
+```text
+assembled/v1_20261129_171512.md
+```
+
+Xem toàn bộ tùy chọn:
+
+```powershell
+python assemble.py --help
+```
+
+Các ví dụ khác:
+
+```powershell
+# Chỉ ghép system prompt và CoT template
+python assemble.py --version cot-only --no-few-shot --no-output-schema
+
+# Chỉ ghép few-shot và output schema
+python assemble.py --version fewshot-schema --no-system-prompt --no-cot-template
+
+# Chỉ ghép few-shot cho một số category
+python assemble.py --version bola-bfla --categories bola bfla
+```
+
+Các category hợp lệ được script khai báo là:
+
+- `bola`
+- `bfla`
+- `mass_assignment`
+- `excessive_data_exposure`
+
+### Lưu ý về Few-shot hiện tại
+
+`assemble.py` đang tìm Few-shot tại `layers/02_few_shot/<category>.jsonl`. Thư mục và các file JSONL đó hiện chưa tồn tại trong repository. Dữ liệu hiện có nằm trong `prompt/API*_2023/*.json` và `prompt/sample/*.jsonl`.
+
+Do vậy:
+
+- Chạy mặc định vẫn hợp lệ; Few-shot không được tải nếu không tìm thấy file tương ứng và script sẽ in cảnh báo.
+- Khi hệ thống có thư mục `layers/02_few_shot/` hoặc file Few-shot theo category, script có thể tải chúng bình thường.
+- Có thể tắt Few-shot bằng `--no-few-shot` nếu muốn ghép chỉ các layer hiện có.
+
+## 4. Kiểm tra dữ liệu Few-shot/Eval
+
+Chạy script validation mẫu:
+
+```powershell
+python prompt\sample\validate_data.py ^
+  --schema prompt\sample\record.schema.json ^
+  --fewshot prompt\sample\sample_fewshot.jsonl ^
+  --eval prompt\sample\sample_eval.jsonl
+```
+
+Trong PowerShell, có thể dùng dấu backtick thay cho dấu `^`:
+
+```powershell
+python prompt/sample/validate_data.py `
+  --schema prompt/sample/record.schema.json `
+  --fewshot prompt/sample/sample_fewshot.jsonl `
+  --eval prompt/sample/sample_eval.jsonl
+```
+
+Script kiểm tra JSON hợp lệ, JSON Schema, ID trùng, prefix category, modality, thứ tự request sequence, duplicate input và rò rỉ app giữa Few-shot và Eval.
+
+## 5. Chạy phân tích với Ollama
+
+1. Đặt một hoặc nhiều file OpenAPI IR dạng JSON/YAML trong `openapi_ir/`.
+2. Tạo prompt bằng `assemble.py`.
+3. Khởi động Ollama.
+4. Chạy:
+
+```powershell
+python test_prompt.py
+```
+
+Script:
+
+1. Chọn file `.md` được cập nhật gần nhất trong `assembled/`.
+2. Đọc tất cả file `.json` và `.yaml` trong `openapi_ir/`.
+3. Gửi prompt tới Ollama model `llama3.1:8b`.
+4. Yêu cầu Ollama tuân theo `layers/04_output.schema.json`.
+5. Lưu kết quả vào `result.json`.
+6. Lưu dữ liệu debug khi `SAVE_DEBUG_FILES = True`.
+
+Các file debug được ghi trong thư mục hiện tại, mặc định gồm:
+
+- `result.json`
+- `debug_prompt.txt`
+- `debug_payload.json`
+- `debug_stats.json`
+
+Khi chạy từ thư mục `prompt_architecture`, các file kết quả nằm trong thư mục đó. Khi chạy từ thư mục gốc bằng `python prompt_architecture/test_prompt.py`, script vẫn xác định đường dẫn gốc theo vị trí file, nhưng `result.json` và các file debug được ghi theo thư mục làm việc hiện tại.
+
+## 6. Kiểm tra kết quả
+
+```powershell
+Get-Content result.json
+python -m json.tool result.json
+```
+
+Phản hồi phải theo `04_output.schema.json`, bao gồm:
+
+- `endpoints`: danh sách endpoint được phân tích.
+- `endpoint`: thông tin `endpoint_id`, `path`, `method`, `operation_id` và `summary`.
+- `security_assessment`: đánh giá `BOLA`, `BFLA` và `BOPLA`.
+- Mỗi category có `status` và `findings`.
+
+## Xử lý lỗi thường gặp
+
+### Ollama không kết nối được
+
+Kiểm tra Ollama đang chạy:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:11434/api/tags"
+```
+
+Nếu chưa chạy, khởi động Ollama hoặc chạy thử model:
+
+```powershell
+ollama run llama3.1:8b
+```
+
+### Không tìm thấy prompt
+
+Chạy lại:
+
+```powershell
+python assemble.py --version v1
+```
+
+Rồi kiểm tra thư mục `assembled/` có file `.md` mới.
+
+### Không tìm thấy OpenAPI IR
+
+Đặt dữ liệu JSON/YAML vào `openapi_ir/`. Script đọc đệ quy cả thư mục con.
+
+### Model không trả JSON hợp lệ
+
+- Kiểm tra `OLLAMA_URL` trong `test_prompt.py`.
+- Kiểm tra model đúng tên `llama3.1:8b`.
+- Xem `debug_payload.json` để kiểm tra schema và dữ liệu đầu vào.
+- Xem `debug_prompt.txt` để kiểm tra prompt đã gửi.
+
+## Ghi chú bảo mật
+
+Kết quả của mô hình là giả thuyết bảo mật dựa trên đặc tả, không phải bằng chứng xác nhận lỗ hổng. Cần đối chiếu thêm với backend, authentication, authorization và dữ liệu runtime trước khi kết luận.

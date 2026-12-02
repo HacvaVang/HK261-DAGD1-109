@@ -1,4 +1,5 @@
 import json
+# from jsonschema import Draft202012Validator
 import time
 import urllib.request
 import urllib.error
@@ -13,6 +14,7 @@ from pathlib import Path
 # vì vậy đi lên một cấp để tới thư mục gốc của project.
 PROJECT_DIR = Path(__file__).resolve().parent
 
+OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.schema.json"
 ASSEMBLE_DIR = PROJECT_DIR / "assembled"
 IR_DIR = PROJECT_DIR / "openapi_ir"
 
@@ -104,16 +106,25 @@ def read_prompt(folder: Path) -> str:
 # GỌI OLLAMA VÀ HIỂN THỊ DEBUG
 # ============================================================
 
-def call_ollama(user_prompt: str) -> tuple[str, dict]:
+def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
+
     payload = {
         "model": MODEL,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT
+            },
+            {
+                "role": "user",
+                "content": user_prompt
+            },
         ],
-        # stream=True để nhận và in phản hồi theo từng phần
         "stream": True,
-        "format": "json",
+
+        # Structured Output
+        "format": output_schema,
+
         "options": {
             "temperature": 0,
         },
@@ -127,7 +138,13 @@ def call_ollama(user_prompt: str) -> tuple[str, dict]:
             + user_prompt,
             encoding="utf-8",
         )
-        print("[DEBUG] Đã lưu prompt vào debug_prompt.txt")
+
+        Path("debug_payload.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+        print("[DEBUG] Đã lưu prompt và payload.")
 
     request = urllib.request.Request(
         OLLAMA_URL,
@@ -138,7 +155,9 @@ def call_ollama(user_prompt: str) -> tuple[str, dict]:
 
     print(f"\n[OLLAMA] Model: {MODEL}")
     print(f"[OLLAMA] Endpoint: {OLLAMA_URL}")
+    print("[OLLAMA] Output mode: JSON Schema")
     print("[OLLAMA] Đang gửi prompt...")
+
     print("\n========== PHẢN HỒI TỪ LLM (STREAM) ==========\n")
 
     start_time = time.perf_counter()
@@ -146,11 +165,19 @@ def call_ollama(user_prompt: str) -> tuple[str, dict]:
     final_chunk = {}
 
     with urllib.request.urlopen(request, timeout=600) as response:
+
         for raw_line in response:
             if not raw_line.strip():
                 continue
 
-            chunk = json.loads(raw_line.decode("utf-8"))
+            chunk = json.loads(
+                raw_line.decode("utf-8")
+            )
+
+            # Kiểm tra lỗi trong streaming response
+            if chunk.get("error"):
+                raise RuntimeError(chunk["error"])
+
             message = chunk.get("message", {})
             token_text = message.get("content", "")
 
@@ -160,26 +187,47 @@ def call_ollama(user_prompt: str) -> tuple[str, dict]:
 
             if chunk.get("done"):
                 final_chunk = chunk
+                break
 
     elapsed = time.perf_counter() - start_time
     answer = "".join(response_parts)
 
+    # Kiểm tra stream đã hoàn thành
+    if not final_chunk:
+        raise RuntimeError(
+            "Ollama stream ended without a final chunk."
+        )
+
+    if not answer.strip():
+        raise RuntimeError(
+            "Ollama returned an empty response."
+        )
+
     print("\n\n========== KẾT THÚC PHẢN HỒI ==========")
     print(f"[DEBUG] Thời gian gọi model: {elapsed:.2f} giây")
 
-    # Ollama trả các thống kê này ở chunk cuối nếu model/API hỗ trợ.
     stats = {
+        "done_reason": final_chunk.get("done_reason"),
         "total_duration_ns": final_chunk.get("total_duration"),
         "load_duration_ns": final_chunk.get("load_duration"),
         "prompt_eval_count": final_chunk.get("prompt_eval_count"),
-        "prompt_eval_duration_ns": final_chunk.get("prompt_eval_duration"),
+        "prompt_eval_duration_ns": final_chunk.get(
+            "prompt_eval_duration"
+        ),
         "eval_count": final_chunk.get("eval_count"),
-        "eval_duration_ns": final_chunk.get("eval_duration"),
+        "eval_duration_ns": final_chunk.get(
+            "eval_duration"
+        ),
         "elapsed_seconds": round(elapsed, 2),
     }
 
     print("\n========== THỐNG KÊ ==========")
     print(json.dumps(stats, ensure_ascii=False, indent=2))
+
+    if stats["done_reason"] == "length":
+        raise RuntimeError(
+            "LLM output reached the generation limit."
+        )
 
     return answer, stats
 
@@ -197,12 +245,11 @@ def main():
     print("\n[STEP 1/4] Đọc prompt đã assemble...")
     assemble_data = read_prompt(ASSEMBLE_DIR)
 
-    print("\n[STEP 2/4] Đọc dữ liệu OpenAPI IR...")
-    ir_data = read_openapi(IR_DIR)
-
     if not assemble_data:
         print("[ERROR] Không tìm thấy hoặc không đọc được file prompt .md.")
         return
+    print("\n[STEP 2/4] Đọc dữ liệu OpenAPI IR...")
+    ir_data = read_openapi(IR_DIR)
 
     if not ir_data:
         print("[ERROR] Không tìm thấy hoặc không đọc được file .json/.yaml.")
@@ -226,7 +273,10 @@ BOLA, BFLA và BOPLA.
 
     print("\n[STEP 3/4] Gửi dữ liệu cho Ollama và theo dõi phản hồi...")
     try:
-        answer, stats = call_ollama(user_prompt)
+        with open(OUTPUT_SCHEMA_DIR, encoding="utf-8") as f:
+            output_schema = json.load(f)
+        
+        answer, stats = call_ollama(user_prompt, output_schema)
 
         print("\n[STEP 4/4] Lưu kết quả...")
         Path("result.json").write_text(answer, encoding="utf-8")
