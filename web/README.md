@@ -10,11 +10,22 @@ Hiện gồm:
 
 Chưa có: gọi LLM, sinh payload, thực thi request lên lab, feedback loop, báo cáo (xem [Tình trạng](#tình-trạng)).
 
+**Phạm vi nghiên cứu** (theo định hướng của thầy, 2026-11-18):
+
+- Chỉ RESTful API có đặc tả OpenAPI / Swagger. Không làm GraphQL, gRPC, WebSocket.
+- **Trong phạm vi:** BOLA (API1), BOPLA (API3), BFLA (API5): lỗ hổng phân quyền cần hiểu ngữ nghĩa tham số
+  và xâu chuỗi từ hai lời gọi trở lên. Các loại OWASP API Top 10 khác **ngoài phạm vi**.
+- Lỗi 500 Internal Server Error chỉ là bug (crash), không tự động tính là lỗ hổng.
+- Lab bắt buộc: crAPI và vAmPI. Lab thứ ba thay DVGA: REST, có OpenAPI spec chuẩn và ground truth rõ (đang chọn).
+
+Spec và Docker image đều được ghim phiên bản để kết quả tái lập được: xem [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+
 ## Cấu trúc
 
 ```
 web/
-├── docker-compose.yml        # api (parser) + các lab vAmPI, Juice Shop
+├── docker-compose.yml        # api (parser) + các lab vAmPI, Juice Shop (image ghim theo digest)
+├── REPRODUCIBILITY.md        # phiên bản spec, image, RESTler đã ghim
 ├── Dockerfile, requirements.txt
 ├── backend/
 │   ├── main.py               # FastAPI app
@@ -30,6 +41,7 @@ web/
 │   │   └── pipeline.py       # ghép các bước trên
 │   └── tests/
 │       ├── test_endpoint_extractor.py   # pytest
+│       ├── test_pins.py                 # kiểm tra checksum spec đã ghim
 │       ├── evaluate_dependencies.py     # đo recall/precision của đồ thị phụ thuộc
 │       ├── specs/                       # spec crAPI, vAmPI, Petstore v3
 │       └── ground_truth/                # quan hệ phụ thuộc viết tay cho từng app
@@ -140,19 +152,24 @@ docker compose exec -w /app/backend api python -m pytest tests -v
 docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
 ```
 
-Kết quả hiện tại: **14 test pass**. Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
+Kết quả hiện tại: **17 test pass** (gồm 3 test trong `test_pins.py` kiểm tra checksum của spec đã ghim). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
 |---|---|---|
-| crAPI | 18/18 | 37/38 |
+| crAPI | 18/18 | 38/38 |
 | vAmPI | 5/5 | 13/13 |
 | FastAPI-old | 13/13 | 13/13 |
 | Petstore (kiểm thử mù, không tinh chỉnh theo spec này) | 10/10 | 23/23 |
-| **Tổng** | **46/46 = 100%** | **86/87 = 99%** |
+| **Tổng** | **46/46 = 100%** | **87/87 = 100%** |
 
 Phụ thuộc xác thực đo riêng (mọi endpoint cần auth trỏ đúng về endpoint đăng nhập) vì quá dễ, gộp vào sẽ làm
-đẹp số liệu. Cạnh thừa còn lại ở crAPI (`vehicleId` lấy từ response của comment) nhiều khả năng là thiếu sót của
-ground truth.
+đẹp số liệu.
+
+Ground truth crAPI được rà lại ngày 2026-12-01 theo các challenge trong phạm vi (BOLA, BOPLA, BFLA): thêm
+`POST .../posts/{postId}/comment` làm producer của `vehicleId` (response có `author.vehicleid`) và
+`POST /workshop/api/merchant/contact_mechanic` làm producer của `report_id` (response có `report_link ...?report_id=`).
+Mục `out_of_band` ghi các giá trị không lấy được từ API (`vin`, `pincode` của `add_vehicle` nằm trong email), không
+tính vào recall/precision.
 
 Ground truth nằm ở `backend/tests/ground_truth/*.json`, mỗi quan hệ ghi `consumer`, `param` và danh sách
 `accepted_producers`. Muốn thêm app mới: thêm spec vào `tests/specs/`, viết file ground truth, thêm tên file vào
@@ -167,27 +184,35 @@ cuối `evaluate_dependencies.py`.
 | Juice Shop | service `juice-shop` | http://localhost:3000 | spec chỉ phủ vài endpoint B2B (`/api-docs`) |
 | crAPI | `cd ../crapi && docker compose -p crapi up -d` | http://localhost:8888, mail: http://localhost:8025 | khởi động mất vài phút; tắt bằng `docker compose -p crapi down` |
 
-Lab thứ ba thay cho DVGA (GraphQL, không có OpenAPI) đang chờ thầy duyệt.
+Thầy đã đồng ý thay DVGA (GraphQL) bằng một lab REST có OpenAPI spec chuẩn và ground truth rõ; đang chọn giữa
+Damn Vulnerable RESTaurant và DVAPI, chốt trước giữa tháng 1/2027. Juice Shop chỉ dùng cho baseline ZAP vì spec chỉ phủ
+vài endpoint B2B.
 
 ## Baseline OWASP ZAP
 
 Quét bằng `zap-api-scan.py` theo spec, mỗi lab chạy hai lần: không xác thực và có token.
 Báo cáo HTML/JSON/MD trong `baseline/zap/<lab>/`, bảng đối chiếu trong:
 
-- [`baseline/zap/vampi_baseline.md`](baseline/zap/vampi_baseline.md): ZAP phát hiện **0/9** lỗ hổng đã biết
-- [`baseline/zap/crapi_baseline.md`](baseline/zap/crapi_baseline.md): ZAP phát hiện **1/15** challenge (SSRF), kèm 2 cảnh báo SQLi nghi là báo giả
+- [`baseline/zap/vampi_baseline.md`](baseline/zap/vampi_baseline.md): trong phạm vi **0/4** (ngoài phạm vi 0/5)
+- [`baseline/zap/crapi_baseline.md`](baseline/zap/crapi_baseline.md): trong phạm vi **0/8** (ngoài phạm vi 1/7: SSRF),
+  kèm 2 cảnh báo SQLi nghi là báo giả
 
 ZAP không phát hiện được lỗ hổng BOLA, BFLA hay BOPLA nào ở cả hai lab.
 
 ## Baseline RESTler
 
-Build image từ `microsoft/restler-fuzzer`, chạy `compile` → `test` → `fuzz-lean`.
-Chi tiết từng lần chạy, cấu hình và đánh giá từng bug: [`baseline/restler/vampi_baseline.md`](baseline/restler/vampi_baseline.md).
+Build image từ `microsoft/restler-fuzzer`, chạy `compile` → `test` → `fuzz-lean`. Chi tiết từng lần chạy, cấu hình
+và đánh giá từng bug: [`baseline/restler/vampi_baseline.md`](baseline/restler/vampi_baseline.md),
+[`baseline/restler/crapi_baseline.md`](baseline/restler/crapi_baseline.md).
 
-- vAmPI, checker mặc định: **2/9** (SQLi qua lỗi 500, RegexDoS qua timeout)
-- vAmPI, có chỉ đích danh `trigger_objects` cho checker 2 user: thêm 2 (đổi mật khẩu người khác, `_debug`),
-  kèm 6 báo giả
-- Đồ thị phụ thuộc RESTler tự suy ra trên vAmPI: recall **0/5** (parser của đề tài: 5/5)
+- vAmPI, checker mặc định: trong phạm vi **0/4**. Hai bug RESTler báo (lỗi 500 ở `GET /users/v1/{username}`,
+  timeout ở đổi email) là dấu hiệu của SQLi và RegexDoS, đều ngoài phạm vi
+- vAmPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **2/4** (đổi mật khẩu người khác,
+  `_debug`), kèm 6 báo giả
+- crAPI, checker mặc định: trong phạm vi **0/8** (3 bug đều là lỗi 500, ngoài phạm vi)
+- crAPI, có chỉ đích danh `trigger_objects` cho checker 2 user: trong phạm vi **1/8** (BOLA `mechanic_report`:
+  tài khoản mới đọc được report của user khác), kèm 5 báo giả (endpoint list theo user) và 4 lỗi 500
+- Đồ thị phụ thuộc RESTler tự suy ra: recall **0/5** trên vAmPI, **7/18** trên crAPI (parser của đề tài: 5/5, 18/18)
 
 So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_deps.py <dependencies.json> <ground_truth>.json`
 (chạy trong container `api`, từ `/app`).
@@ -197,11 +222,12 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Việc (theo mô tả đề tài) | Tình trạng |
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
-| Đồ thị phụ thuộc (KPI > 85%) | Xong, recall 100% / precision 99% trên REST |
+| Đồ thị phụ thuộc (KPI > 85%) | Xong, recall 100% / precision 100% trên 4 spec |
 | Resource Tree | Xong, chưa có ground truth để đo |
-| Lab vAmPI, crAPI, Juice Shop | Xong; lab thay DVGA chờ duyệt |
+| Lab vAmPI, crAPI, Juice Shop | Xong; lab thay DVGA đã được duyệt, đang chọn |
+| Ghim phiên bản spec và Docker image | Xong ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
 | Baseline ZAP | Xong cho vAmPI, crAPI |
-| Baseline RESTler | Xong cho vAmPI; crAPI chưa |
+| Baseline RESTler | Xong cho vAmPI và crAPI |
 | Orchestrator / Test Runner, CI/CD | Chưa |
 | Feedback Loop | Chưa |
 | Báo cáo (SARIF / PDF / Markdown) | Chưa |

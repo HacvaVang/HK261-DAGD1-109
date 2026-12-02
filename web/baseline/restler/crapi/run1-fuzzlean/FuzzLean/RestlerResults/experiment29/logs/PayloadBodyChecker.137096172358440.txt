@@ -1,0 +1,98 @@
+fuzzing valid True
+fuzzing invalid True
+start with examples True
+size dep budget True
+use feedback True
+skip_uuid_substitution False
+recipe None
+Start fuzzing request: POST /identity/api/auth/login
+#node: 3
+Fuzz using dynamic feedback
+#N: 3, #max: 200, #width: 20
+Task begin Invalid-JSON
+Tracker begin (Invalid-JSON):
+    Valid: 0
+    Invalid: 6
+    401_UnknownResponse: 1 (6: 6)
+Tracker end
+Task end Invalid-JSON
+
+Task begin Structure
+Tracker begin (Structure):
+    Valid: 0
+    Invalid: 6
+    401_UnknownResponse: 1 (2: 2)
+    400_UnknownResponse: 2 (4: 2 2)
+Tracker end
+Task end Structure
+
+Task begin Type
+Tracker begin (Type):
+    Valid: 0
+    Invalid: 42
+    400_UnknownResponse: 8 (38: 24 2 2 2 2 2 2 2)
+    401_UnknownResponse: 1 (4: 4)
+Tracker end
+Task end Type
+Start fuzzing request: POST /identity/api/v2/vehicle/add_vehicle
+#node: 3
+Fuzz using dynamic feedback
+#N: 3, #max: 200, #width: 20
+Task begin Invalid-JSON
+Tracker begin (Invalid-JSON):
+    Valid: 0
+    Invalid: 6
+    400_UnknownResponse: 1 (6: 6)
+Tracker end
+Task end Invalid-JSON
+
+Task begin Structure
+Tracker begin (Structure):
+    Valid: 0
+    Invalid: 6
+    400_UnknownResponse: 3 (6: 2 2 2)
+Tracker end
+Task end Structure
+
+Task begin Type
+Tracker begin (Type):
+    Valid: 0
+    Invalid: 42
+    400_UnknownResponse: 12 (40: 24 4 1 1 1 1 1 1 2 1 1 2)
+    403_UnknownResponse: 1 (2: 2)
+Tracker end
+Task end Type
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Skip visited request /identity/api/v2/vehicle/add_vehicle
+Start fuzzing request: POST /workshop/api/shop/products
+#node: 4
+Fuzz using dynamic feedback
+#N: 4, #max: 200, #width: 20
+Task begin Invalid-JSON
+Tracker begin (Invalid-JSON):
+    Valid: 0
+    Invalid: 8
+    400_UnknownResponse: 1 (8: 8)
+Tracker end
+Task end Invalid-JSON
+
+Task begin Structure
+Tracker begin (Structure):
+    Valid: 0
+    Invalid: 8
+    400_UnknownResponse: 4 (8: 2 2 2 2)
+Tracker end
+Task end Structure
+
+Task begin Type
+Tracker begin (Type):
+    Valid: 2
+    Invalid: 56
+    400_UnknownResponse: 14 (56: 6 2 6 6 10 6 6 2 2 2 2 2 2 2)
+Tracker end
+Task end Type

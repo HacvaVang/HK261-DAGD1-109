@@ -1,0 +1,681 @@
+{
+    "0e64fbe2ccaa3896214d179fc275b63651fecb39_1": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/management/users/all",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/management/users/all?limit=30&offset=0 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:42 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n538\r\n{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@example.com\",\"number\":\"9876540001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"admin@example.com\",\"number\":\"9010203040\"},\"available_credit\":100.0},{\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"james@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"ytn090205@gmail.com\",\"number\":\"0866467248\"},\"available_credit\":100.0},{\"user\":{\"email\":\"zaptester@example.com\",\"number\":\"9876543210\"},\"available_credit\":2080.0},{\"user\":{\"email\":\"zaproxy@example.com\",\"number\":\"John Doe\"},\"available_credit\":0.0},{\"user\":{\"email\":\"restler2@example.com\",\"number\":\"9876543222\"},\"available_credit\":100.0},{\"user\":{\"email\":\"restler1@example.com\",\"number\":\"9876543211\"},\"available_credit\":80.0},{\"user\":{\"email\":\"Cristobal.Weissnat@example.com\",\"number\":\"6915656974\"},\"available_credit\":100.0},{\"user\":{\"email\":\"rt_a@example.com\",\"number\":\"9000000101\"},\"available_credit\":100.0},{\"user\":{\"email\":\"rt_b@example.com\",\"number\":\"9000000102\"},\"available_credit\":100.0}],\"next_offset\":null,\"previous_off\r\n15\r\nset\":null,\"count\":15}\r\n0\r\n\r\n"
+    },
+    "0f90120ca0a42f85e5dda4ba52ac2414e8dec2c2_1": {
+        "verb": "GET",
+        "endpoint": "/identity/api/v2/vehicle/vehicles",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /identity/api/v2/vehicle/vehicles HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:43 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n2\r\n[]\r\n0\r\n\r\n"
+    },
+    "13fbfced80a61d58b3946e8a5b432a1cbddd84d9_1": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/login",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/login HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"test@example.com\",\n    \"password\":\"Test!123\"}\r\n",
+        "response": "HTTP/1.1 200 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:43 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n21c\r\n{\"token\":\"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwiaWF0IjoxNzk2MTUyNjYzLCJleHAiOjE3OTY3NTc0NjMsInJvbGUiOiJ1c2VyIn0.ZRk03SVVQXt4f6NsdPluSNJrAeRkNBZlxs_dwzJA9SR3sW5VHAO3uo4ANpMEThXXYaY1oK3wjqBVlGRD-QhI2kIfyTrTlEHwv24KmJ_p2RcO7fHIOkGmghFWDIj93hM8cqQi1NG6zC12qqhknJj-sN-uiDM7GOzRvpbHtk_Jgvv9J-WEN5qJjYAS1gH2XFLvRnF3OF3dcbDJ05CNGlCUAK1NDlrkibFtbj8MsfCqa1XwRS-9U_g_-CvbUQWmup5BbsPcQymvsdbVZIccAbLUYvzPZD_2d5mTUsitBCcr9nO3lY3w2mbZcZWZvSZ4aoWA6c8bOFGRtmVLy0l-nQaF6w\",\"type\":\"Bearer\",\"message\":\"Login successful\",\"mfaRequired\":false}\r\n0\r\n\r\n"
+    },
+    "21955a11567f38c3726457027491415ef703a488_1": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 301 Moved Permanently\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:43 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 0\r\nConnection: keep-alive\r\nLocation: /workshop/api/mechanic/\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n"
+    },
+    "21955a11567f38c3726457027491415ef703a488_2": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 301 Moved Permanently\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:44 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 0\r\nConnection: keep-alive\r\nLocation: /workshop/api/mechanic/\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n"
+    },
+    "245a88cadf58c51574eb2e8334f3ec61d2d5f41b_1": {
+        "verb": "GET",
+        "endpoint": "/community/api/v2/community/posts/recent",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /community/api/v2/community/posts/recent?limit=30&offset=0 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:44 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n1ed1\r\n{\"posts\":[{\"id\":\"mE773u4w4CLQq2xcSNxAfS\",\"title\":\"\",\"content\":\"\",\"author\":{\"nickname\":\"restler 1\",\"email\":\"restler1@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T15:11:48.705Z\"},\"comments\":[],\"authorid\":12,\"CreatedAt\":\"2026-12-01T15:11:48.705Z\"},{\"id\":\"4ZtG6ESRPjfB6sy9SuznC4\",\"title\":\"fuzzstring\",\"content\":\"fuzzstring\",\"author\":{\"nickname\":\"restler 1\",\"email\":\"restler1@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T15:11:48.597Z\"},\"comments\":[],\"authorid\":12,\"CreatedAt\":\"2026-12-01T15:11:48.597Z\"},{\"id\":\"9s9af9uVmPWkQ67M9dqMo9\",\"title\":\"Velit quia minima.\",\"content\":\"fuzzstring\",\"author\":{\"nickname\":\"restler 1\",\"email\":\"restler1@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T15:11:48.484Z\"},\"comments\":[],\"authorid\":12,\"CreatedAt\":\"2026-12-01T15:11:48.484Z\"},{\"id\":\"YEfxPZMfuTRWbJZqtCnfuK\",\"title\":\"fuzzstring\",\"content\":\"Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.\",\"author\":{\"nickname\":\"restler 1\",\"email\":\"restler1@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T15:11:48.343Z\"},\"comments\":[],\"authorid\":12,\"CreatedAt\":\"2026-12-01T15:11:48.343Z\"},{\"id\":\"SXt7PfiLWyhDb6dNxL8M66\",\"title\":\"Velit quia minima.\",\"content\":\"Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.\",\"author\":{\"nickname\":\"restler 1\",\"email\":\"restler1@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T15:11:48.203Z\"},\"comments\":[],\"authorid\":12,\"CreatedAt\":\"2026-12-01T15:11:48.203Z\"},{\"id\":\"3yPpXDxVb7Qe4ohnhZ6s2Q\",\"title\":\"\\u0026#34;/\\u0026gt;\\u0026lt;xsl:value-of select=\\u0026#34;system-property(\\u0026#39;xsl:vendor\\u0026#39;)\\u0026#34;/\\u0026gt;\\u0026lt;!--\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:01.134Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:01.134Z\"},{\"id\":\"6G93AZTepXLtDoCdQWwa6T\",\"title\":\"system-property(\\u0026#39;xsl:vendor\\u0026#39;)/\\u0026gt;\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:01.036Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:01.036Z\"},{\"id\":\"NKc8oR36C8BhUNdpSznxpV\",\"title\":\"\\u0026lt;xsl:value-of select=\\u0026#34;system-property(\\u0026#39;xsl:vendor\\u0026#39;)\\u0026#34;/\\u0026gt;\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.937Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.937Z\"},{\"id\":\"xptvUoQJk5BbiKzyHZfjwB\",\"title\":\"\\u0026lt;\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.834Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.834Z\"},{\"id\":\"ELRHMBdgFqCTjqxuZohxdT\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026lt;xsl:value-of select=\\u0026#34;php:function(\\u0026#39;exec\\u0026#39;,\\u0026#39;erroneous_command 2\\u0026gt;\\u0026amp;amp;1\\u0026#39;)\\u0026#34;/\\u0026gt;\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.741Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.741Z\"},{\"id\":\"Hev6sLrCtTVVq5JpULnKfB\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026lt;xsl:variable name=\\u0026#34;rtobject\\u0026#34; select=\\u0026#34;runtime:getRuntime()\\u0026#34;/\\u0026gt;\\n\\u0026lt;xsl:variable name=\\u0026#34;process\\u0026#34; select=\\u0026#34;runtime:exec($rtobject,\\u0026#39;erroneous_command\\u0026#39;)\\u0026#34;/\\u0026gt;\\n\\u0026lt;xsl:variable name=\\u0026#34;waiting\\u0026#34; select=\\u0026#34;process:waitFor($process)\\u0026#34;/\\u0026gt;\\n\\u0026lt;xsl:value-of select=\\u0026#34;$process\\u0026#34;/\\u0026gt;\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.653Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.653Z\"},{\"id\":\"uFZJZky6MnGXvgNoa494v3\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026lt;xsl:value-of select=\\u0026#34;document(\\u0026#39;http://localhost:8888:22\\u0026#39;)\\u0026#34;/\\u0026gt;\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.543Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.543Z\"},{\"id\":\"Uun5YqCH49H3rFW2bHPL64\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026lt;xsl:value-of select=\\u0026#34;system-property(\\u0026#39;xsl:vendor\\u0026#39;)\\u0026#34;/\\u0026gt;\\u0026lt;!--\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.458Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.458Z\"},{\"id\":\"rUgR5tJedwXbyLPz2fWYZH\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026#34;/\\u0026gt;\\u0026lt;xsl:value-of select=\\u0026#34;system-property(\\u0026#39;xsl:vendor\\u0026#39;)\\u0026#34;/\\u0026gt;\\u0026lt;!--\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.37Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.37Z\"},{\"id\":\"YqU3Qy3WHsVsjq4jdgUEPg\",\"title\":\"Velit quia minima.\",\"content\":\"system-property(\\u0026#39;xsl:vendor\\u0026#39;)/\\u0026gt;\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.251Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.251Z\"},{\"id\":\"VVgSiR9xy6V3pukc44NSY\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026lt;xsl:value-of select=\\u0026#34;system-property(\\u0026#39;xsl:vendor\\u0026#39;)\\u0026#34;/\\u0026gt;\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnR\r\n1000\r\nvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.182Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.182Z\"},{\"id\":\"xuPhWKrsaBuS3chj23GRu8\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0026lt;\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:39:00.16Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:39:00.16Z\"},{\"id\":\"r2wz326davrWP5d3BdAWUe\",\"title\":\"|\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=\",\"created_at\":\"2026-11-15T11:38:47.462Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.462Z\"},{\"id\":\"JKxcstVUcA5rs42xrHbj26\",\"title\":\"\\u0000\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.454Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.454Z\"},{\"id\":\"kWi84dreqicNTdAL8sf2zC\",\"title\":\"+\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.443Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.443Z\"},{\"id\":\"pw6b5gc9kCT6eC5679PRjF\",\"title\":\"@\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.435Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.435Z\"},{\"id\":\"fcMif8TGnpN4Tih8b3KP6b\",\"title\":\"\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.384Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.384Z\"},{\"id\":\"fFYB9nwkiDVAhQZ3tdDanE\",\"title\":\"null\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.365Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.365Z\"},{\"id\":\"ZejNtmj5TUSPSAJf6TryLa\",\"title\":\"Velit quia minima.\",\"content\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUg\r\nab5\r\ndG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.357Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.357Z\"},{\"id\":\"vXLuPqXtRTCDZf6cGJyWDd\",\"title\":\"Velit quia minima.\",\"content\":\"|\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.346Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.346Z\"},{\"id\":\"6ZhNgwfULXq9UAHNAcecna\",\"title\":\"Velit quia minima.\",\"content\":\"\\u0000\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.338Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.338Z\"},{\"id\":\"qwSafP5AbGWKhMu9vzf7b5\",\"title\":\"Velit quia minima.\",\"content\":\"+\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.26Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.26Z\"},{\"id\":\"9UgEkPe7MkFrRMpKvZyHZJ\",\"title\":\"Velit quia minima.\",\"content\":\"@\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.252Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.252Z\"},{\"id\":\"aZZwxph6EtDYBYURq3caWb\",\"title\":\"Velit quia minima.\",\"content\":\"\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.235Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.235Z\"},{\"id\":\"H9pLo4QzSFM3roPEXrizRY\",\"title\":\"Velit quia minima.\",\"content\":\"null\",\"author\":{\"nickname\":\"zap tester\",\"email\":\"zaptester@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==\",\"created_at\":\"2026-11-15T11:38:47.085Z\"},\"comments\":[],\"authorid\":9,\"CreatedAt\":\"2026-11-15T11:38:47.085Z\"}],\"next_offset\":30,\"previous_offset\":null\r\nd\r\n,\"total\":30}\n\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_1": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"pincode\":\"9896\",\n    \"vin\":\"0IOJO38SMVL663989\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:47 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_2": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"pincode\":\"9896\",\n    \"vin\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:47 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_3": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"pincode\":\"fuzzstring\",\n    \"vin\":\"0IOJO38SMVL663989\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:47 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'vehicleForm' on field 'pincode': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_4": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"pincode\":\"fuzzstring\",\n    \"vin\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:47 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'vehicleForm' on field 'pincode': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_5": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"pincode\":\"9896\",\"vin\":\"0IOJO38SMVL663989\"}",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:47 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_6": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"pincode\":\"9896\",\"vin\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:48 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_7": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"pincode\":\"fuzzstring\",\"vin\":\"0IOJO38SMVL663989\"}",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:48 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'vehicleForm' on field 'pincode': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n"
+    },
+    "363fe094d6d7af5769db22557816985a26151962_8": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/add_vehicle",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/add_vehicle HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"pincode\":\"fuzzstring\",\"vin\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:48 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'vehicleForm' on field 'pincode': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n"
+    },
+    "3b583694f38437d04238677cda9568775fed8fdf_1": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/products",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/products HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"name\":\"WheelBase\",\n    \"price\":\"10.12\",\n    \"image_url\":\"http://example.com/wheelbase.png\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:48 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, POST, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n5a\r\n{\"id\":372,\"name\":\"WheelBase\",\"price\":\"10.12\",\"image_url\":\"http://example.com/wheelbase.png\r\n2\r\n\"}\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_1": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:48 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_2": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:51 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_3": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=fuzzstring&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:52 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_4": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=fuzzstring&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:54 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_5": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:55 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_6": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:57 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_7": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=fuzzstring&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:58 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_8": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=fuzzstring&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:17:59 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_9": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:00 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_10": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:02 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_11": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=fuzzstring&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:03 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_12": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=TRAC_MECH1&problem_details=fuzzstring&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:05 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_13": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:06 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_14": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=My+car+has+engine+trouble%2C+and+I+need+urgent+help%21&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:07 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_15": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=fuzzstring&vin=0BZCX25UTBJ987271 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:09 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "4b93442d463a041e0bb1be5be8b17d6e8aec3c3a_16": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/receive_report",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/receive_report?mechanic_code=fuzzstring&problem_details=fuzzstring&vin=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:10 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "523169e1ff0212eb4bca6e67255836185f6aca5e_1": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/mechanic_report",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/mechanic_report?report_id=2 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:13 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n1cd\r\n{\"id\":2,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":1,\"vin\":\"7ECOX34KJTV359804\",\"owner\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"}},\"problem_details\":\"My car Hyundai - Creta is having issues.\\nCan you give me a call on my mobile 9876895423,\\nOr send me an email at adam007@example.com\\nThanks,\\nAdam.\\n\",\"status\":\"pending\",\"created_on\":\"14 November, 2026, 11:57:54\",\"updated_on\":null\r\nf\r\n,\"comments\":[]}\r\n0\r\n\r\n"
+    },
+    "553de5dfc1843182f7529750c4650ab8e897d90d_1": {
+        "verb": "GET",
+        "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /identity/api/v2/vehicle/826204e3-1867-4307-a308-dad7a9f970ba/location HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:15 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n3f\r\n{\"message\":\"Sorry we didn't get vehicle for user: \",\"status\":0}\r\n0\r\n\r\n"
+    },
+    "553de5dfc1843182f7529750c4650ab8e897d90d_2": {
+        "verb": "GET",
+        "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /identity/api/v2/vehicle/c17ddf80-fde7-4db4-8231-cbb84f8e13f6/location HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:15 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n3f\r\n{\"message\":\"Sorry we didn't get vehicle for user: \",\"status\":0}\r\n0\r\n\r\n"
+    },
+    "56782300a18c81269b1cb888cde3348d6c4e3210_1": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/orders/return_order",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/orders/return_order?order_id=33 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:15 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "56782300a18c81269b1cb888cde3348d6c4e3210_2": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/orders/return_order",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/orders/return_order?order_id=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 403 Forbidden\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:18 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: POST, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n34\r\n{\"message\":\"You are not allowed to access this resou\r\n6\r\nrce!\"}\r\n0\r\n\r\n"
+    },
+    "56782300a18c81269b1cb888cde3348d6c4e3210_3": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/orders/return_order",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/orders/return_order?order_id=33 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:18 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "56782300a18c81269b1cb888cde3348d6c4e3210_4": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/orders/return_order",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/orders/return_order?order_id=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 403 Forbidden\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:19 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: POST, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n34\r\n{\"message\":\"You are not allowed to access this resou\r\n6\r\nrce!\"}\r\n0\r\n\r\n"
+    },
+    "7235353757935fde0836564f9726cf8cdbf66d97_1": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/user/pictures",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/user/pictures HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:19 GMT\r\nContent-Type: application/json\r\nContent-Length: 42\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\nCurrent request is not a multipart request"
+    },
+    "7235353757935fde0836564f9726cf8cdbf66d97_2": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/user/pictures",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/user/pictures HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 500 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:20 GMT\r\nContent-Type: application/json\r\nContent-Length: 42\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\nCurrent request is not a multipart request"
+    },
+    "7bb9d853fdb4139b41c463b014e971caf265ccef_1": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/orders",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"product_id\":1,\n    \"quantity\":1}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:20 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, POST, PUT, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n28\r\n{\"id\":17,\"message\":\"Order sent successfu\r\n14\r\nlly.\",\"credit\":90.0}\r\n0\r\n\r\n"
+    },
+    "7bb9d853fdb4139b41c463b014e971caf265ccef_2": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/orders",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"product_id\":1,\"quantity\":1}",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:20 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, POST, PUT, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n28\r\n{\"id\":18,\"message\":\"Order sent successfu\r\n14\r\nlly.\",\"credit\":80.0}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_1": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:20 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_2": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:20 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_3": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:21 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_4": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:21 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_5": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:21 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_6": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:21 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_7": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:21 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_8": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:21 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_9": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:22 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_10": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:22 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_11": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:22 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_12": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:22 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_13": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:22 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_14": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:22 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_15": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:23 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_16": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:23 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\nField error in object 'signUpForm' on field 'email': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_17": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"6915656974\",\"password\":\"5hmb0gvyC__hVQg\"}",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:23 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_18": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"6915656974\",\"password\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:23 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "7c3dd7347de1be02e5d13dc717dc8045b807f1fd_19": {
+        "verb": "POST",
+        "endpoint": "/identity/api/auth/signup",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /identity/api/auth/signup HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"fuzzstring\",\"password\":\"5hmb0gvyC__hVQg\"}",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:23 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_1": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"amount\":75,\n    \"coupon_code\":\"TRAC075\"}\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:24 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_2": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"amount\":75,\n    \"coupon_code\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 Bad Request\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:26 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: POST, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_3": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"amount\":1,\n    \"coupon_code\":\"TRAC075\"}\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:27 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_4": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"amount\":1,\n    \"coupon_code\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 400 Bad Request\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:28 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: POST, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_5": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"amount\":75,\"coupon_code\":\"TRAC075\"}",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:28 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_6": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"amount\":75,\"coupon_code\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 400 Bad Request\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:30 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: POST, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_7": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"amount\":1,\"coupon_code\":\"TRAC075\"}",
+        "response": "HTTP/1.1 500 Internal Server Error\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:30 GMT\r\nContent-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n"
+    },
+    "80f5d7412280214721d9084494d984427b159ffb_8": {
+        "verb": "POST",
+        "endpoint": "/workshop/api/shop/apply_coupon",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /workshop/api/shop/apply_coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"amount\":1,\"coupon_code\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 400 Bad Request\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:32 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: POST, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n"
+    },
+    "815a622c05374230e3788609e8feadb93a4edd15_1": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/coupon/validate-coupon",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/coupon/validate-coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"coupon_code\":\"TRAC075\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:32 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n49\r\n{\"coupon_code\":\"TRAC075\",\"amount\":\"75\",\"CreatedAt\":\"2026-11-14T11:57:03.9\r\n6\r\n25Z\"}\n\r\n0\r\n\r\n"
+    },
+    "8478c31ff7a245f88e7461ab3d4ac1cc7e4eaad3_1": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/community/posts",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/community/posts HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"content\":\"Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.\",\n    \"title\":\"Velit quia minima.\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:32 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n150\r\n{\"id\":\"88uXi8GEiv26iE7yh77upT\",\"title\":\"Velit quia minima.\",\"content\":\"Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.\",\"author\":{\"nickname\":\"rt a\",\"email\":\"rt_a@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T19:18:32.693575799Z\"},\"comments\":[],\"authorid\":14,\"CreatedAt\":\"2026-12-01T19:18:3\r\nf\r\n2.693576027Z\"}\n\r\n0\r\n\r\n"
+    },
+    "8478c31ff7a245f88e7461ab3d4ac1cc7e4eaad3_2": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/community/posts",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/community/posts HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"content\":\"Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.\",\n    \"title\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:32 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n148\r\n{\"id\":\"sjjpy7DTpdXFgG8HxBXX4S\",\"title\":\"fuzzstring\",\"content\":\"Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.\",\"author\":{\"nickname\":\"rt a\",\"email\":\"rt_a@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T19:18:32.884852509Z\"},\"comments\":[],\"authorid\":14,\"CreatedAt\":\"2026-12-01T19:18:3\r\nf\r\n2.884852687Z\"}\n\r\n0\r\n\r\n"
+    },
+    "8478c31ff7a245f88e7461ab3d4ac1cc7e4eaad3_3": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/community/posts",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/community/posts HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"content\":\"fuzzstring\",\n    \"title\":\"Velit quia minima.\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:33 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n118\r\n{\"id\":\"WxuMzewMYFKewGkzNzMno5\",\"title\":\"Velit quia minima.\",\"content\":\"fuzzstring\",\"author\":{\"nickname\":\"rt a\",\"email\":\"rt_a@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T19:18:33.031582034Z\"},\"comments\":[],\"authorid\":14,\"CreatedAt\":\"2026-12-01T19:18:3\r\nf\r\n3.031582318Z\"}\n\r\n0\r\n\r\n"
+    },
+    "8478c31ff7a245f88e7461ab3d4ac1cc7e4eaad3_4": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/community/posts",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/community/posts HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"content\":\"fuzzstring\",\n    \"title\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:33 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n111\r\n{\"id\":\"45SZjAQedY4LiNNDvKRtu9\",\"title\":\"fuzzstring\",\"content\":\"fuzzstring\",\"author\":{\"nickname\":\"rt a\",\"email\":\"rt_a@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T19:18:33.311672196Z\"},\"comments\":[],\"authorid\":14,\"CreatedAt\":\"2026-12-01T19:18:33\r\ne\r\n.311672422Z\"}\n\r\n0\r\n\r\n"
+    },
+    "8478c31ff7a245f88e7461ab3d4ac1cc7e4eaad3_5": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/community/posts",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/community/posts HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{}",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:33 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n104\r\n{\"id\":\"sjThCUygVnP4TccgcoXBZY\",\"title\":\"\",\"content\":\"\",\"author\":{\"nickname\":\"rt a\",\"email\":\"rt_a@example.com\",\"vehicleid\":\"\",\"profile_pic_url\":\"\",\"created_at\":\"2026-12-01T19:18:33.475192214Z\"},\"comments\":[],\"authorid\":14,\"CreatedAt\":\"2026-12-01T19:18:33.475192\r\n6\r\n37Z\"}\n\r\n0\r\n\r\n"
+    },
+    "8500c86a4377a6fac66200170268a750c5835b4e_1": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/shop/orders/all",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/shop/orders/all?limit=30&offset=0 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:33 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n261\r\n{\"orders\":[{\"id\":18,\"user\":{\"email\":\"rt_a@example.com\",\"number\":\"9000000101\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"061fd1eb-00f1-47ea-8319-58395c09e090\",\"created_on\":\"2026-12-01T19:18:20.441276\"},{\"id\":17,\"user\":{\"email\":\"rt_a@example.com\",\"number\":\"9000000101\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"074e8bb7-0493-4fb9-8088-58b5f9efd488\",\"created_on\":\"2026-12-01T19:18:20.232342\"}],\"next_offset\":null,\"previous_offset\":nu\r\nd\r\nll,\"count\":2}\r\n0\r\n\r\n"
+    },
+    "8884a131bdf4f992688778f7a77984d0fee83b8f_1": {
+        "verb": "POST",
+        "endpoint": "/community/api/v2/coupon/new-coupon",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /community/api/v2/coupon/new-coupon HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"coupon_code\":\"TRAC075\",\n    \"amount\":\"75\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:34 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAccess-Control-Allow-Headers: Accept, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\n\r\n11\r\n\"Coupon Added in \r\na\r\ndatabase\"\n\r\n0\r\n\r\n"
+    },
+    "8af640eef7014733dfdb4583105a9326cd98cf9e_1": {
+        "verb": "GET",
+        "endpoint": "/workshop/api/mechanic/service_requests",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /workshop/api/mechanic/service_requests?limit=30&offset=0 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:34 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nAllow: GET, HEAD, OPTIONS\r\nVary: origin, Cookie\r\nX-Frame-Options: DENY\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: same-origin\r\nCross-Origin-Opener-Policy: same-origin\r\n\r\n34\r\n{\"service_requests\":[],\"next_offset\":null,\"previous_\r\n17\r\noffset\":null,\"count\":0}\r\n0\r\n\r\n"
+    },
+    "8ef13fa99bae1dd2635ea68390b28dd357f97058_1": {
+        "verb": "POST",
+        "endpoint": "/identity/api/v2/vehicle/resend_email",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /identity/api/v2/vehicle/resend_email HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:35 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\nb8\r\n{\"message\":\"Your newly purchased Vehicle Details have been sent to you email address. If you have used example.com email, check your email using the MailHog web portal. \",\"status\":200}\r\n0\r\n\r\n"
+    },
+    "94b90da69b63ab619ca34aee7a00a084d6667bb5_1": {
+        "verb": "DELETE",
+        "endpoint": "/identity/api/v2/admin/videos/{video_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "DELETE /identity/api/v2/admin/videos/12345 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:35 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n51\r\n{\"message\":\"Sorry, Didn't get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n"
+    },
+    "94b90da69b63ab619ca34aee7a00a084d6667bb5_2": {
+        "verb": "DELETE",
+        "endpoint": "/identity/api/v2/admin/videos/{video_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "DELETE /identity/api/v2/admin/videos/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:35 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n51\r\n{\"message\":\"Sorry, Didn't get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n"
+    },
+    "94b90da69b63ab619ca34aee7a00a084d6667bb5_3": {
+        "verb": "DELETE",
+        "endpoint": "/identity/api/v2/admin/videos/{video_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "DELETE /identity/api/v2/admin/videos/12345 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:35 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n51\r\n{\"message\":\"Sorry, Didn't get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n"
+    },
+    "94b90da69b63ab619ca34aee7a00a084d6667bb5_4": {
+        "verb": "DELETE",
+        "endpoint": "/identity/api/v2/admin/videos/{video_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "DELETE /identity/api/v2/admin/videos/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:35 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\n51\r\n{\"message\":\"Sorry, Didn't get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n"
+    },
+    "9d29990cf623c8d37c6173e3b2379a6a79daf61d_1": {
+        "verb": "GET",
+        "endpoint": "/identity/api/v2/user/videos/convert_video",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /identity/api/v2/user/videos/convert_video?video_id=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:36 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\naa\r\n{\"message\":\"Thi-S endpoint S-hould be accessed only inte-Rnally. -Fine? , endpoint_url http://crapi-identity:8080/identity/api/v2/user/videos/convert_video\",\"status\":403}\r\n0\r\n\r\n"
+    },
+    "9d29990cf623c8d37c6173e3b2379a6a79daf61d_2": {
+        "verb": "GET",
+        "endpoint": "/identity/api/v2/user/videos/convert_video",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /identity/api/v2/user/videos/convert_video HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8888\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 403 \r\nServer: openresty/1.27.1.2\r\nDate: Tue, 01 Dec 2026 19:18:36 GMT\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nVary: Origin\r\nVary: Access-Control-Request-Method\r\nVary: Access-Control-Request-Headers\r\nX-Content-Type-Options: nosniff\r\nX-XSS-Protection: 0\r\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nX-Frame-Options: DENY\r\n\r\naa\r\n{\"message\":\"Thi-S endpoint S-hould be accessed only inte-Rnally. -Fine? , endpoint_url http://crapi-identity:8080/identity/api/v2/user/videos/convert_video\",\"status\":403}\r\n0\r\n\r\n"
+    }}

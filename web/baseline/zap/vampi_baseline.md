@@ -15,22 +15,26 @@
 
 ## Đối chiếu với lỗ hổng đã biết của vAmPI
 
-Danh sách lỗ hổng lấy theo README của vAmPI.
+Danh sách lỗ hổng lấy theo mục "List of Vulnerabilities" trong README của vAmPI
+(https://github.com/erev0s/VAmPI), đã đối chiếu ngày 2026-12-03: khớp đủ 9 mục. README không gắn endpoint cho
+từng lỗ hổng; cột endpoint dưới đây là do nhóm suy ra từ bảng endpoint của README.
+Phạm vi nghiên cứu (theo định hướng của thầy, 2026-11-18): **BOLA (API1), BOPLA (API3), BFLA (API5)**;
+các loại khác ngoài phạm vi, chỉ ghi để tham khảo.
 
-| Lỗ hổng (vAmPI) | OWASP API 2023 | Endpoint | ZAP phát hiện? |
-|---|---|---|---|
-| SQL Injection | API8 (Security Misconfiguration / Injection) | `GET /users/v1/{username}` | Không |
-| Đổi mật khẩu người khác | API1 BOLA | `PUT /users/v1/{username}/password` | Không |
-| Đọc sách của người khác | API1 BOLA | `GET /books/v1/{book_title}` | Không |
-| Mass Assignment (đăng ký `admin: true`) | API3 BOPLA | `POST /users/v1/register` | Không |
-| Lộ dữ liệu (mật khẩu, quyền admin) | API3 BOPLA | `GET /users/v1/_debug` | Không |
-| Liệt kê user / mật khẩu | API2 Broken Authentication | `POST /users/v1/login` | Không |
-| RegexDoS khi đổi email | API4 Unrestricted Resource Consumption | `PUT /users/v1/{username}/email` | Không |
-| Không giới hạn tần suất | API4 | toàn bộ | Không |
-| JWT ký bằng khóa yếu | API2 Broken Authentication | toàn bộ endpoint có auth | Không |
+| Lỗ hổng (vAmPI) | OWASP API 2023 | Phạm vi | Endpoint | ZAP phát hiện? |
+|---|---|---|---|---|
+| Đổi mật khẩu người khác | API1 BOLA | **Trong** | `PUT /users/v1/{username}/password` | Không |
+| Đọc sách của người khác | API1 BOLA | **Trong** | `GET /books/v1/{book_title}` | Không |
+| Mass Assignment (đăng ký `admin: true`) | API3 BOPLA | **Trong** | `POST /users/v1/register` | Không |
+| Lộ dữ liệu (mật khẩu, quyền admin) | API3 BOPLA | **Trong** | `GET /users/v1/_debug` | Không |
+| SQL Injection | Injection | Ngoài | `GET /users/v1/{username}` | Không |
+| Liệt kê user / mật khẩu | API2 Broken Authentication | Ngoài | `POST /users/v1/login` | Không |
+| RegexDoS khi đổi email | API4 Unrestricted Resource Consumption | Ngoài | `PUT /users/v1/{username}/email` | Không |
+| Không giới hạn tần suất | API4 | Ngoài | toàn bộ | Không |
+| JWT ký bằng khóa yếu | API2 Broken Authentication | Ngoài | toàn bộ endpoint có auth | Không |
 
-**Kết quả baseline: ZAP phát hiện 0/9 lỗ hổng đã biết**, kể cả khi có token.
-Cột "Không" nghĩa là không có cảnh báo nào của ZAP chỉ vào lỗ hổng đó; mình chưa kiểm tra
+**Kết quả baseline trong phạm vi: ZAP phát hiện 0/4**, kể cả khi có token (ngoài phạm vi: 0/5).
+Cột "Không" nghĩa là không có cảnh báo nào của ZAP chỉ vào lỗ hổng đó; chưa kiểm tra
 từng request ZAP gửi để biết vì sao bỏ sót (ví dụ SQLi: rule 40018 báo PASS).
 
 ## Chạy lại

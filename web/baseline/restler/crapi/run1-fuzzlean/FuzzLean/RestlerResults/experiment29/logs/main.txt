@@ -1,0 +1,289 @@
+Random seed: 12345
+Setting fuzzing schemes: directed-smoke-test
+2026-12-01 18:31:51.574: Going to fuzz a set with 37 requests
+2026-12-01 18:31:51.574: Request-0: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-1: Value Combinations: 5
+2026-12-01 18:31:51.574: Request-2: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-3: Value Combinations: 8
+2026-12-01 18:31:51.574: Request-4: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-5: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-6: Value Combinations: 5
+2026-12-01 18:31:51.574: Request-7: Value Combinations: 8
+2026-12-01 18:31:51.574: Request-8: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-9: Value Combinations: 16
+2026-12-01 18:31:51.574: Request-10: Value Combinations: 16
+2026-12-01 18:31:51.574: Request-11: Value Combinations: 4
+2026-12-01 18:31:51.574: Request-12: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-13: Value Combinations: 4
+2026-12-01 18:31:51.574: Request-14: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-15: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-16: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-17: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-18: Value Combinations: 20
+2026-12-01 18:31:51.574: Request-19: Value Combinations: 8
+2026-12-01 18:31:51.574: Request-20: Value Combinations: 4
+2026-12-01 18:31:51.574: Request-21: Value Combinations: 5
+2026-12-01 18:31:51.574: Request-22: Value Combinations: 8
+2026-12-01 18:31:51.574: Request-23: Value Combinations: 8
+2026-12-01 18:31:51.574: Request-24: Value Combinations: 8
+2026-12-01 18:31:51.574: Request-25: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-26: Value Combinations: 4
+2026-12-01 18:31:51.574: Request-27: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-28: Value Combinations: 3
+2026-12-01 18:31:51.574: Request-29: Value Combinations: 6
+2026-12-01 18:31:51.574: Request-30: Value Combinations: 16
+2026-12-01 18:31:51.574: Request-31: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-32: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-33: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-34: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-35: Value Combinations: 2
+2026-12-01 18:31:51.574: Request-36: Value Combinations: 2
+2026-12-01 18:31:51.574: Avg. Value Combinations per Request: 5.1891891891891895
+2026-12-01 18:31:51.574: Median Value Combinations per Request: 3
+2026-12-01 18:31:51.574: Min Value Combinations per Request: 2
+2026-12-01 18:31:51.574: Max Value Combinations per Request: 20
+2026-12-01 18:31:51.574: Total dependencies: 10
+
+2026-12-01 18:31:52.692: Generation: 1 / Sequences Collection Size: 30 
+(After directed-smoke-test Extend)
+
+Rendering request 0 from scratch
+
+2026-12-01 18:32:20.019: Request 0
+2026-12-01 18:32:20.019: Endpoint - /workshop/api/management/users/all
+2026-12-01 18:32:20.019: Hex Def - 0e64fbe2ccaa3896214d179fc275b63651fecb39
+2026-12-01 18:32:20.019: Sequence length that satisfies dependencies: 1
+2026-12-01 18:32:20.030: Rendering VALID
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'workshop'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'management'
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'all'
+		- restler_static_string: '?'
+		- restler_static_string: 'limit='
+		+ restler_fuzzable_int: ['30', '1']
+		- restler_static_string: '&'
+		- restler_static_string: 'offset='
+		+ restler_fuzzable_int: ['0', '1']
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+
+Rendering request 1 from scratch
+
+2026-12-01 18:32:21.096: Request 1
+2026-12-01 18:32:21.096: Endpoint - /identity/api/v2/vehicle/vehicles
+2026-12-01 18:32:21.096: Hex Def - 0f90120ca0a42f85e5dda4ba52ac2414e8dec2c2
+2026-12-01 18:32:21.096: Sequence length that satisfies dependencies: 1
+2026-12-01 18:32:21.101: Rendering VALID
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'identity'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'v2'
+		- restler_static_string: '/'
+		- restler_static_string: 'vehicle'
+		- restler_static_string: '/'
+		- restler_static_string: 'vehicles'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+
+Rendering request 2 from scratch
+
+2026-12-01 18:32:38.510: Request 2
+2026-12-01 18:32:38.510: Endpoint - /identity/api/auth/login
+2026-12-01 18:32:38.510: Hex Def - 13fbfced80a61d58b3946e8a5b432a1cbddd84d9
+2026-12-01 18:32:38.510: Sequence length that satisfies dependencies: 1
+2026-12-01 18:32:38.513: Rendering VALID
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'identity'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'auth'
+		- restler_static_string: '/'
+		- restler_static_string: 'login'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "email":'
+		+ restler_fuzzable_string: ['"test@example.com"', '"fuzzstring"']
+		- restler_static_string: ',\n    "password":'
+		+ restler_fuzzable_string: ['"Test!123"', '"fuzzstring"']
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+Rendering request 3 from scratch
+
+2026-12-01 18:32:39.282: Request 3
+2026-12-01 18:32:39.282: Endpoint - /workshop/api/mechanic
+2026-12-01 18:32:39.282: Hex Def - 21955a11567f38c3726457027491415ef703a488
+2026-12-01 18:32:39.282: Sequence length that satisfies dependencies: 1
+2026-12-01 18:32:39.285: Rendering INVALID
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'workshop'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'mechanic'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+
+Rendering request 4 from scratch
+
+2026-12-01 18:55:47.232: Request 4
+2026-12-01 18:55:47.232: Endpoint - /community/api/v2/community/posts/recent
+2026-12-01 18:55:47.232: Hex Def - 245a88cadf58c51574eb2e8334f3ec61d2d5f41b
+2026-12-01 18:55:47.232: Sequence length that satisfies dependencies: 1
+2026-12-01 18:55:47.241: Rendering VALID
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'community'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'v2'
+		- restler_static_string: '/'
+		- restler_static_string: 'community'
+		- restler_static_string: '/'
+		- restler_static_string: 'posts'
+		- restler_static_string: '/'
+		- restler_static_string: 'recent'
+		- restler_static_string: '?'
+		- restler_static_string: 'limit='
+		+ restler_fuzzable_int: ['30', '1']
+		- restler_static_string: '&'
+		- restler_static_string: 'offset='
+		+ restler_fuzzable_int: ['0', '1']
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+
+Rendering request 5 from scratch
+
+2026-12-01 18:56:11.410: Request 5
+2026-12-01 18:56:11.410: Endpoint - /identity/api/v2/vehicle/add_vehicle
+2026-12-01 18:56:11.410: Hex Def - 363fe094d6d7af5769db22557816985a26151962
+2026-12-01 18:56:11.410: Sequence length that satisfies dependencies: 1
+2026-12-01 18:56:11.413: Rendering INVALID
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'identity'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'v2'
+		- restler_static_string: '/'
+		- restler_static_string: 'vehicle'
+		- restler_static_string: '/'
+		- restler_static_string: 'add_vehicle'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "pincode":'
+		+ restler_fuzzable_string: ['"9896"', '"fuzzstring"']
+		- restler_static_string: ',\n    "vin":'
+		+ restler_fuzzable_string: ['"0IOJO38SMVL663989"', '"fuzzstring"']
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+Rendering request 6 from scratch
+
+2026-12-01 18:56:36.306: Request 6
+2026-12-01 18:56:36.306: Endpoint - /workshop/api/shop/products
+2026-12-01 18:56:36.306: Hex Def - 3b583694f38437d04238677cda9568775fed8fdf
+2026-12-01 18:56:36.306: Sequence length that satisfies dependencies: 1
+2026-12-01 18:56:36.309: Rendering VALID
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'workshop'
+		- restler_static_string: '/'
+		- restler_static_string: 'api'
+		- restler_static_string: '/'
+		- restler_static_string: 'shop'
+		- restler_static_string: '/'
+		- restler_static_string: 'products'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8888\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: ['token_auth_method', 'token_refresh_interval', 'token_refresh_cmd']
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "name":'
+		+ restler_fuzzable_string: ['"WheelBase"', '"fuzzstring"']
+		- restler_static_string: ',\n    "price":'
+		+ restler_fuzzable_string: ['"10.12"', '"fuzzstring"']
+		- restler_static_string: ',\n    "image_url":'
+		+ restler_fuzzable_string: ['"http://example.com/wheelbase.png"', '"fuzzstring"']
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+Rendering request 7 from scratch
+
+Timed out...
+2026-12-01 19:16:57.557: Generation: 1 / Sequences Collection Size: 30 
+(After directed-smoke-test Render)
+
+2026-12-01 19:16:57.568: Final Swagger spec coverage: 5 / 37
+2026-12-01 19:16:57.568: Rendered requests: 8 / 37
+2026-12-01 19:16:57.568: Rendered requests with "valid" status codes: 5 / 8
+2026-12-01 19:16:57.568: Num fully valid requests (no resource creation failures): 5
+2026-12-01 19:16:57.568: Num requests not rendered due to invalid sequence re-renders: 0
+2026-12-01 19:16:57.568: Num invalid requests caused by failed resource creations: 0
+2026-12-01 19:16:57.568: Total Creations of Dyn Objects: 0
+2026-12-01 19:16:57.568: Total Requests Sent: {'gc': 0, 'main_driver': 16, 'LeakageRuleChecker': 0, 'ResourceHierarchyChecker': 0, 'UseAfterFreeChecker': 0, 'InvalidDynamicObjectChecker': 0, 'PayloadBodyChecker': 182, 'ExamplesChecker': 0, 'InvalidValueChecker': 0}
+2026-12-01 19:16:57.568: Bug Buckets: {'InvalidValueChecker_500': 2, 'main_driver_500': 1}
+
+Testing completed -- below are the final stats:
+
+2026-12-01 19:16:57.738: Final Swagger spec coverage: 5 / 37
+2026-12-01 19:16:57.738: Rendered requests: 8 / 37
+2026-12-01 19:16:57.738: Rendered requests with "valid" status codes: 5 / 8
+2026-12-01 19:16:57.738: Num fully valid requests (no resource creation failures): 5
+2026-12-01 19:16:57.738: Num requests not rendered due to invalid sequence re-renders: 0
+2026-12-01 19:16:57.738: Num invalid requests caused by failed resource creations: 0
+2026-12-01 19:16:57.738: Total Creations of Dyn Objects: 0
+2026-12-01 19:16:57.738: Total Requests Sent: {'gc': 0, 'main_driver': 16, 'LeakageRuleChecker': 0, 'ResourceHierarchyChecker': 0, 'UseAfterFreeChecker': 0, 'InvalidDynamicObjectChecker': 0, 'PayloadBodyChecker': 182, 'ExamplesChecker': 0, 'InvalidValueChecker': 0}
+2026-12-01 19:16:57.738: Bug Buckets: {'InvalidValueChecker_500': 2, 'main_driver_500': 1}

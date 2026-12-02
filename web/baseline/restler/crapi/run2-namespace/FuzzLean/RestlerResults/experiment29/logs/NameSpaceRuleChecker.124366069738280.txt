@@ -1,0 +1,108 @@
+
+                    The last request contains trigger_object: vehicle
+                    The last request rendering is:
+GET /identity/api/v2/vehicle/vehicles HTTP/1.1
+Accept: application/json
+Host: localhost:8888
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /identity/api/v2/vehicle/vehicles
+Hijacked values: {}
+
+                    The last request contains trigger_object: posts
+                    The last request rendering is:
+GET /community/api/v2/community/posts/recent?limit=30&offset=0 HTTP/1.1
+Accept: application/json
+Host: localhost:8888
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /community/api/v2/community/posts/recent
+Hijacked values: {}
+
+                    The last request contains trigger_object: mechanic
+                    The last request rendering is:
+GET /workshop/api/mechanic/mechanic_report?report_id=2 HTTP/1.1
+Accept: application/json
+Host: localhost:8888
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /workshop/api/mechanic/mechanic_report
+Hijacked values: {}
+
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+GET /workshop/api/shop/orders/all?limit=30&offset=0 HTTP/1.1
+Accept: application/json
+Host: localhost:8888
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /workshop/api/shop/orders/all
+Hijacked values: {}
+
+                    The last request contains trigger_object: mechanic
+                    The last request rendering is:
+GET /workshop/api/mechanic/service_requests?limit=30&offset=0 HTTP/1.1
+Accept: application/json
+Host: localhost:8888
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /workshop/api/mechanic/service_requests
+Hijacked values: {}
+
+                    The last request contains trigger_object: vehicle
+                    The last request rendering is:
+POST /identity/api/v2/vehicle/resend_email HTTP/1.1
+Accept: application/json
+Host: localhost:8888
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+POST /identity/api/v2/vehicle/resend_email
+Hijacked values: {}

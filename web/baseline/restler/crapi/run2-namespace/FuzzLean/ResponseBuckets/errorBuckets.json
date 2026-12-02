@@ -1,0 +1,1080 @@
+{
+  "0": {},
+  "400": {
+    "172a404a-a9f9-4362-b2c4-cf26419accfe": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\"pincode\":\"fuzzstring\",\"vin\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'vehicleForm\\' on field \\'pincode\\': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\"pincode\":\"fuzzstring\",\"vin\":\"0IOJO38SMVL663989\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'vehicleForm\\' on field \\'pincode\\': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\n    \"pincode\":\"fuzzstring\",\n    \"vin\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'vehicleForm\\' on field \\'pincode\\': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\n    \"pincode\":\"fuzzstring\",\n    \"vin\":\"0IOJO38SMVL663989\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "1df\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'vehicleForm\\' on field \\'pincode\\': rejected value [fuzzstring]; codes [Size.vehicleForm.pincode,Size.pincode,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleForm.pincode,pincode]; arguments []; default message [pincode],8,4]; default message [size must be between 4 and 8]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "2f94778e-db2e-42db-9bb4-dc3b3b95c36a": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"fuzzstring\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "",
+            "content": "212\r\n{\"message\":\"Validation failed\",\"details\":\"org.springframework.validation.BeanPropertyBindingResult: 1 errors\\\nField error in object \\'signUpForm\\' on field \\'email\\': rejected value [fuzzstring]; codes [Email.signUpForm.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpForm.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@3a5e5f47,.*]; default message [must be a well-formed email address]\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "3282db46-bbe3-4c51-96aa-3ac5c95e6362": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\"amount\":1,\"coupon_code\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "Bad Request",
+            "content": "1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\"amount\":75,\"coupon_code\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "Bad Request",
+            "content": "1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\n    \"amount\":1,\n    \"coupon_code\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "Bad Request",
+            "content": "1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\n    \"amount\":75,\n    \"coupon_code\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "Bad Request",
+            "content": "1a\r\n{\"message\":\"Coupon not fou\r\n4\r\nnd\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "403": {
+    "3ad3c2a6-5a2d-4bf8-aabd-a5c8ac82728b": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"fuzzstring\",\"password\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"fuzzstring\",\"password\":\"5hmb0gvyC__hVQg\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"fuzzstring\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "5a\r\n{\"message\":\"Email already registered! Email: Cristobal.Weissnat@example.com\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "53746401-55be-4180-81ee-9546489e3100": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"6915656974\",\"password\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\"email\":\"Cristobal.Weissnat@example.com\",\"name\":\"Cristobal.Weissnat\",\"number\":\"6915656974\",\"password\":\"5hmb0gvyC__hVQg\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"fuzzstring\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/auth/signup",
+            "query": "",
+            "body": "{\n    \"email\":\"Cristobal.Weissnat@example.com\",\n    \"name\":\"Cristobal.Weissnat\",\n    \"number\":\"6915656974\",\n    \"password\":\"5hmb0gvyC__hVQg\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "48\r\n{\"message\":\"Number already registered! Number: 6915656974\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "7de6c2e3-f887-4234-9237-cca726b762be": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/orders/return_order",
+            "query": "order_id=1",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "Forbidden",
+            "content": "34\r\n{\"message\":\"You are not allowed to access this resou\r\n6\r\nrce!\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/orders/return_order",
+            "query": "order_id=1",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "Forbidden",
+            "content": "34\r\n{\"message\":\"You are not allowed to access this resou\r\n6\r\nrce!\"}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "a6930c77-e989-41eb-b9cc-92c725ab30a8": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/identity/api/v2/user/videos/convert_video",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "aa\r\n{\"message\":\"Thi-S endpoint S-hould be accessed only inte-Rnally. -Fine? , endpoint_url http://crapi-identity:8080/identity/api/v2/user/videos/convert_video\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/identity/api/v2/user/videos/convert_video",
+            "query": "video_id=1",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "aa\r\n{\"message\":\"Thi-S endpoint S-hould be accessed only inte-Rnally. -Fine? , endpoint_url http://crapi-identity:8080/identity/api/v2/user/videos/convert_video\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "d596cb1b-ec38-478b-86a1-fe930c7e61af": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\"pincode\":\"9896\",\"vin\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\"pincode\":\"9896\",\"vin\":\"0IOJO38SMVL663989\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\n    \"pincode\":\"9896\",\n    \"vin\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/vehicle/add_vehicle",
+            "query": "",
+            "body": "{\n    \"pincode\":\"9896\",\n    \"vin\":\"0IOJO38SMVL663989\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "",
+            "content": "40\r\n{\"message\":\"Sorry, This Vehicle is already added.\",\"status\":403}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "404": {
+    "0334ffe8-7029-4bd2-a5bc-31d37996b57c": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "DELETE",
+            "path": "/identity/api/v2/admin/videos/1",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "",
+            "content": "51\r\n{\"message\":\"Sorry, Didn\\'t get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "DELETE",
+            "path": "/identity/api/v2/admin/videos/12345",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "",
+            "content": "51\r\n{\"message\":\"Sorry, Didn\\'t get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "DELETE",
+            "path": "/identity/api/v2/admin/videos/1",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "",
+            "content": "51\r\n{\"message\":\"Sorry, Didn\\'t get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "DELETE",
+            "path": "/identity/api/v2/admin/videos/12345",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "",
+            "content": "51\r\n{\"message\":\"Sorry, Didn\\'t get any profile video name for the user.\",\"status\":404}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "5bdd5d5e-f74e-43d8-b108-c58d40a4538b": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/identity/api/v2/vehicle/_UUID_ABSTRACTED_/location",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "",
+            "content": "3f\r\n{\"message\":\"Sorry we didn\\'t get vehicle for user: \",\"status\":0}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/identity/api/v2/vehicle/_UUID_ABSTRACTED_/location",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "",
+            "content": "3f\r\n{\"message\":\"Sorry we didn\\'t get vehicle for user: \",\"status\":0}\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "500": {
+    "32fb1841-dbcb-4fcf-a9a3-06270d693f25": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/user/pictures",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "",
+            "content": "Current request is not a multipart request",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/user/pictures",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "",
+            "content": "Current request is not a multipart request",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/identity/api/v2/user/pictures",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "",
+            "content": "Current request is not a multipart request",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ],
+    "e4fd368f-f95f-4cd9-819a-839e0af89bae": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\"amount\":1,\"coupon_code\":\"TRAC075\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\"amount\":75,\"coupon_code\":\"TRAC075\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\n    \"amount\":1,\n    \"coupon_code\":\"TRAC075\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\n    \"amount\":75,\n    \"coupon_code\":\"TRAC075\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/apply_coupon",
+            "query": "",
+            "body": "{\n    \"amount\":75,\n    \"coupon_code\":\"TRAC075\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/orders/return_order",
+            "query": "order_id=33",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/orders/return_order",
+            "query": "order_id=33",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/workshop/api/shop/orders/return_order",
+            "query": "order_id=33",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/workshop/api/mechanic/receive_report",
+            "query": "mechanic_code=fuzzstring&problem_details=fuzzstring&vin=fuzzstring",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/workshop/api/mechanic/receive_report",
+            "query": "mechanic_code=fuzzstring&problem_details=fuzzstring&vin=0BZCX25UTBJ987271",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "8e\r\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</htm\r\n3\r\nl>\n\r\n0\r\n\r\n",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ]
+  }
+}
