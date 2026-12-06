@@ -18,7 +18,6 @@ OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.schema.json"
 ASSEMBLE_DIR = PROJECT_DIR / "assembled"
 IR_DIR = PROJECT_DIR / "openapi_ir"
 
-MODEL = "llama3.1:8b"
 OLLAMA_URL = "http://localhost:11434/api/chat"
 
 # Bật/tắt việc lưu prompt và phản hồi thô để debug
@@ -109,7 +108,8 @@ def read_prompt(folder: Path) -> str:
 def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
 
     payload = {
-        "model": MODEL,
+        "model": "llama3.1:8b",
+        "keep_alive": "60m",
         "messages": [
             {
                 "role": "system",
@@ -121,12 +121,13 @@ def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
             },
         ],
         "stream": True,
-
+        
         # Structured Output
         "format": output_schema,
 
         "options": {
             "temperature": 0,
+            "num_ctx": 40960
         },
     }
 
@@ -153,7 +154,7 @@ def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
         method="POST",
     )
 
-    print(f"\n[OLLAMA] Model: {MODEL}")
+    print(f"\n[OLLAMA] Model: llama3.1:8b")
     print(f"[OLLAMA] Endpoint: {OLLAMA_URL}")
     print("[OLLAMA] Output mode: JSON Schema")
     print("[OLLAMA] Đang gửi prompt...")

@@ -31,7 +31,7 @@ def run(content: bytes, filename: str = "spec.yaml") -> ParseResultModel:
         spec_version=version,
         title=title,
         endpoint_count=len(endpoints),
-        dependency_stats=graph["stats"],
+        dependency_stats=graph,
         resource_tree=tree,
         endpoints=endpoints,
     )

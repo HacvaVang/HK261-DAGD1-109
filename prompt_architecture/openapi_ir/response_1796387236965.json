@@ -6,13 +6,277 @@
     "title": "VAmPI",
     "endpoint_count": 14,
     "dependency_stats": {
-      "endpoints": 14,
-      "edges": 19,
-      "by_kind": {
-        "resource_id": 13,
-        "auth_token": 6
-      },
-      "login_endpoint": "POST /users/v1/login"
+      "edges": [
+        {
+          "consumer": "GET /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /books/v1/{book_title}",
+          "param": "book_title",
+          "location": "path",
+          "producer": "GET /books/v1",
+          "producer_field": "Books[].book_title",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (Books[].book_title)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /me",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /users/v1/login",
+          "producer_field": "auth_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /users/v1/login",
+          "producer_field": "auth_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /users/v1/login",
+          "producer_field": "auth_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /users/v1/login",
+          "producer_field": "auth_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "POST /books/v1",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /users/v1/login",
+          "producer_field": "auth_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /books/v1/{book_title}",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /users/v1/login",
+          "producer_field": "auth_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        }
+      ],
+      "stats": {
+        "endpoints": 14,
+        "edges": 19,
+        "by_kind": {
+          "resource_id": 13,
+          "auth_token": 6
+        },
+        "login_endpoint": "POST /users/v1/login"
+      }
     },
     "resource_tree": {
       "root": {

@@ -259,3 +259,22 @@ Rồi kiểm tra thư mục `assembled/` có file `.md` mới.
 ## Ghi chú bảo mật
 
 Kết quả của mô hình là giả thuyết bảo mật dựa trên đặc tả, không phải bằng chứng xác nhận lỗ hổng. Cần đối chiếu thêm với backend, authentication, authorization và dữ liệu runtime trước khi kết luận.
+
+## Tổng kết tuần 30/11–06/12/2026
+
+> Bảng tổng hợp các thay đổi và kiểm thử liên quan đến prompt architecture trong tuần. Các commit được ghi nhận đến ngày 02/12; kết quả thử nghiệm ngày 06/12 và thay đổi chưa commit được ghi riêng.
+
+| Thời điểm | Hạng mục | Kết quả |
+|---|---|---|
+| 02/12 | System prompt | Bổ sung bản system prompt sửa đổi theo OWASP API Security Top 10 (2023), làm rõ cách đánh giá BOLA, BFLA và BOPLA. |
+| 02/12 | Output schema và chạy prompt | Cập nhật JSON Schema đầu ra và `test_prompt.py` để hỗ trợ quy trình phân tích, kiểm tra và lưu phản hồi từ Ollama. |
+| 02/12 | Tài liệu sử dụng | Bổ sung README này, mô tả cấu trúc thư mục, yêu cầu cài đặt, cách ghép prompt, validation dữ liệu và chạy phân tích. |
+| 06/12 | Đánh giá độ bao và chất lượng đầu ra, sử dụng kết quả trung gian sinh ra từ vAmPI | Độ bao endpoint đạt **1/14**. Trong [`result.json`](../result.json), một số nhận định thiếu căn cứ rõ trong evidence, gồm mô tả thao tác đặc quyền và cập nhật thuộc tính ở endpoint `GET`; đây là dấu hiệu hallucination cần kiểm tra và cải thiện prompt/schema. |
+| Đang thực hiện, chưa commit | Cấu trúc phản hồi | Điều chỉnh schema để đặt `security_assessment` bên trong từng endpoint và tinh giản các trường bắt buộc của finding; đồng thời cập nhật kiểm thử prompt/dữ liệu debug liên quan. |
+
+### Tài liệu và thành phần liên quan
+
+- System prompt: [`layers/01_system_prompt_revised.md`](layers/01_system_prompt_revised.md).
+- Output schema: [`layers/04_output.schema.json`](layers/04_output.schema.json).
+- Script gửi prompt tới Ollama: [`test_prompt.py`](test_prompt.py).
+- Lịch sử các prompt đã ghép: [`assembled/`](assembled/).
