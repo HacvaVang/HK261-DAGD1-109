@@ -11,7 +11,7 @@ def run(content: bytes, filename: str = "spec.yaml") -> ParseResultModel:
         SpecLoadError nếu file không parse được -> service layer sẽ bắt
         exception này và format lại thành ParseResponse(status="error").
     """
-    spec = load_spec(content, filename=filename)
+    spec, warnings = load_spec(content, filename=filename)
 
     version = detect_spec_version(spec)
     title = spec.get("info", {}).get("title")
@@ -31,7 +31,8 @@ def run(content: bytes, filename: str = "spec.yaml") -> ParseResultModel:
         spec_version=version,
         title=title,
         endpoint_count=len(endpoints),
-        dependency_stats=graph,
+        warnings=warnings,
+        dependency_stats=graph["stats"],
         resource_tree=tree,
         endpoints=endpoints,
     )

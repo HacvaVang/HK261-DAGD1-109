@@ -85,6 +85,7 @@ Kết quả (rút gọn):
     "spec_version": "3.0.1",
     "title": "VAmPI",
     "endpoint_count": 14,
+    "warnings": [],
     "dependency_stats": { "edges": 19, "by_kind": {"resource_id": 13, "auth_token": 6},
                           "login_endpoint": "POST /users/v1/login" },
     "resource_tree": { "root": { ... }, "stats": { ... } },
@@ -95,6 +96,9 @@ Kết quả (rút gọn):
 
 Lỗi spec (không đọc được, sai định dạng) trả `"status": "error"` kèm `message`.
 
+Spec đọc được nhưng không qua kiểm tra hợp lệ (`openapi-spec-validator`) vẫn được parse từ bản đọc thô, nhưng
+`warnings` sẽ ghi lý do: kết quả của spec đó cần xem lại. Spec crAPI, vAmPI, Petstore đều không có cảnh báo.
+
 ### Dữ liệu trung gian
 
 **Mỗi endpoint** (`endpoints[]`):
@@ -102,9 +106,10 @@ Lỗi spec (không đọc được, sai định dạng) trả `"status": "error"
 | Trường | Nội dung |
 |---|---|
 | `endpoint_id` | `"METHOD path"`, ví dụ `"GET /users/v1/{username}"` |
+| `summary`, `description` | mô tả nghiệp vụ của operation, giữ nguyên từ spec (`null` nếu không có) |
 | `auth_required`, `auth_schemes` | có cần xác thực không, dùng scheme nào |
-| `path_params`, `query_params`, `header_params` | tên, kiểu, bắt buộc, ràng buộc (`enum`, `minimum`, `pattern`...). `type_inferred: true` nếu spec không khai báo kiểu |
-| `request_body`, `responses` | content type và JSON schema đã đơn giản hóa (giải `$ref`, gộp `allOf`) |
+| `path_params`, `query_params`, `header_params` | tên, `description`, kiểu, bắt buộc, ràng buộc (`enum`, `minimum`, `pattern`...). `type_inferred: true` nếu spec không khai báo kiểu |
+| `request_body`, `responses` | `description`, content type và JSON schema đã đơn giản hóa (giải `$ref`, gộp `allOf`). Thuộc tính có `readOnly`/`writeOnly` trong spec được ghi thành `read_only`/`write_only` |
 | `depends_on` | danh sách cạnh phụ thuộc: tham số nào lấy giá trị từ endpoint nào |
 
 **Mỗi cạnh phụ thuộc** (`depends_on[]`):
@@ -152,7 +157,7 @@ docker compose exec -w /app/backend api python -m pytest tests -v
 docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
 ```
 
-Kết quả hiện tại: **17 test pass** (gồm 3 test trong `test_pins.py` kiểm tra checksum của spec đã ghim). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
+Kết quả hiện tại: **21 test pass** (gồm 3 test trong `test_pins.py` kiểm tra checksum của spec đã ghim). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
 |---|---|---|
