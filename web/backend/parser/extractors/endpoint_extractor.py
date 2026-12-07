@@ -15,6 +15,7 @@ def _normalize_param(p: Dict[str, Any], spec: dict) -> Dict[str, Any]:
     out = {
         "name": p.get("name"),
         "location": location,
+        "description": p.get("description"),
         "type": s.get("type"),
         "required": True if location == "path" else bool(p.get("required", False)),
         "nullable": s.get("nullable", False),
@@ -75,6 +76,7 @@ def _extract_request_body(operation: dict, params: List[dict], spec: dict) -> Op
         schema = simplify_schema(content[ct].get("schema", {}), spec) if ct else None
         return {
             "required": bool(rb.get("required", False)),
+            "description": rb.get("description"),
             "content_type": ct,
             "other_content_types": [c for c in content if c != ct],
             "json_schema": schema,
@@ -86,6 +88,7 @@ def _extract_request_body(operation: dict, params: List[dict], spec: dict) -> Op
         if p.get("in") == "body":
             return {
                 "required": bool(p.get("required", False)),
+                "description": p.get("description"),
                 "content_type": consumes[0],
                 "other_content_types": consumes[1:],
                 "json_schema": simplify_schema(p.get("schema", {}), spec),
@@ -161,6 +164,7 @@ def extract_endpoints(spec: dict) -> List[dict]:
                 "method": method.upper(),
                 "operation_id": operation.get("operationId"),
                 "summary": operation.get("summary"),
+                "description": operation.get("description"),
                 "tags": operation.get("tags", []),
                 "deprecated": bool(operation.get("deprecated", False)),
                 "auth_required": auth_required,

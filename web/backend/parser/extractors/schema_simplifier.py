@@ -18,6 +18,10 @@ CONSTRAINT_KEYS = {
     "minItems": "min_items",
     "maxItems": "max_items",
     "example": "example",
+    # hướng sử dụng thuộc tính: readOnly chỉ có trong response, writeOnly chỉ có trong request
+    # (gợi ý cho phân tích BOPLA, không phải bằng chứng backend thực thi quyền)
+    "readOnly": "read_only",
+    "writeOnly": "write_only",
 }
 
 # Swagger 2.0: schema nằm ngay trên parameter (không có khóa "schema")

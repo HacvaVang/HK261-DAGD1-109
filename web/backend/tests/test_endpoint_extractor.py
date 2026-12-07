@@ -109,6 +109,54 @@ def test_v3_anyof_nullable_param():
     assert _index(spec)[("GET", "/logs")].responses[0].json_schema is None
 
 
+# --------------------------------------------------------- description, readOnly / writeOnly
+def test_descriptions_and_property_direction():
+    spec = {
+        "openapi": "3.0.3",
+        "paths": {"/users/{id}": {"put": {
+            "description": "Admin only: update any user",
+            "parameters": [{"name": "id", "in": "path", "description": "user id",
+                            "schema": {"type": "integer"}}],
+            "requestBody": {"description": "fields to update", "content": {"application/json": {
+                "schema": {"type": "object", "properties": {
+                    "id": {"type": "integer", "readOnly": True},
+                    "password": {"type": "string", "writeOnly": True},
+                    "role": {"type": "string"}}}}}},
+            "responses": {"200": {"description": "ok"}}}}},
+    }
+    e = _index(spec)[("PUT", "/users/{id}")]
+    assert e.description == "Admin only: update any user"
+    assert e.path_params[0].description == "user id"
+    assert e.request_body.description == "fields to update"
+    props = e.request_body.json_schema["properties"]
+    assert props["id"]["read_only"] is True
+    assert props["password"]["write_only"] is True
+    assert "read_only" not in props["role"]          # không khai báo thì không thêm khóa
+
+
+# --------------------------------------------------------- loader: spec không hợp lệ
+def test_invalid_spec_falls_back_with_warning():
+    from parser.pipeline import run
+    bad = b'{"openapi": "3.0.3", "paths": {"/a": {"get": {"responses": {"200": {}}}}}}'   # thiếu info, description
+    res = run(bad, "bad.json")
+    assert res.endpoint_count == 1
+    assert res.warnings and "đọc thô" in res.warnings[0]
+
+
+def test_valid_spec_has_no_warning():
+    from parser.pipeline import run
+    res = run((HERE / "specs" / "petstore3.yaml").read_bytes(), "petstore3.yaml")
+    assert res.warnings == []
+
+
+def test_non_object_spec_is_rejected():
+    import pytest
+    from parser.loader import SpecLoadError
+    from parser.pipeline import run
+    with pytest.raises(SpecLoadError):
+        run(b"just a string", "x.yaml")
+
+
 # --------------------------------------------------------- Dependency Graph (pipeline)
 def test_pipeline_attaches_depends_on():
     from parser.pipeline import run

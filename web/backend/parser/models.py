@@ -5,7 +5,8 @@ from typing import Optional, List, Any, Dict
 class ParameterModel(BaseModel):
     name: str
     location: str  # "path" | "query" | "header"
-    type: Optional[str] = None          # "any" nếu spec không khai báo
+    description: Optional[str] = None
+    type: Optional[str] = None         # "any" nếu spec không khai báo
     format: Optional[str] = None
     required: bool = False
     nullable: bool = False
@@ -22,6 +23,7 @@ class ParameterModel(BaseModel):
 
 class RequestBodyModel(BaseModel):
     required: bool = False
+    description: Optional[str] = None
     content_type: Optional[str] = None
     other_content_types: List[str] = []
     json_schema: Optional[Dict[str, Any]] = None  # schema đã simplify (đệ quy)
@@ -51,6 +53,7 @@ class EndpointModel(BaseModel):
     method: str
     operation_id: Optional[str] = None
     summary: Optional[str] = None
+    description: Optional[str] = None
     tags: List[str] = []
     deprecated: bool = False
     auth_required: bool = False
@@ -101,6 +104,7 @@ class ParseResultModel(BaseModel):
     spec_version: Optional[str] = None
     title: Optional[str] = None
     endpoint_count: int
+    warnings: List[str] = []            # vd spec không qua kiểm tra hợp lệ, phải đọc thô
     dependency_stats: Optional[Dict[str, Any]] = None
     resource_tree: Optional[ResourceTreeModel] = None
     endpoints: List[EndpointModel]
