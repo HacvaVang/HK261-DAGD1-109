@@ -1,0 +1,70 @@
+{
+ "app": "RESTaurant (kiểm thử mù một phần)",
+ "spec": "specs/restaurant-openapi.json",
+ "nonauth": [
+  {
+   "consumer": "DELETE /menu/{item_id}",
+   "param": "item_id",
+   "accepted_producers": ["GET /menu", "PUT /menu"]
+  },
+  {
+   "consumer": "PUT /menu/{item_id}",
+   "param": "item_id",
+   "accepted_producers": ["GET /menu", "PUT /menu"]
+  },
+  {
+   "consumer": "POST /orders",
+   "param": "menu_item_id",
+   "accepted_producers": ["GET /menu", "PUT /menu"]
+  },
+  {
+   "consumer": "POST /orders",
+   "param": "coupon_id",
+   "accepted_producers": ["GET /discount-coupons"]
+  },
+  {
+   "consumer": "GET /orders/{order_id}",
+   "param": "order_id",
+   "accepted_producers": ["POST /orders", "GET /orders"]
+  },
+  {
+   "consumer": "GET /orders/status/{order_id}",
+   "param": "order_id",
+   "accepted_producers": ["POST /orders", "GET /orders"]
+  },
+  {
+   "consumer": "PUT /profile",
+   "param": "username",
+   "accepted_producers": ["GET /profile", "POST /register"]
+  },
+  {
+   "consumer": "PUT /users/update_role",
+   "param": "username",
+   "accepted_producers": ["GET /profile", "POST /register"]
+  },
+  {
+   "consumer": "POST /apply-referral",
+   "param": "referral_code",
+   "accepted_producers": ["GET /referral-code"]
+  }
+ ],
+ "auth": {
+  "producers": ["POST /token"]
+ },
+ "out_of_band": [
+  {
+   "consumer": "POST /reset-password/new-password",
+   "params": ["reset_password_code"],
+   "source": "Mã đặt lại mật khẩu gửi ngoài API, không có endpoint nào trong spec trả về",
+   "note": "Không tính vào recall/precision."
+  }
+ ],
+ "notes": [
+  "Lập ngày 2026-12-08 từ spec và mã nguồn của lab (commit d32d099), theo ngữ nghĩa: giá trị của tham số được SINH RA ở đâu.",
+  "Không phải phép đo mù hoàn toàn: người lập đã thấy đầu ra của parser trên bản spec này trước khi viết file.",
+  "menu_item_id trong response của /orders chỉ là giá trị client đã gửi lên, được trả lại; không tính là nguồn (cùng quy tắc với 4 spec cũ).",
+  "PUT /profile và PUT /users/update_role: 'username' trong body là tham chiếu tới tài khoản có sẵn, nên được tính là phụ thuộc dù parser mặc định bỏ qua tên 'username' ở body.",
+  "POST /apply-referral: mã giới thiệu thực tế thuộc về một người dùng khác, nhưng nguồn sinh ra giá trị vẫn là GET /referral-code.",
+  "Các endpoint không có trong spec (GET /delivery/orders, GET /admin/reset-chef-password) không thuộc ground truth vì công cụ dựa trên spec không thể thấy chúng."
+ ]
+}

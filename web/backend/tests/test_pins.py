@@ -14,6 +14,7 @@ PINNED = {
     "crapi-openapi-spec.json": "9d57e0e76348a9a6bdff2c841ce791bb9de604a316b724074a998e3c484a4ace",
     "vampi-openapi3.yml": "35200f354f9c9968182fc19458295ed45bb4c368150348c46d5146a7e40a61c9",
     "petstore3.yaml": "57a3cdd1218cca97ccb10e9a2b294764a327af60d75e877fd14dcac8757664d9",
+    "restaurant-openapi.json": "97ad8622bae2a589c0384617ccd19ed46bd996fa06ff4ceb4af096637909442b",
 }
 
 
