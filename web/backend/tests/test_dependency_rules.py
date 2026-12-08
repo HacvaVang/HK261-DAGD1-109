@@ -51,6 +51,38 @@ def test_creator_that_receives_identifier_is_still_a_source():
     assert ("GET /user/{username}", "username", "POST /user/createWithList") in edges
 
 
+def test_compound_name_with_meaningful_tail_is_not_split():
+    # petTypeId -> 'pet_type': KHÔNG được khớp với id của /owners/{ownerId}/pets (đó là id của pet)
+    edges = _edges("petclinic-openapi.yml")
+    assert ("GET /pettypes/{petTypeId}", "petTypeId", "POST /owners/{ownerId}/pets") not in edges
+    assert ("GET /pettypes/{petTypeId}", "petTypeId", "GET /pettypes") in edges
+
+
+def test_delete_response_is_not_a_source():
+    edges = _edges("petclinic-openapi.yml")
+    assert not any(prod.startswith("DELETE ") for _, _, prod in edges)
+
+
+def test_embedded_array_of_write_response_is_not_a_source():
+    edges = _edges("petclinic-openapi.yml")
+    assert ("GET /pets/{petId}", "petId", "POST /owners") not in edges           # owner mới: pets[] rỗng
+    assert ("GET /specialties/{specialtyId}", "specialtyId", "PUT /vets/{vetId}") not in edges
+    assert ("GET /pets/{petId}", "petId", "GET /owners") in edges                # GET vẫn là nguồn
+
+
+def test_embedded_single_object_of_write_response_is_still_a_source():
+    # POST /posts trả author.vehicleid do server điền: vẫn là nguồn (lần sửa đầu đã làm mất cạnh này)
+    edges = _edges("crapi-openapi-spec.json")
+    assert ("GET /identity/api/v2/vehicle/{vehicleId}/location", "vehicleId",
+            "POST /community/api/v2/community/posts") in edges
+
+
+def test_version_prefix_is_same_collection():
+    # ownerId trong /v2/pets là khóa ngoại được trả lại, như ở /pets
+    edges = _edges("petclinic-openapi.yml")
+    assert ("GET /owners/{ownerId}", "ownerId", "GET /v2/pets") not in edges
+
+
 def test_username_in_body_of_create_or_login_is_not_a_reference():
     # register/login: người dùng tự gõ username, không có cạnh phụ thuộc
     edges = _edges("vampi-openapi3.yml")

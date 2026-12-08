@@ -1,0 +1,50 @@
+{
+ "app": "PetClinic (kiểm thử mù)",
+ "spec": "specs/petclinic-openapi.yml",
+ "nonauth": [
+  {"consumer": "GET /owners/{ownerId}", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "PUT /owners/{ownerId}", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "DELETE /owners/{ownerId}", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "POST /owners/{ownerId}/pets", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "GET /owners/{ownerId}/pets/{petId}", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "PUT /owners/{ownerId}/pets/{petId}", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "POST /owners/{ownerId}/pets/{petId}/visits", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+  {"consumer": "PUT /pets/{petId}", "param": "ownerId", "accepted_producers": ["POST /owners", "GET /owners", "GET /v2/owners"]},
+
+  {"consumer": "GET /owners/{ownerId}/pets/{petId}", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "PUT /owners/{ownerId}/pets/{petId}", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "POST /owners/{ownerId}/pets/{petId}/visits", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "GET /pets/{petId}", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "PUT /pets/{petId}", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "DELETE /pets/{petId}", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "POST /visits", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+
+  {"consumer": "GET /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "PUT /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "DELETE /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+
+  {"consumer": "GET /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "PUT /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "DELETE /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "POST /owners/{ownerId}/pets", "param": "id", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "PUT /owners/{ownerId}/pets/{petId}", "param": "id", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+
+  {"consumer": "GET /specialties/{specialtyId}", "param": "specialtyId", "accepted_producers": ["POST /specialties", "GET /specialties", "GET /vets", "GET /vets/{vetId}"]},
+  {"consumer": "PUT /specialties/{specialtyId}", "param": "specialtyId", "accepted_producers": ["POST /specialties", "GET /specialties", "GET /vets", "GET /vets/{vetId}"]},
+  {"consumer": "DELETE /specialties/{specialtyId}", "param": "specialtyId", "accepted_producers": ["POST /specialties", "GET /specialties", "GET /vets", "GET /vets/{vetId}"]},
+
+  {"consumer": "GET /vets/{vetId}", "param": "vetId", "accepted_producers": ["POST /vets", "GET /vets"]},
+  {"consumer": "PUT /vets/{vetId}", "param": "vetId", "accepted_producers": ["POST /vets", "GET /vets"]},
+  {"consumer": "DELETE /vets/{vetId}", "param": "vetId", "accepted_producers": ["POST /vets", "GET /vets"]}
+ ],
+ "auth": {"producers": []},
+ "notes": [
+  "Viết ngày 2026-12-08 TRƯỚC khi chạy parser trên spec này (parser chưa từng chạy trên PetClinic). Không sửa sau khi xem kết quả.",
+  "Spec: WebFuzzing/Dataset commit bd46ede4283ab63fe2a2c887e29d8cb6c7c2fab5, jdk_17_maven/cs/rest/petclinic-rest/src/main/resources/openapi.yml.",
+  "Nguồn = nơi giá trị được sinh ra (POST tạo mới) hoặc lộ ra như chính đối tượng đó, kể cả đối tượng nhúng (Owner.pets[].id, Pet.type.id, Pet.visits[].id, Vet.specialties[].id), cùng quy ước với author.vehicleid ở crAPI.",
+  "Khóa ngoại trỏ sang tài nguyên khác (Pet.ownerId, Visit.petId) KHÔNG phải nguồn, cùng quy tắc với petId trong /store/order của Petstore.",
+  "Thao tác sửa/xóa/đọc theo id không phải nguồn của chính id đó (giá trị được trả lại).",
+  "Param 'id' của POST /owners/{ownerId}/pets và PUT /owners/{ownerId}/pets/{petId} là PetFields.type.id (body chỉ có một trường id). Không đưa vào ground truth các body có nhiều trường 'id' (PUT /pets/{petId} có id của pet và type.id; POST/PUT /vets có id của vet và specialties[].id) vì khóa (consumer, 'id') không phân biệt được.",
+  "Spec không khai báo xác thực nên không có cạnh auth."
+ ]
+}
