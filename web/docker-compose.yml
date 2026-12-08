@@ -47,6 +47,15 @@ services:
     networks:
       - app
 
+  # Lab 3: Damn Vulnerable RESTaurant (thay DVGA). Build từ commit đã ghim, DB trong RAM, chỉ mở cổng trên localhost.
+  restaurant:
+    build: ./labs/restaurant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8091:8091"
+    networks:
+      - app
+
   # frontend:
   #   image: nginx:alpine
   #   volumes:

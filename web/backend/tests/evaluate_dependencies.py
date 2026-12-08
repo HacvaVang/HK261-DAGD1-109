@@ -68,7 +68,7 @@ def evaluate(gt_file):
 
 
 if __name__ == "__main__":
-    rows = [evaluate(f) for f in ("crapi.json", "vampi.json", "fastapi_old.json", "petstore.json")]
+    rows = [evaluate(f) for f in ("crapi.json", "vampi.json", "fastapi_old.json", "petstore.json", "restaurant.json")]
     g = sum(r["gt"] for r in rows); h = sum(r["hit"] for r in rows)
     e = sum(r["edges"] for r in rows); ok = sum(r["good"] for r in rows)
     print(f"\n### TỔNG (không tính auth): recall {h}/{g} = {h/g:.0%}   precision {ok}/{e} = {ok/e:.0%}")

@@ -54,6 +54,26 @@ git checkout 6d984de
 docker build -t restler:local .
 ```
 
+## Lab 3: Damn Vulnerable RESTaurant
+
+Mã nguồn không được chép vào repo (GPL-3.0); `web/labs/restaurant/Dockerfile` tải về lúc build, ghim như sau:
+
+| Thành phần | Giá trị |
+|---|---|
+| Mã nguồn | `https://github.com/theowni/Damn-Vulnerable-RESTaurant-API-Game.git`, commit `d32d09972aec7830f5f1d4a5d274cac7aae7eb82` (2026-07-09) |
+| Image nền | `python:3.10-slim`, `sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d` (digest trên registry ngày 2026-12-08) |
+| Thư viện | `web/labs/restaurant/requirements.txt`: 62 gói lấy nguyên phiên bản từ `poetry.lock` của lab (nhóm `main`), bỏ `psycopg2` |
+| Cơ sở dữ liệu | `DB_BACKEND=memory` (SQLite trong RAM, app hỗ trợ sẵn); không dùng PostgreSQL |
+
+Lý do không dùng Dockerfile gốc: nó cài `poetry==1.4.2` và pip backtrack hơn 20 phút trên dependency của poetry (đã thử 2 lần, không xong).
+Spec của lab là OpenAPI 3.1.0 do app tự sinh (`GET /openapi.json`), lấy từ image đã build ở trên (lấy hai lần cho cùng checksum, nên xác định được):
+
+| File (`backend/tests/specs/`) | SHA-256 (LF) |
+|---|---|
+| `restaurant-openapi.json` | `97ad8622bae2a589c0384617ccd19ed46bd996fa06ff4ceb4af096637909442b` |
+
+Đã thêm vào `PINNED` trong `backend/tests/test_pins.py`. Lấy lại spec: `docker compose up -d restaurant && curl http://localhost:8091/openapi.json`.
+
 ## Cập nhật phiên bản
 
 Khi cố ý đổi spec hoặc image: cập nhật bảng trên, `PINNED` trong `backend/tests/test_pins.py`, rồi chạy lại

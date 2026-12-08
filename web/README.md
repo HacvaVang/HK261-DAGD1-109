@@ -5,7 +5,7 @@ Hiện gồm:
 
 - **Parser** (FastAPI): đọc đặc tả OpenAPI/Swagger, chuẩn hóa sang dữ liệu trung gian, trích xuất
   **đồ thị phụ thuộc** giữa các endpoint và **Resource Tree**. Đây là đầu vào cho phần prompt / sinh kịch bản.
-- **Lab**: các ứng dụng có lỗ hổng chạy bằng Docker (vAmPI, crAPI, Juice Shop).
+- **Lab**: các ứng dụng có lỗ hổng chạy bằng Docker (vAmPI, crAPI, RESTaurant, Juice Shop).
 - **Baseline**: kết quả quét bằng OWASP ZAP trên các lab, để so sánh với hệ thống sau này.
 
 Chưa có: gọi LLM, sinh payload, thực thi request lên lab, feedback loop, báo cáo (xem [Tình trạng](#tình-trạng)).
@@ -16,7 +16,7 @@ Chưa có: gọi LLM, sinh payload, thực thi request lên lab, feedback loop, 
 - **Trong phạm vi:** BOLA (API1), BOPLA (API3), BFLA (API5): lỗ hổng phân quyền cần hiểu ngữ nghĩa tham số
   và xâu chuỗi từ hai lời gọi trở lên. Các loại OWASP API Top 10 khác **ngoài phạm vi**.
 - Lỗi 500 Internal Server Error chỉ là bug (crash), không tự động tính là lỗ hổng.
-- Lab bắt buộc: crAPI và vAmPI. Lab thứ ba thay DVGA: REST, có OpenAPI spec chuẩn và ground truth rõ (đang chọn).
+- Lab bắt buộc: crAPI và vAmPI. Lab thứ ba thay DVGA: Damn Vulnerable RESTaurant (REST, OpenAPI spec chuẩn, ground truth từ mã nguồn).
 
 Spec và Docker image đều được ghim phiên bản để kết quả tái lập được: xem [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -26,6 +26,8 @@ Spec và Docker image đều được ghim phiên bản để kết quả tái l
 web/
 ├── docker-compose.yml        # api (parser) + các lab vAmPI, Juice Shop (image ghim theo digest)
 ├── REPRODUCIBILITY.md        # phiên bản spec, image, RESTler đã ghim
+├── labs/restaurant/          # Dockerfile + requirements ghim cho lab 3 (mã nguồn lab được tải về lúc build)
+├── mapping/                  # ánh xạ OWASP → MITRE ATT&CK, ground truth lỗ hổng, chuẩn đo TP/FP
 ├── Dockerfile, requirements.txt
 ├── backend/
 │   ├── main.py               # FastAPI app
@@ -157,7 +159,7 @@ docker compose exec -w /app/backend api python -m pytest tests -v
 docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
 ```
 
-Kết quả hiện tại: **21 test pass** (gồm 3 test trong `test_pins.py` kiểm tra checksum của spec đã ghim). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
+Kết quả hiện tại: **22 test pass** (gồm 4 test trong `test_pins.py` kiểm tra checksum của spec đã ghim). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
 |---|---|---|
@@ -165,7 +167,21 @@ Kết quả hiện tại: **21 test pass** (gồm 3 test trong `test_pins.py` ki
 | vAmPI | 5/5 | 13/13 |
 | FastAPI-old | 13/13 | 13/13 |
 | Petstore (kiểm thử mù, không tinh chỉnh theo spec này) | 10/10 | 23/23 |
-| **Tổng** | **46/46 = 100%** | **87/87 = 100%** |
+| RESTaurant (lab 3, chưa tinh chỉnh; mù một phần, xem dưới) | **5/9 = 56%** | 7/9 = 78% |
+| **Tổng 5 spec** | **51/55 = 93%** | **94/96 = 98%** |
+
+Bốn spec đầu đã được tinh chỉnh dần nên đạt 100%; **RESTaurant là spec đầu tiên chưa tinh chỉnh và parser bỏ sót 4/9 quan hệ**.
+Nguyên nhân (đã phân loại, chưa sửa):
+
+| Bỏ sót / thừa | Nguyên nhân |
+|---|---|
+| `POST /orders` `menu_item_id` ← `GET /menu` | Tên tham số `menu_item_id` không khớp tài nguyên `menu` của producer (producer trả `id`) |
+| `PUT /profile` và `PUT /users/update_role` `username` ← `GET /profile`, `POST /register` | Parser bỏ qua tên `username` trong body (coi là dữ liệu người dùng nhập), nhưng ở đây nó tham chiếu tới tài khoản có sẵn |
+| `POST /apply-referral` `referral_code` ← `GET /referral-code` | Field của producer tên `code`, tham số tên `referral_code`: không khớp tên |
+| 2 cạnh thừa `POST /orders` `menu_item_id` ← `GET /orders`, `GET /orders/{order_id}` | Giá trị `menu_item_id` trong response đơn hàng chỉ là giá trị client đã gửi, được trả lại (quy tắc "echo" chưa nhận ra trường lồng `items[]`) |
+
+Hai ca `username` trong body chính là loại tham chiếu mà kiểm thử BOLA cần (`R2` trong `mapping/lab_vulnerabilities.json`).
+KPI ">85%" đạt khi tính gộp 5 spec nhưng **không đạt riêng trên RESTaurant**; đây là số liệu trung thực của parser trên một spec chưa từng thấy.
 
 Phụ thuộc xác thực đo riêng (mọi endpoint cần auth trỏ đúng về endpoint đăng nhập) vì quá dễ, gộp vào sẽ làm
 đẹp số liệu.
@@ -188,10 +204,12 @@ cuối `evaluate_dependencies.py`.
 | vAmPI (đã vá) | service `vampi-secure` | http://localhost:5002 | dùng để đo cảnh báo giả |
 | Juice Shop | service `juice-shop` | http://localhost:3000 | spec chỉ phủ vài endpoint B2B (`/api-docs`) |
 | crAPI | `cd ../crapi && docker compose -p crapi up -d` | http://localhost:8888, mail: http://localhost:8025 | khởi động mất vài phút; tắt bằng `docker compose -p crapi down` |
+| RESTaurant (lab 3) | `web/docker-compose.yml`, service `restaurant` | http://localhost:8091 (chỉ localhost), spec ở `/openapi.json` | build từ commit đã ghim, DB trong RAM nên mỗi lần khởi động lại là về dữ liệu ban đầu; chi tiết trong [`labs/restaurant/Dockerfile`](labs/restaurant/Dockerfile) |
 
-Thầy đã đồng ý thay DVGA (GraphQL) bằng một lab REST có OpenAPI spec chuẩn và ground truth rõ; đang chọn giữa
-Damn Vulnerable RESTaurant và DVAPI, chốt trước giữa tháng 1/2027. Juice Shop chỉ dùng cho baseline ZAP vì spec chỉ phủ
-vài endpoint B2B.
+Lab thứ ba thay DVGA (GraphQL) là **Damn Vulnerable RESTaurant**: REST, spec OpenAPI 3.1 tự sinh, có chuỗi
+producer-consumer thật (7 cạnh `resource_id` trên spec) và lỗ hổng BOLA, BOPLA, BFLA kiểm chứng được từ mã nguồn.
+DVAPI bị loại vì spec của nó cho 0 cạnh `resource_id` (chỉ có phụ thuộc xác thực). Juice Shop chỉ dùng cho baseline ZAP vì
+spec chỉ phủ vài endpoint B2B. Ground truth lỗ hổng của cả 3 lab: [`mapping/lab_vulnerabilities.json`](mapping/lab_vulnerabilities.json).
 
 ## Baseline OWASP ZAP
 
@@ -227,9 +245,11 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Việc (theo mô tả đề tài) | Tình trạng |
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
-| Đồ thị phụ thuộc (KPI > 85%) | Xong, recall 100% / precision 100% trên 4 spec |
+| Đồ thị phụ thuộc (KPI > 85%) | Recall 93% / precision 98% trên 5 spec; riêng RESTaurant (chưa tinh chỉnh) recall 56%, 4 nguyên nhân đã phân loại |
 | Resource Tree | Xong, chưa có ground truth để đo |
-| Lab vAmPI, crAPI, Juice Shop | Xong; lab thay DVGA đã được duyệt, đang chọn |
+| Lab vAmPI, crAPI, Juice Shop | Xong |
+| Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc; chưa có baseline ZAP/RESTler |
+| Ánh xạ OWASP → MITRE ATT&CK, chuẩn đo TP/FP | Xong bản đề xuất ([`mapping/`](mapping/README.md)), chờ Thịnh và thầy xác nhận |
 | Ghim phiên bản spec và Docker image | Xong ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
 | Baseline ZAP | Xong cho vAmPI, crAPI |
 | Baseline RESTler | Xong cho vAmPI và crAPI |
