@@ -34,6 +34,12 @@ CREATE_VERBS = {"add", "create", "new", "register", "signup", "sign"}
 # query/body chỉ coi là "tham chiếu tới thứ khác" khi tên kết thúc bằng id/uuid/code/vin/key/ref/pin.
 # Văn bản tự do (problem_details, image_url, video_name...) do người dùng nhập, không phải phụ thuộc.
 REF_RE = re.compile(r"(id|uuid|code|vin|key|ref|pin)$")
+# Hậu tố tham chiếu ngoài id/uuid: 'referral_code' -> field 'code' của endpoint nói về 'referral'.
+REF_SUFFIXES = {"code", "key", "ref", "pin"}
+# Định danh tài khoản trong body của thao tác SỬA (PUT/PATCH/DELETE): trỏ tới tài khoản có sẵn,
+# không phải dữ liệu người dùng nhập (khác với register/login, nơi chính người dùng gõ vào).
+IDENTITY_BODY_NAMES = {"username"}
+UPDATE_METHODS = {"PUT", "PATCH", "DELETE"}
 
 
 def _is_ref_name(name: str) -> bool:
@@ -161,7 +167,14 @@ def _consumer_params(e: dict) -> List[dict]:
 
 
 def _own_param_names(e: dict) -> set:
-    names = {p["name"] for p in e.get("path_params", []) + e.get("query_params", [])}
+    """Tên các giá trị endpoint tự NHẬN vào: path, query, và với thao tác SỬA (PUT/PATCH) cả field
+    cấp 0 của body. Thao tác sửa nhận X rồi trả lại X, nên không phải nguồn của X.
+    Không áp dụng cho POST: endpoint tạo mới nhận định danh do client chọn (POST /user {username})
+    và chính nó sinh ra tài khoản đó, nên vẫn là nguồn."""
+    names = [p["name"] for p in e.get("path_params", []) + e.get("query_params", [])]
+    rb = e.get("request_body")
+    if e.get("method") in UPDATE_METHODS and rb and rb.get("json_schema"):
+        names += [f["name"] for f in _flatten(rb["json_schema"]) if f["depth"] == 0]
     return {_norm(n) for n in names}
 
 
@@ -182,7 +195,8 @@ def _echoed_inputs(by_id: dict) -> Dict[str, set]:
         names = [p["name"] for p in e.get("query_params", [])]
         rb = e.get("request_body")
         if rb and rb.get("json_schema"):
-            names += [f["name"] for f in _flatten(rb["json_schema"]) if f["depth"] == 0]
+            # cấp 1: phần tử của mảng con, vd POST /orders {items: [{menu_item_id}]}
+            names += [f["name"] for f in _flatten(rb["json_schema"]) if f["depth"] <= 1]
         out[_collection_base(e["path"])] |= {_norm(n) for n in names if _is_ref_name(n)}
     return out
 
@@ -202,12 +216,20 @@ def _score(param: dict, f: dict, prod: dict, cons: dict) -> Tuple[int, List[str]
         score += 3
         ev.append(f"tên field trùng tên tham số ({f['path']})")
     elif fname in ("id", "uuid") and res:
+        prod_res = _path_resources(prod["path"])
+        head = res.split("_")[0]           # danh từ ghép: 'menu_item' -> 'menu'
         if f["container"] == res and f["depth"] <= MAX_DEPTH:
             score += 3
             ev.append(f"'{f['path']}' nằm trong đối tượng '{res}'")
-        elif res in _path_resources(prod["path"]) and f["depth"] == 0:
+        elif (res in prod_res or head in prod_res) and f["depth"] == 0:
             score += 2
-            ev.append(f"path của producer nói về '{res}' và trả '{f['path']}'")
+            ev.append(f"path của producer nói về '{res if res in prod_res else head}' và trả '{f['path']}'")
+    else:
+        w = _words(param["name"])
+        if (len(w) >= 2 and w[-1] in REF_SUFFIXES and fname == w[-1] and f["depth"] == 0
+                and set(_singular(x) for x in w[:-1]) <= _path_resources(prod["path"])):
+            score += 2                     # 'referral_code' <- field 'code' của /referral-code
+            ev.append(f"path của producer nói về '{'_'.join(w[:-1])}' và trả '{f['path']}'")
     if score <= 0:
         return 0, []
 
@@ -259,9 +281,12 @@ def build_dependency_graph(endpoints: List[dict]) -> Dict[str, Any]:
     # ---- 1. resource_id: tham số <- field của response ----
     for cid, c in by_id.items():
         for p in _consumer_params(c):
-            if p["location"] == "body" and (_norm(p["name"]) in {_norm(g) for g in GENERIC_BODY_NAMES}):
+            identity = (p["location"] == "body" and c["method"] in UPDATE_METHODS
+                        and _norm(p["name"]) in IDENTITY_BODY_NAMES)
+            if (not identity and p["location"] == "body"
+                    and _norm(p["name"]) in {_norm(g) for g in GENERIC_BODY_NAMES}):
                 continue
-            if p["location"] in ("body", "query") and not _is_ref_name(p["name"]):
+            if not identity and p["location"] in ("body", "query") and not _is_ref_name(p["name"]):
                 continue
             if _norm(p["name"]) in ("id", "uuid") and not p.get("resource"):
                 continue                                  # id trần ở body/query: quá mơ hồ

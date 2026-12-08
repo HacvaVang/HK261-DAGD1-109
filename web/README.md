@@ -159,29 +159,44 @@ docker compose exec -w /app/backend api python -m pytest tests -v
 docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
 ```
 
-Kết quả hiện tại: **22 test pass** (gồm 4 test trong `test_pins.py` kiểm tra checksum của spec đã ghim). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
+Kết quả hiện tại: **28 test pass** (gồm 4 test trong `test_pins.py` kiểm tra checksum spec, 6 test trong
+`test_dependency_rules.py` cho các quy tắc bên dưới). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
 |---|---|---|
 | crAPI | 18/18 | 38/38 |
 | vAmPI | 5/5 | 13/13 |
 | FastAPI-old | 13/13 | 13/13 |
-| Petstore (kiểm thử mù, không tinh chỉnh theo spec này) | 10/10 | 23/23 |
-| RESTaurant (lab 3, chưa tinh chỉnh; mù một phần, xem dưới) | **5/9 = 56%** | 7/9 = 78% |
-| **Tổng 5 spec** | **51/55 = 93%** | **94/96 = 98%** |
+| Petstore | 10/10 | 25/25 |
+| RESTaurant (lab 3) | 9/9 | 13/15 = 87% |
+| **Tổng 5 spec** | **55/55 = 100%** | **102/104 = 98%** |
 
-Bốn spec đầu đã được tinh chỉnh dần nên đạt 100%; **RESTaurant là spec đầu tiên chưa tinh chỉnh và parser bỏ sót 4/9 quan hệ**.
-Nguyên nhân (đã phân loại, chưa sửa):
+### RESTaurant: trước và sau khi sửa parser
 
-| Bỏ sót / thừa | Nguyên nhân |
+RESTaurant là spec đầu tiên parser chạy mà chưa tinh chỉnh. **Lần đo đầu (2026-12-08, trước khi sửa): recall 5/9 = 56%,
+precision 7/9 = 78%.** Bốn nguyên nhân, cả bốn đã sửa bằng quy tắc chung (không viết riêng cho lab này):
+
+| Lỗi | Quy tắc sửa trong `graph/dependency_graph.py` |
 |---|---|
-| `POST /orders` `menu_item_id` ← `GET /menu` | Tên tham số `menu_item_id` không khớp tài nguyên `menu` của producer (producer trả `id`) |
-| `PUT /profile` và `PUT /users/update_role` `username` ← `GET /profile`, `POST /register` | Parser bỏ qua tên `username` trong body (coi là dữ liệu người dùng nhập), nhưng ở đây nó tham chiếu tới tài khoản có sẵn |
-| `POST /apply-referral` `referral_code` ← `GET /referral-code` | Field của producer tên `code`, tham số tên `referral_code`: không khớp tên |
-| 2 cạnh thừa `POST /orders` `menu_item_id` ← `GET /orders`, `GET /orders/{order_id}` | Giá trị `menu_item_id` trong response đơn hàng chỉ là giá trị client đã gửi, được trả lại (quy tắc "echo" chưa nhận ra trường lồng `items[]`) |
+| `POST /orders` `menu_item_id` ← `GET /menu` bị sót | Danh từ ghép: `menu_item` khớp khi từ đầu (`menu`) nằm trong path producer |
+| `PUT /profile`, `PUT /users/update_role` `username` bị sót | `username` trong body của PUT/PATCH/DELETE là tham chiếu tới tài khoản có sẵn (với register/login vẫn là dữ liệu người dùng gõ) |
+| `POST /apply-referral` `referral_code` ← `GET /referral-code` bị sót | Hậu tố tham chiếu ngoài `id`: `referral_code` khớp field `code` của endpoint có path nói về `referral` |
+| 2 cạnh thừa `menu_item_id` ← `GET /orders`, `GET /orders/{order_id}` | Quy tắc "giá trị được trả lại" xét cả field cấp 1 của body (`items[].menu_item_id`) |
 
-Hai ca `username` trong body chính là loại tham chiếu mà kiểm thử BOLA cần (`R2` trong `mapping/lab_vulnerabilities.json`).
-KPI ">85%" đạt khi tính gộp 5 spec nhưng **không đạt riêng trên RESTaurant**; đây là số liệu trung thực của parser trên một spec chưa từng thấy.
+Kèm theo: thao tác sửa (PUT/PATCH) nhận X trong body thì không phải nguồn của X. Lần thử đầu áp dụng cả cho POST và làm
+**mất 3 cạnh đúng của Petstore** (`POST /user/createWithList` tạo tài khoản với username do client chọn, nên vẫn là nguồn);
+đã thu hẹp về PUT/PATCH và có test hồi quy riêng cho ca này.
+
+**Sau khi sửa: recall 9/9, precision 13/15.** Hai cạnh còn bị tính thừa là `username` ← `PATCH /profile`. Response của
+`PATCH /profile` là hồ sơ của chính người gọi (cùng kiểu với `GET /profile`, vốn được chấp nhận), nên có thể ground truth
+thiếu. Ground truth **không** được sửa sau khi đã thấy kết quả, nên giữ nguyên là cạnh thừa.
+
+Lưu ý khi báo cáo:
+
+- Sau khi sửa, RESTaurant **không còn là phép đo mù**. Con số có giá trị kiểm chứng là lần đo đầu (56%).
+- Đối chứng âm: spec DVAPI (`payatu/DVAPI` commit `bde30d2`, không có quan hệ producer-consumer nào) cho **0 cạnh
+  `resource_id` cả trước và sau khi sửa**, nên các quy tắc mới không sinh cạnh giả trên spec đó.
+- Cần một spec chưa từng thấy có ground truth (ví dụ một service trong bộ ISSTA 2022) để đo lại một cách mù.
 
 Phụ thuộc xác thực đo riêng (mọi endpoint cần auth trỏ đúng về endpoint đăng nhập) vì quá dễ, gộp vào sẽ làm
 đẹp số liệu.
@@ -245,7 +260,7 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Việc (theo mô tả đề tài) | Tình trạng |
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
-| Đồ thị phụ thuộc (KPI > 85%) | Recall 93% / precision 98% trên 5 spec; riêng RESTaurant (chưa tinh chỉnh) recall 56%, 4 nguyên nhân đã phân loại |
+| Đồ thị phụ thuộc (KPI > 85%) | Recall 100% / precision 98% trên 5 spec. Lần đo mù đầu trên RESTaurant: recall 56%, đã sửa 4 quy tắc; cần thêm 1 spec mù để đo lại |
 | Resource Tree | Xong, chưa có ground truth để đo |
 | Lab vAmPI, crAPI, Juice Shop | Xong |
 | Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc; chưa có baseline ZAP/RESTler |
