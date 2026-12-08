@@ -15,6 +15,7 @@ PINNED = {
     "vampi-openapi3.yml": "35200f354f9c9968182fc19458295ed45bb4c368150348c46d5146a7e40a61c9",
     "petstore3.yaml": "57a3cdd1218cca97ccb10e9a2b294764a327af60d75e877fd14dcac8757664d9",
     "restaurant-openapi.json": "97ad8622bae2a589c0384617ccd19ed46bd996fa06ff4ceb4af096637909442b",
+    "petclinic-openapi.yml": "a1a8ee2f853ebd8af89cd5a958158ac16550b5627da1cf59dca9736e95a597f4",
 }
 
 

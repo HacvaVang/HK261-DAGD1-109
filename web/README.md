@@ -159,7 +159,7 @@ docker compose exec -w /app/backend api python -m pytest tests -v
 docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
 ```
 
-Kết quả hiện tại: **28 test pass** (gồm 4 test trong `test_pins.py` kiểm tra checksum spec, 6 test trong
+Kết quả hiện tại: **34 test pass** (gồm 5 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
 `test_dependency_rules.py` cho các quy tắc bên dưới). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
@@ -169,7 +169,31 @@ Kết quả hiện tại: **28 test pass** (gồm 4 test trong `test_pins.py` ki
 | FastAPI-old | 13/13 | 13/13 |
 | Petstore | 10/10 | 25/25 |
 | RESTaurant (lab 3) | 9/9 | 13/15 = 87% |
-| **Tổng 5 spec** | **55/55 = 100%** | **102/104 = 98%** |
+| PetClinic | 27/29 = 93% | 79/79 |
+| **Tổng 6 spec** | **82/84 = 98%** | **181/183 = 99%** |
+
+### Các lần đo mù
+
+Số có giá trị kiểm chứng là lần chạy **đầu tiên** trên spec chưa từng thấy, trước mọi chỉnh sửa:
+
+| Spec | Ngày | Ground truth viết trước khi chạy? | Recall | Precision |
+|---|---|---|---|---|
+| Petstore 3 | 2026-11 | có | 10/10 | 23/32 = 72% |
+| RESTaurant | 2026-12-08 | không (viết sau khi đã thấy một phần output) | 5/9 = 56% | 7/9 = 78% |
+| **PetClinic** | 2026-12-08 | **có** | **27/29 = 93%** | **67/109 = 61%** |
+
+Trên PetClinic, recall vượt KPI 85% ngay lần đầu, nhưng precision thấp: 42 cạnh thừa thuộc 4 nhóm, đều đã sửa bằng quy tắc chung
+(sau sửa: precision 79/79, recall giữ 27/29):
+
+| Nhóm | Cạnh thừa | Quy tắc sửa |
+|---|---|---|
+| Response của DELETE (đối tượng vừa xóa) bị coi là nguồn | 14 | DELETE không bao giờ là nguồn |
+| Phần tử mảng nhúng trong response của POST/PUT (`POST /owners` → `pets[].id`) | 13 (+11 lộ ra sau bước giữa) | Mảng nhúng trong response của thao tác ghi không phải nguồn (mảng rỗng khi vừa tạo, hoặc là input trả lại); đối tượng nhúng đơn lẻ như `author.vehicleid` của crAPI vẫn là nguồn |
+| Khóa ngoại `content[].ownerId` ở `/v2/pets` | 7 | `/v2/pets` và `/pets` là cùng collection khi xét quy tắc "giá trị được trả lại" |
+| `petTypeId` (`pet_type`) khớp nhầm id của pet | 6 | **Lỗi do quy tắc danh từ ghép thêm cho RESTaurant**: chỉ tách khi đuôi là từ chung (`item`, `entry`...), `pet_type` giữ nguyên |
+
+Bước giữa của lần sửa từng làm crAPI tụt từ 38/38 xuống 36/37 (loại cả `author.vehicleid`), đã thu hẹp lại; mỗi lỗi đều có test hồi quy.
+Hai quan hệ vẫn bị sót là `type.id` trong body (`PetFields.type`): tên trần `id` không đủ thông tin, để nguyên.
 
 ### RESTaurant: trước và sau khi sửa parser
 
@@ -260,7 +284,7 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Việc (theo mô tả đề tài) | Tình trạng |
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
-| Đồ thị phụ thuộc (KPI > 85%) | Recall 100% / precision 98% trên 5 spec. Lần đo mù đầu trên RESTaurant: recall 56%, đã sửa 4 quy tắc; cần thêm 1 spec mù để đo lại |
+| Đồ thị phụ thuộc (KPI > 85%) | Recall 98% / precision 99% trên 6 spec. Đo mù trên PetClinic: recall 93%, precision 61% trước sửa |
 | Resource Tree | Xong, chưa có ground truth để đo |
 | Lab vAmPI, crAPI, Juice Shop | Xong |
 | Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc; chưa có baseline ZAP/RESTler |

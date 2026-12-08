@@ -178,9 +178,15 @@ def _own_param_names(e: dict) -> set:
     return {_norm(n) for n in names}
 
 
+VERSION_SEG = re.compile(r"^v\d+(\.\d+)*$", re.I)
+# Đuôi chung của danh từ ghép: 'menu_item' là phần tử của 'menu'. 'pet_type' KHÔNG phải phần tử của 'pet'.
+GENERIC_TAILS = {"item", "entry", "element", "record"}
+
+
 def _collection_base(path: str) -> str:
-    """'/store/order/{orderId}' -> '/store/order' (bỏ các {param} ở cuối)."""
-    segs = path.rstrip("/").split("/")
+    """'/store/order/{orderId}' -> '/store/order' (bỏ các {param} ở cuối).
+    Bỏ cả đoạn phiên bản: '/v2/pets' và '/pets' là cùng một collection."""
+    segs = [s for s in path.rstrip("/").split("/") if not VERSION_SEG.match(s)]
     while segs and segs[-1].startswith("{"):
         segs.pop()
     return "/".join(segs)
@@ -217,7 +223,9 @@ def _score(param: dict, f: dict, prod: dict, cons: dict) -> Tuple[int, List[str]
         ev.append(f"tên field trùng tên tham số ({f['path']})")
     elif fname in ("id", "uuid") and res:
         prod_res = _path_resources(prod["path"])
-        head = res.split("_")[0]           # danh từ ghép: 'menu_item' -> 'menu'
+        parts = res.split("_")
+        # danh từ ghép 'menu_item' -> 'menu'; chỉ khi phần sau là đuôi chung ('pet_type' giữ nguyên)
+        head = parts[0] if len(parts) > 1 and set(parts[1:]) <= GENERIC_TAILS else res
         if f["container"] == res and f["depth"] <= MAX_DEPTH:
             score += 3
             ev.append(f"'{f['path']}' nằm trong đối tượng '{res}'")
@@ -294,6 +302,8 @@ def build_dependency_graph(endpoints: List[dict]) -> Dict[str, Any]:
             for pid, prod in by_id.items():
                 if pid == cid:
                     continue
+                if prod["method"] == "DELETE":
+                    continue                      # response của DELETE là đối tượng vừa xóa, không phải nguồn
                 if _norm(p["name"]) in _own_param_names(prod):
                     continue                      # producer chính nó cần giá trị này
                 if _norm(p["name"]) in echoed[_collection_base(prod["path"])]:
@@ -303,6 +313,12 @@ def build_dependency_graph(endpoints: List[dict]) -> Dict[str, Any]:
                 for f in resp_fields[pid]:
                     if _norm(f["name"]) in {_norm(t) for t in TOKEN_FIELDS}:
                         continue                  # token đăng nhập do quy tắc auth xử lý
+                    if (prod["method"] in ("POST", "PUT", "PATCH") and "[]" in f["path"]
+                            and not f["path"].startswith("[]")):
+                        # phần tử của MẢNG nhúng trong response của thao tác ghi (POST /owners -> pets[].id):
+                        # mảng con rỗng khi vừa tạo, hoặc chỉ là input được trả lại. Đối tượng nhúng đơn lẻ
+                        # (author.vehicleid của POST /posts) vẫn là nguồn vì server điền vào.
+                        continue
                     if creator and p["location"] != "path" and _creates_same(c, prod, f):
                         continue                  # endpoint đang tạo tài nguyên này: giá trị do người dùng nhập
                     s, ev = _score(p, f, prod, c)

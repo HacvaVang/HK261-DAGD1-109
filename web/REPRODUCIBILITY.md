@@ -54,6 +54,14 @@ git checkout 6d984de
 docker build -t restler:local .
 ```
 
+## Spec đo mù: PetClinic
+
+| File (`backend/tests/specs/`) | Nguồn | SHA-256 (LF) |
+|---|---|---|
+| `petclinic-openapi.yml` | `WebFuzzing/Dataset` (EMB) commit `bd46ede4283ab63fe2a2c887e29d8cb6c7c2fab5`, `jdk_17_maven/cs/rest/petclinic-rest/src/main/resources/openapi.yml` | `a1a8ee2f853ebd8af89cd5a958158ac16550b5627da1cf59dca9736e95a597f4` |
+
+Chỉ dùng spec, không chạy ứng dụng. Ground truth `ground_truth/petclinic.json` viết trước khi chạy parser lần đầu.
+
 ## Lab 3: Damn Vulnerable RESTaurant
 
 Mã nguồn không được chép vào repo (GPL-3.0); `web/labs/restaurant/Dockerfile` tải về lúc build, ghim như sau:
