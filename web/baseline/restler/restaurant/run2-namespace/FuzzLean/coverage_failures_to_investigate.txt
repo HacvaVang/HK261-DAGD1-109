@@ -1,0 +1,122 @@
+This file contains the failing requests, ordered by the number of blocked dependent requests.
+To improve coverage, fix the failing requests in the order listed in this file.
+
+Note: some requests are labeled as 'sequence failure'.
+This means the request depends on another request that is failing intermittently.
+For example, a DELETE request for a resource may be skipped because the resource
+PUT request failed due to exceeding quota.  The same PUT request succeeded earlier (and may
+succeed later depending on the resource clean-up behavior in the service), so it is
+considered an intermittent failure.
+
+-----------------------------------------------
+Request: Put /menu
+Number of blocked dependent requests: 2
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> PUT /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "name":"fuzzstring",\n    "price":1.23,\n    "category":"fuzzstring",\n    "image_url":\n        "fuzzstring"\n    ,\n    "description":\n        "fuzzstring"\n    }\r\n
+	< HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: application/json\r\n\r\n{"detail":"Unauthorized"}
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> PUT /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{"name":"fuzzstring","price":1.23,"category":"fuzzstring"}
+	< HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: application/json\r\n\r\n{"detail":"Unauthorized"}
+
+
+-----------------------------------------------
+Request: Put /profile
+Number of blocked dependent requests: 1
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "username":"fuzzstring",\n    "first_name":\n        "fuzzstring"\n    ,\n    "last_name":\n        "fuzzstring"\n    ,\n    "phone_number":\n        "fuzzstring"\n    }\r\n
+	< HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{"username":"fuzzstring"}
+	< HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error
+
+
+-----------------------------------------------
+Request: Put /users/update_role
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "username":"fuzzstring",\n    "role":"fuzzstring"}\r\n
+	< HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{"username":"fuzzstring","role":"fuzzstring"}
+	< HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error
+
+
+-----------------------------------------------
+Request: Post /register
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> POST /register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    "username":"fuzzstring",\n    "password":"fuzzstring",\n    "phone_number":"fuzzstring",\n    "first_name":\n        "fuzzstring"\n    ,\n    "last_name":\n        "fuzzstring"\n    }\r\n
+	< HTTP/1.1 400 Bad Request\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 71\r\ncontent-type: application/json\r\n\r\n{"detail":"You're already logged in. You can not register an account."}
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> POST /register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{"username":"fuzzstring","password":"fuzzstring","phone_number":"fuzzstring"}
+	< HTTP/1.1 400 Bad Request\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 71\r\ncontent-type: application/json\r\n\r\n{"detail":"You're already logged in. You can not register an account."}
+
+
+-----------------------------------------------
+Request: Get /admin/stats/disk
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> GET /admin/stats/disk?parameters=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 63\r\ncontent-type: application/json\r\n\r\n{"detail":"Only Chef is authorized to get current disk stats!"}
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> GET /admin/stats/disk HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 63\r\ncontent-type: application/json\r\n\r\n{"detail":"Only Chef is authorized to get current disk stats!"}
+
+
+-----------------------------------------------
+Request: Get /orders/status/{order_id}
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 28\r\ncontent-type: application/json\r\n\r\n{"detail":"Order not found"}
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 28\r\ncontent-type: application/json\r\n\r\n{"detail":"Order not found"}
+
+
+-----------------------------------------------
+Request: Post /token
+Number of blocked dependent requests: 0
+
+	+++ Combination 1 +++:
+	Request sequence: 
+	> POST /token HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 422 Unprocessable Entity\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 276\r\ncontent-type: application/json\r\n\r\n{"detail":[{"type":"missing","loc":["body","username"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"},{"type":"missing","loc":["body","password"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"}]}
+
+
+	+++ Combination 2 +++:
+	Request sequence: 
+	> POST /token HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n
+	< HTTP/1.1 422 Unprocessable Entity\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 276\r\ncontent-type: application/json\r\n\r\n{"detail":[{"type":"missing","loc":["body","username"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"},{"type":"missing","loc":["body","password"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"}]}
+
+

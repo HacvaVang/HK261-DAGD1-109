@@ -1,0 +1,975 @@
+2026-12-08 15:44:13.171: Will refresh token: python3 /work/get_token.py http://restaurant:8091
+
+Generation-1: Rendering Sequence-1
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 033e755988b2c354e9f1969118da400d6229ea6c
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'update_role'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "role":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:14.775: Sending: 'PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 57\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 263d3983-22b5-48bc-8ce3-7fa9e02a9749\r\n\r\n{\n    "username":"fuzzstring",\n    "role":"fuzzstring"}\r\n'
+
+2026-12-08 15:44:14.862: Received: 'HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error'
+
+2026-12-08 15:44:14.887: Attempting to reproduce bug...
+2026-12-08 15:44:14.908: Sending: 'PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 57\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 8520cdc3-b5e3-4713-a0ca-684359e0fff3\r\n\r\n{\n    "username":"fuzzstring",\n    "role":"fuzzstring"}\r\n'
+
+2026-12-08 15:44:14.933: Received: 'HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error'
+
+2026-12-08 15:44:14.947: Done replaying sequence.
+2026-12-08 15:44:15.011: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.021: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-1
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: 033e755988b2c354e9f1969118da400d6229ea6c
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'users'
+		- restler_static_string: '/'
+		- restler_static_string: 'update_role'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "role":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:15.120: Sending: 'PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 45\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 26e9c3d9-110e-4028-8686-51209e9b105a\r\n\r\n{"username":"fuzzstring","role":"fuzzstring"}'
+
+2026-12-08 15:44:15.136: Empty response received.  Re-creating connection and re-trying.
+2026-12-08 15:44:15.157: Sending: 'PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 45\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 26e9c3d9-110e-4028-8686-51209e9b105a\r\n\r\n{"username":"fuzzstring","role":"fuzzstring"}'
+
+2026-12-08 15:44:15.179: Received: 'HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error'
+
+2026-12-08 15:44:15.204: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.212: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:15.245: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.255: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-2
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 1f00718efd38f2f877cb9af0a099f8171b6cfc91
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'referral-code'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:15.412: Sending: 'GET /referral-code HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 2e40292e-34a6-4234-a360-d7c2dd597d01\r\n\r\n'
+
+2026-12-08 15:44:15.429: Empty response received.  Re-creating connection and re-trying.
+2026-12-08 15:44:15.447: Sending: 'GET /referral-code HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 2e40292e-34a6-4234-a360-d7c2dd597d01\r\n\r\n'
+
+2026-12-08 15:44:15.468: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 19\r\ncontent-type: application/json\r\n\r\n{"code":"0Q392R2F"}'
+
+2026-12-08 15:44:15.477: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.490: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-3
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 216e0486b2f0574110147646b4eb9bf4db290b1b
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'register'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "password":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "phone_number":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "first_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "last_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:15.627: Sending: 'POST /register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 183\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 6c4b46b0-e722-45bb-9b91-00696c83b53d\r\n\r\n{\n    "username":"fuzzstring",\n    "password":"fuzzstring",\n    "phone_number":"fuzzstring",\n    "first_name":\n        "fuzzstring"\n    ,\n    "last_name":\n        "fuzzstring"\n    }\r\n'
+
+2026-12-08 15:44:15.643: Received: 'HTTP/1.1 400 Bad Request\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 71\r\ncontent-type: application/json\r\n\r\n{"detail":"You\'re already logged in. You can not register an account."}'
+
+2026-12-08 15:44:15.661: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.678: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-3
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: 216e0486b2f0574110147646b4eb9bf4db290b1b
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'register'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "password":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "phone_number":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "first_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "last_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:15.783: Sending: 'POST /register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 77\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 43c0afe5-a393-4776-a75f-41b1e297315a\r\n\r\n{"username":"fuzzstring","password":"fuzzstring","phone_number":"fuzzstring"}'
+
+2026-12-08 15:44:15.801: Received: 'HTTP/1.1 400 Bad Request\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 71\r\ncontent-type: application/json\r\n\r\n{"detail":"You\'re already logged in. You can not register an account."}'
+
+2026-12-08 15:44:15.815: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.828: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:15.855: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:15.861: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-4
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 3821896416150e0de472b83d906a39907020c31c
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'admin'
+		- restler_static_string: '/'
+		- restler_static_string: 'stats'
+		- restler_static_string: '/'
+		- restler_static_string: 'disk'
+		- restler_static_string: '?'
+		- restler_static_string: 'parameters='
+		- restler_fuzzable_string: 'fuzzstring'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:15.979: Sending: 'GET /admin/stats/disk?parameters=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 18569e4c-e0cc-45a0-9367-9d22c8756881\r\n\r\n'
+
+2026-12-08 15:44:15.996: Received: 'HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 63\r\ncontent-type: application/json\r\n\r\n{"detail":"Only Chef is authorized to get current disk stats!"}'
+
+2026-12-08 15:44:16.008: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.023: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-4
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: 3821896416150e0de472b83d906a39907020c31c
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'admin'
+		- restler_static_string: '/'
+		- restler_static_string: 'stats'
+		- restler_static_string: '/'
+		- restler_static_string: 'disk'
+		- restler_static_string: '?'
+		- restler_static_string: 'parameters='
+		- restler_fuzzable_string: 'fuzzstring'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:16.127: Sending: 'GET /admin/stats/disk HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 18489dd7-42ea-4cc2-8f99-94ad96478cea\r\n\r\n'
+
+2026-12-08 15:44:16.148: Received: 'HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 63\r\ncontent-type: application/json\r\n\r\n{"detail":"Only Chef is authorized to get current disk stats!"}'
+
+2026-12-08 15:44:16.164: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.181: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:16.211: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.219: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-5
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 5e913fc323c1f62ba77b7dc916a4bf918a71a1e1
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'profile'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "first_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "last_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "phone_number":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:16.360: Sending: 'PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 168\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: a06abccc-3cff-4e69-b655-aef12bd0b7b3\r\n\r\n{\n    "username":"fuzzstring",\n    "first_name":\n        "fuzzstring"\n    ,\n    "last_name":\n        "fuzzstring"\n    ,\n    "phone_number":\n        "fuzzstring"\n    }\r\n'
+
+2026-12-08 15:44:16.379: Received: 'HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error'
+
+2026-12-08 15:44:16.390: Parser exception: 'Error: all of the expected dynamic objects were not present in the response.'.
+2026-12-08 15:44:16.406: Attempting to reproduce bug...
+2026-12-08 15:44:16.422: Sending: 'PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 168\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 1711d1e1-cf03-4eec-a35e-a14cebdf03a9\r\n\r\n{\n    "username":"fuzzstring",\n    "first_name":\n        "fuzzstring"\n    ,\n    "last_name":\n        "fuzzstring"\n    ,\n    "phone_number":\n        "fuzzstring"\n    }\r\n'
+
+2026-12-08 15:44:16.443: Received: 'HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error'
+
+2026-12-08 15:44:16.456: Parser exception: 'Error: all of the expected dynamic objects were not present in the response.'.
+2026-12-08 15:44:16.472: Done replaying sequence.
+2026-12-08 15:44:16.509: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.515: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-5
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: 5e913fc323c1f62ba77b7dc916a4bf918a71a1e1
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'profile'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "username":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "first_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "last_name":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "phone_number":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:16.601: Sending: 'PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 25\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 726ca4ef-4e67-4516-b58c-23e6c11a4d08\r\n\r\n{"username":"fuzzstring"}'
+
+2026-12-08 15:44:16.613: Empty response received.  Re-creating connection and re-trying.
+2026-12-08 15:44:16.627: Sending: 'PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 25\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 726ca4ef-4e67-4516-b58c-23e6c11a4d08\r\n\r\n{"username":"fuzzstring"}'
+
+2026-12-08 15:44:16.646: Received: 'HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error'
+
+2026-12-08 15:44:16.657: Parser exception: 'Error: all of the expected dynamic objects were not present in the response.'.
+2026-12-08 15:44:16.680: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.685: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:16.709: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.714: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-6
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 6d5a5c453a4d686ba77c1104b90ef4cf5fce7628
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: '/'
+		- restler_static_string: 'status'
+		- restler_static_string: '/'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:16.840: Sending: 'GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 267355d1-497a-4baf-8f1d-2b12d277820f\r\n\r\n'
+
+2026-12-08 15:44:16.856: Empty response received.  Re-creating connection and re-trying.
+2026-12-08 15:44:16.874: Sending: 'GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 267355d1-497a-4baf-8f1d-2b12d277820f\r\n\r\n'
+
+2026-12-08 15:44:16.894: Received: 'HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 28\r\ncontent-type: application/json\r\n\r\n{"detail":"Order not found"}'
+
+2026-12-08 15:44:16.905: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:16.919: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-6
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: 6d5a5c453a4d686ba77c1104b90ef4cf5fce7628
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: '/'
+		- restler_static_string: 'status'
+		- restler_static_string: '/'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:17.010: Sending: 'GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 36bf8b71-8d75-4222-938d-b677007ba7ad\r\n\r\n'
+
+2026-12-08 15:44:17.026: Received: 'HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 28\r\ncontent-type: application/json\r\n\r\n{"detail":"Order not found"}'
+
+2026-12-08 15:44:17.036: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.049: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:17.073: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.079: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-7
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 73c6bdeead910fccb068e40c45bbc206f5f15b76
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'token'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:17.208: Sending: 'POST /token HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 58beccf9-6ea9-4351-8bf1-65b14099c5be\r\n\r\n'
+
+2026-12-08 15:44:17.227: Received: 'HTTP/1.1 422 Unprocessable Entity\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 276\r\ncontent-type: application/json\r\n\r\n{"detail":[{"type":"missing","loc":["body","username"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"},{"type":"missing","loc":["body","password"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"}]}'
+
+2026-12-08 15:44:17.243: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.258: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-7
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: 73c6bdeead910fccb068e40c45bbc206f5f15b76
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'token'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:17.372: Sending: 'POST /token HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 6c058edd-ae72-4d7d-b81c-c36bcfdb20e8\r\n\r\n'
+
+2026-12-08 15:44:17.395: Received: 'HTTP/1.1 422 Unprocessable Entity\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 276\r\ncontent-type: application/json\r\n\r\n{"detail":[{"type":"missing","loc":["body","username"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"},{"type":"missing","loc":["body","password"],"msg":"Field required","input":null,"url":"https://errors.pydantic.dev/2.10/v/missing"}]}'
+
+2026-12-08 15:44:17.417: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.437: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:17.469: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.479: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-8
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 88d34f7adca311dc6281d007477944b27f2ed0b1
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'apply-referral'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "referral_code":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '}'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:17.626: Sending: 'POST /apply-referral HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 37\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 24a5f3c8-a1f6-45c4-a7bb-cd79c25f7a7d\r\n\r\n{\n    "referral_code":"fuzzstring"}\r\n'
+
+2026-12-08 15:44:17.647: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 50\r\ncontent-type: application/json\r\n\r\n{"message":"Invalid referral code","discount":0.0}'
+
+2026-12-08 15:44:17.662: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.680: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-9
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: 9aa428d18f25b3a4fb4d6b9b56bfe10fd61b574c
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'healthcheck'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:17.833: Sending: 'GET /healthcheck HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 8d1fb1ad-1c42-45ad-8e55-8e28becbd433\r\n\r\n'
+
+2026-12-08 15:44:17.849: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 11\r\ncontent-type: application/json\r\nx-powered-by: Python 3.10, FastAPI ^0.103.0\r\n\r\n{"ok":true}'
+
+2026-12-08 15:44:17.862: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:17.875: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-10
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: a39fdf51c2a556fa70a5920e7e349be090cfc326
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "delivery_address":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "phone_number":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "items":\n    [\n        {\n            "menu_item_id":'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: ',\n            "quantity":'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '\n        }\n    ],\n    "coupon_id":\n        '
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:18.021: Sending: 'POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 207\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: fc3c065b-2178-446f-af08-4a9dc1b9accc\r\n\r\n{\n    "delivery_address":"fuzzstring",\n    "phone_number":"fuzzstring",\n    "items":\n    [\n        {\n            "menu_item_id":1,\n            "quantity":1\n        }\n    ],\n    "coupon_id":\n        1\n    }\r\n'
+
+2026-12-08 15:44:18.039: Received: 'HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 29\r\ncontent-type: application/json\r\n\r\n{"detail":"Coupon not found"}'
+
+2026-12-08 15:44:18.046: Parser exception: 'Error: all of the expected dynamic objects were not present in the response.'.
+2026-12-08 15:44:18.062: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:18.076: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-10
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: a39fdf51c2a556fa70a5920e7e349be090cfc326
+
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "delivery_address":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "phone_number":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "items":\n    [\n        {\n            "menu_item_id":'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: ',\n            "quantity":'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '\n        }\n    ],\n    "coupon_id":\n        '
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:18.191: Sending: 'POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 61\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: a6c04a71-59fb-4927-a4ea-9a577cad80dd\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring"}'
+
+2026-12-08 15:44:18.220: Received: 'HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":4,"user_id":7,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:18.228: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:18.245: NameSpaceRuleChecker 
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+POST /orders HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+Content-Type: application/json
+_OMITTED_AUTH_TOKEN_
+
+{"delivery_address":"fuzzstring","phone_number":"fuzzstring"}
+
+2026-12-08 15:44:18.259: NameSpaceRuleChecker 
+Re-rendering start of original sequence
+2026-12-08 15:44:18.274: NameSpaceRuleChecker Re-rendering the last request with the attacker credentials.
+2026-12-08 15:44:18.289: NameSpaceRuleChecker Hijack request rendering
+2026-12-08 15:44:18.304: Sending: 'POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 61\r\nUser-Agent: restler/9.3.1\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring"}'
+
+2026-12-08 15:44:18.330: Received: 'HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":5,"user_id":8,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:18.342: NameSpaceRuleChecker 
+Suspect sequence: 201
+2026-12-08 15:44:18.356: NameSpaceRuleChecker POST /orders
+2026-12-08 15:44:18.391: NameSpaceRuleChecker Hijacked values: {}
+2026-12-08 15:44:18.397: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-11
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: a9234f1b7417bd318b7e83d8023dc53124ea5057
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'discount-coupons'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:18.523: Sending: 'GET /discount-coupons HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: a36cadd6-794b-49c9-be3c-fbf9517d0cbd\r\n\r\n'
+
+2026-12-08 15:44:18.540: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 2\r\ncontent-type: application/json\r\n\r\n[]'
+
+2026-12-08 15:44:18.550: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:18.563: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-12
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: c35bfc1050594558056c54fd051f0827b7658d39
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'menu'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "name":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "price":'
+		- restler_fuzzable_number: '1.23'
+		- restler_static_string: ',\n    "category":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "image_url":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "description":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:18.718: Sending: 'PUT /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 165\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 6022e24c-73bf-49b2-875f-7b37fbe2210a\r\n\r\n{\n    "name":"fuzzstring",\n    "price":1.23,\n    "category":"fuzzstring",\n    "image_url":\n        "fuzzstring"\n    ,\n    "description":\n        "fuzzstring"\n    }\r\n'
+
+2026-12-08 15:44:18.740: Received: 'HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: application/json\r\n\r\n{"detail":"Unauthorized"}'
+
+2026-12-08 15:44:18.754: Parser exception: 'Error: all of the expected dynamic objects were not present in the response.'.
+2026-12-08 15:44:18.771: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:18.785: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-12
+
+	Request: 1 (Remaining candidate combinations: 1)
+	Request hash: c35bfc1050594558056c54fd051f0827b7658d39
+
+		- restler_static_string: 'PUT '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'menu'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "name":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "price":'
+		- restler_fuzzable_number: '1.23'
+		- restler_static_string: ',\n    "category":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "image_url":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    ,\n    "description":\n        '
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:18.871: Sending: 'PUT /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 58\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 56a2b193-a353-4f72-b4a8-ee93096edcbb\r\n\r\n{"name":"fuzzstring","price":1.23,"category":"fuzzstring"}'
+
+2026-12-08 15:44:18.885: Received: 'HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: application/json\r\n\r\n{"detail":"Unauthorized"}'
+
+2026-12-08 15:44:18.895: Parser exception: 'Error: all of the expected dynamic objects were not present in the response.'.
+2026-12-08 15:44:18.909: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:18.922: Checker: NameSpaceRuleChecker kicks out
+
+2026-12-08 15:44:18.949: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:18.955: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-13
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: e36d0cd7c7c467904c3624237b2ef72ee185e803
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: '?'
+		- restler_static_string: 'skip='
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '&'
+		- restler_static_string: 'limit='
+		- restler_fuzzable_int: '1'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:19.068: Sending: 'GET /orders?skip=1&limit=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 501d3ff7-f248-433b-9114-6481b87f3882\r\n\r\n'
+
+2026-12-08 15:44:19.089: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 2\r\ncontent-type: application/json\r\n\r\n[]'
+
+2026-12-08 15:44:19.098: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:19.115: NameSpaceRuleChecker 
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+GET /orders?skip=1&limit=1 HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+2026-12-08 15:44:19.131: NameSpaceRuleChecker 
+Re-rendering start of original sequence
+2026-12-08 15:44:19.146: NameSpaceRuleChecker Re-rendering the last request with the attacker credentials.
+2026-12-08 15:44:19.164: NameSpaceRuleChecker Hijack request rendering
+2026-12-08 15:44:19.179: Sending: 'GET /orders?skip=1&limit=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\n\r\n'
+
+2026-12-08 15:44:19.200: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 2\r\ncontent-type: application/json\r\n\r\n[]'
+
+2026-12-08 15:44:19.217: NameSpaceRuleChecker Hijacked values: {}
+2026-12-08 15:44:19.229: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-14
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: e5843c306d4990213f466e1a2f177f3baf15c831
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'profile'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:19.392: Sending: 'GET /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: c951a4e3-c540-4a78-9a87-e234885f2671\r\n\r\n'
+
+2026-12-08 15:44:19.411: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 112\r\ncontent-type: application/json\r\n\r\n{"username":"rt_rest_a","phone_number":"0900000401","first_name":"rt","last_name":"rt_rest_a","role":"Customer"}'
+
+2026-12-08 15:44:19.425: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:19.448: NameSpaceRuleChecker 
+                    The last request contains trigger_object: profile
+                    The last request rendering is:
+GET /profile HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+2026-12-08 15:44:19.468: NameSpaceRuleChecker 
+Re-rendering start of original sequence
+2026-12-08 15:44:19.488: NameSpaceRuleChecker Re-rendering the last request with the attacker credentials.
+2026-12-08 15:44:19.507: NameSpaceRuleChecker Hijack request rendering
+2026-12-08 15:44:19.524: Sending: 'GET /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\n\r\n'
+
+2026-12-08 15:44:19.545: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 112\r\ncontent-type: application/json\r\n\r\n{"username":"rt_rest_b","phone_number":"0900000402","first_name":"rt","last_name":"rt_rest_b","role":"Customer"}'
+
+2026-12-08 15:44:19.565: NameSpaceRuleChecker 
+Suspect sequence: 200
+2026-12-08 15:44:19.585: NameSpaceRuleChecker GET /profile
+2026-12-08 15:44:19.625: NameSpaceRuleChecker Hijacked values: {}
+2026-12-08 15:44:19.633: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-1: Rendering Sequence-15
+
+	Request: 1 (Remaining candidate combinations: 2)
+	Request hash: ec3fce5cf6b606a1eb53ce1dd1be0a7d208c0e2d
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'menu'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:19.775: Sending: 'GET /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: 46a99aec-a5fb-4e34-90a8-ba5a84e275d0\r\n\r\n'
+
+2026-12-08 15:44:19.793: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 1984\r\ncontent-type: application/json\r\n\r\n[{"id":1,"name":"Pollos Classic Breakfast","price":2.99,"category":"Pollos Breakfasts","description":null,"image_base64":null},{"id":2,"name":"Pollos Chicken Biscuit","price":3.99,"category":"Pollos Breakfasts","description":"Fried chicken filet on a buttered biscuit","image_base64":null},{"id":3,"name":"Pollos Breakfast Sandwich","price":4.59,"category":"Pollos Breakfasts","description":"Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun","image_base64":null},{"id":4,"name":"Pollos Breakfast Tacos","price":4.99,"category":"Pollos Breakfasts","description":null,"image_base64":null},{"id":5,"name":"Basic Hand Held","price":2.49,"category":"Pollos Burritos","description":"Egg & potato","image_base64":null},{"id":6,"name":"Basic Smothered Chile & Cheese on Top","price":3.39,"category":"Pollos Burritos","description":"Egg & potato","image_base64":null},{"id":7,"name":"New Mexico","price":3.99,"category":"Pollos Burritos","description":"Egg, potato, green chile & cheese","image_base64":null},{"id":8,"name":"Albuquerque","price":4.59,"category":"Pollos Burritos","description":"Sausage, egg, potato, red chile & cheese","image_base64":null},{"id":9,"name":"Pollo Adovada","price":5.49,"category":"Chicken Specialties","description":"Potato, red chile & cheese","image_base64":null},{"id":10,"name":"Pollo Picante","price":5.49,"category":"Chicken Specialties","description":"Bean, potato, green chile & cheese","image_base64":null},{"id":11,"name":"Pollo Mexicana","price":5.49,"category":"Chicken Specialties","description":"Potato, green chile & cheese","image_base64":null},{"id":12,"name":"Giuso De Pollo","price":3.99,"category":"Chicken Specialties","description":"Bean, potato, red chile & cheese","image_base64":null},{"id":13,"name":"Ice Cream","price":2.45,"category":"Desserts","description":"Cone","image_base64":null},{"id":14,"name":"Chocoloate Shake","price":1.65,"category":"Desserts","description":null,"image_base64":null}]'
+
+2026-12-08 15:44:19.805: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:19.821: NameSpaceRuleChecker 
+                    The last request contains trigger_object: menu
+                    The last request rendering is:
+GET /menu HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+2026-12-08 15:44:19.838: NameSpaceRuleChecker 
+Re-rendering start of original sequence
+2026-12-08 15:44:19.853: NameSpaceRuleChecker Re-rendering the last request with the attacker credentials.
+2026-12-08 15:44:19.873: NameSpaceRuleChecker Hijack request rendering
+2026-12-08 15:44:19.886: Sending: 'GET /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\n\r\n'
+
+2026-12-08 15:44:19.902: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 1984\r\ncontent-type: application/json\r\n\r\n[{"id":1,"name":"Pollos Classic Breakfast","price":2.99,"category":"Pollos Breakfasts","description":null,"image_base64":null},{"id":2,"name":"Pollos Chicken Biscuit","price":3.99,"category":"Pollos Breakfasts","description":"Fried chicken filet on a buttered biscuit","image_base64":null},{"id":3,"name":"Pollos Breakfast Sandwich","price":4.59,"category":"Pollos Breakfasts","description":"Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun","image_base64":null},{"id":4,"name":"Pollos Breakfast Tacos","price":4.99,"category":"Pollos Breakfasts","description":null,"image_base64":null},{"id":5,"name":"Basic Hand Held","price":2.49,"category":"Pollos Burritos","description":"Egg & potato","image_base64":null},{"id":6,"name":"Basic Smothered Chile & Cheese on Top","price":3.39,"category":"Pollos Burritos","description":"Egg & potato","image_base64":null},{"id":7,"name":"New Mexico","price":3.99,"category":"Pollos Burritos","description":"Egg, potato, green chile & cheese","image_base64":null},{"id":8,"name":"Albuquerque","price":4.59,"category":"Pollos Burritos","description":"Sausage, egg, potato, red chile & cheese","image_base64":null},{"id":9,"name":"Pollo Adovada","price":5.49,"category":"Chicken Specialties","description":"Potato, red chile & cheese","image_base64":null},{"id":10,"name":"Pollo Picante","price":5.49,"category":"Chicken Specialties","description":"Bean, potato, green chile & cheese","image_base64":null},{"id":11,"name":"Pollo Mexicana","price":5.49,"category":"Chicken Specialties","description":"Potato, green chile & cheese","image_base64":null},{"id":12,"name":"Giuso De Pollo","price":3.99,"category":"Chicken Specialties","description":"Bean, potato, red chile & cheese","image_base64":null},{"id":13,"name":"Ice Cream","price":2.45,"category":"Desserts","description":"Cone","image_base64":null},{"id":14,"name":"Chocoloate Shake","price":1.65,"category":"Desserts","description":null,"image_base64":null}]'
+
+2026-12-08 15:44:19.918: NameSpaceRuleChecker 
+Suspect sequence: 200
+2026-12-08 15:44:19.934: NameSpaceRuleChecker GET /menu
+2026-12-08 15:44:19.971: NameSpaceRuleChecker Hijacked values: {}
+2026-12-08 15:44:19.977: Checker: NameSpaceRuleChecker kicks out
+
+
+Generation-2: Rendering Sequence-1
+
+	Request: 1 (Current combination: 2 / 2)
+		- restler_static_string: 'POST '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		- restler_static_string: 'Content-Type: '
+		- restler_static_string: 'application/json'
+		- restler_static_string: '\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+		- restler_static_string: '{'
+		- restler_static_string: '\n    "delivery_address":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "phone_number":'
+		- restler_fuzzable_string: '"fuzzstring"'
+		- restler_static_string: ',\n    "items":\n    [\n        {\n            "menu_item_id":'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: ',\n            "quantity":'
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '\n        }\n    ],\n    "coupon_id":\n        '
+		- restler_fuzzable_int: '1'
+		- restler_static_string: '\n    }'
+		- restler_static_string: '\r\n'
+
+	Request: 2 (Remaining candidate combinations: 2)
+	Request hash: 51c8f408112b1fa34dadb13a0d11c74c7bcc108d
+
+		- restler_static_string: 'GET '
+		- restler_static_string: ''
+		- restler_static_string: '/'
+		- restler_static_string: 'orders'
+		- restler_static_string: '/'
+		- restler_static_string: '_READER_DELIM_orders_post_id_READER_DELIM'
+		- restler_static_string: ' HTTP/1.1\r\n'
+		- restler_static_string: 'Accept: application/json\r\n'
+		- restler_static_string: 'Host: localhost:8091\r\n'
+		+ restler_refreshable_authentication_token: [token_auth_method, token_refresh_interval, ...]
+		- restler_static_string: '\r\n'
+
+2026-12-08 15:44:20.362: Sending: 'POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 61\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: ca831604-294a-4bb7-bacb-d9d4599dbc49\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring"}'
+
+2026-12-08 15:44:20.388: Received: 'HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":6,"user_id":7,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:20.396: Sending: 'GET /orders/6 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\nx-restler-sequence-id: ca831604-294a-4bb7-bacb-d9d4599dbc49\r\n\r\n'
+
+2026-12-08 15:44:20.415: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":6,"user_id":7,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:20.426: Checker: NameSpaceRuleChecker kicks in
+
+2026-12-08 15:44:20.441: NameSpaceRuleChecker 
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+2026-12-08 15:44:20.455: NameSpaceRuleChecker 
+Re-rendering start of original sequence
+2026-12-08 15:44:20.468: Sending: 'POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 61\r\nUser-Agent: restler/9.3.1\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring"}'
+
+2026-12-08 15:44:20.491: Received: 'HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":7,"user_id":7,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:20.503: NameSpaceRuleChecker Re-rendering the last request with the attacker credentials.
+2026-12-08 15:44:20.517: NameSpaceRuleChecker Hijack request rendering
+2026-12-08 15:44:20.528: Sending: 'GET /orders/7 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\n\r\n'
+
+2026-12-08 15:44:20.547: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":7,"user_id":7,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:20.560: NameSpaceRuleChecker 
+Suspect sequence: 200
+2026-12-08 15:44:20.573: NameSpaceRuleChecker POST /orders
+2026-12-08 15:44:20.590: NameSpaceRuleChecker GET /orders/_READER_DELIM_orders_post_id_READER_DELIM
+2026-12-08 15:44:20.628: NameSpaceRuleChecker Hijacked values: {'_orders_post_id': '7'}
+2026-12-08 15:44:20.642: NameSpaceRuleChecker Subsequence rendering up to: 0
+2026-12-08 15:44:20.658: NameSpaceRuleChecker Hijack request rendering
+2026-12-08 15:44:20.670: Sending: 'GET /orders/7 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\nContent-Length: 0\r\nUser-Agent: restler/9.3.1\r\n\r\n'
+
+2026-12-08 15:44:20.691: Received: 'HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:20 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{"delivery_address":"fuzzstring","phone_number":"fuzzstring","id":7,"user_id":7,"items":[],"status":"Pending","final_price":0.0}'
+
+2026-12-08 15:44:20.705: NameSpaceRuleChecker 
+Suspect sequence: 200
+2026-12-08 15:44:20.719: NameSpaceRuleChecker POST /orders
+2026-12-08 15:44:20.736: NameSpaceRuleChecker GET /orders/_READER_DELIM_orders_post_id_READER_DELIM
+2026-12-08 15:44:20.753: Checker: NameSpaceRuleChecker kicks out
+

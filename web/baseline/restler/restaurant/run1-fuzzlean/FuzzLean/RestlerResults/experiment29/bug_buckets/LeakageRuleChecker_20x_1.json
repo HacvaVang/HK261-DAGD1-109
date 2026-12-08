@@ -1,0 +1,22 @@
+{
+    "status_code": "200",
+    "checker_name": "LeakageRuleChecker",
+    "reproducible": true,
+    "verb": "PATCH",
+    "endpoint": "/profile",
+    "status_text": "OK",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"username\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    ,\n    \"phone_number\":\n        \"fuzzstring\"\n    }\r\n",
+            "response": "HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:40:40 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error"
+        },
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 20,
+            "replay_request": "PATCH /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"first_name\":null,\n    \"last_name\":null,\n    \"phone_number\":null}\r\n",
+            "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:40:40 GMT\r\nserver: uvicorn\r\ncontent-length: 112\r\ncontent-type: application/json\r\n\r\n{\"username\":\"rt_rest_a\",\"phone_number\":\"0900000401\",\"first_name\":\"rt\",\"last_name\":\"rt_rest_a\",\"role\":\"Customer\"}"
+        }
+    ]
+}

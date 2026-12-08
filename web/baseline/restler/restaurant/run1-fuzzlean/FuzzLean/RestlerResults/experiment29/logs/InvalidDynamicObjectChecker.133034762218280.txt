@@ -1,0 +1,15 @@
+
+Sending invalid request(s):
+'GET /orders/152?injected_query_string=123 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\n\r\n'
+
+Suspect sequence: 200
+POST /orders
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM
+'GET /orders/152/?/ HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\n\r\n'
+'GET /orders/152?? HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\n\r\n'
+
+Suspect sequence: 200
+POST /orders
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM
+'GET /orders/152/152 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\n\r\n'
+'GET /orders/{} HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\n_OMITTED_AUTH_TOKEN_\r\n\r\n'

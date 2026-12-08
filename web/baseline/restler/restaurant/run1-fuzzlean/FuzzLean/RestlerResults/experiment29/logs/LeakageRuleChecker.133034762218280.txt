@@ -1,0 +1,42 @@
+
+Target type: _profile_put_first_name
+
+Suspect sequence: 200
+PUT /profile
+PATCH /profile
+
+Target type: _profile_put_phone_number
+
+Suspect sequence: 200
+PUT /profile
+PATCH /profile
+
+Target type: _profile_put_last_name
+
+Suspect sequence: 200
+PUT /profile
+PATCH /profile
+
+Target type: _profile_put_first_name
+
+Suspect sequence: 200
+PUT /profile
+PATCH /profile
+
+Target type: _profile_put_phone_number
+
+Suspect sequence: 200
+PUT /profile
+PATCH /profile
+
+Target type: _profile_put_last_name
+
+Suspect sequence: 200
+PUT /profile
+PATCH /profile
+
+Target type: _orders_post_id
+
+Target type: _menu_put_id
+
+Target type: _menu_put_id

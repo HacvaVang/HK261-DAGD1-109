@@ -1,0 +1,966 @@
+{
+    "033e755988b2c354e9f1969118da400d6229ea6c_1": {
+        "verb": "PUT",
+        "endpoint": "/users/update_role",
+        "verb_endpoint": "PUT /users/update_role",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 1,
+        "status_code": "500",
+        "status_text": "Internal Server Error",
+        "error_message": "Internal Server Error",
+        "request_order": 0,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:14",
+            "request_verb": "PUT",
+            "request_uri": "/users/update_role",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\n    \"username\":\"fuzzstring\",\n    \"role\":\"fuzzstring\"}\r\n",
+            "response_status_code": "500",
+            "response_status_text": "Internal Server Error",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:14 GMT",
+                "server: uvicorn",
+                "content-length: 21",
+                "content-type: text/plain; charset=utf-8"
+            ],
+            "response_body": "Internal Server Error"
+        },
+        "tracked_parameters": {}
+    },
+    "033e755988b2c354e9f1969118da400d6229ea6c_2": {
+        "verb": "PUT",
+        "endpoint": "/users/update_role",
+        "verb_endpoint": "PUT /users/update_role",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 1,
+        "status_code": "500",
+        "status_text": "Internal Server Error",
+        "error_message": "Internal Server Error",
+        "request_order": 0,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:15",
+            "request_verb": "PUT",
+            "request_uri": "/users/update_role",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\"username\":\"fuzzstring\",\"role\":\"fuzzstring\"}",
+            "response_status_code": "500",
+            "response_status_text": "Internal Server Error",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:14 GMT",
+                "server: uvicorn",
+                "content-length: 21",
+                "content-type: text/plain; charset=utf-8"
+            ],
+            "response_body": "Internal Server Error"
+        },
+        "tracked_parameters": {}
+    },
+    "1f00718efd38f2f877cb9af0a099f8171b6cfc91_1": {
+        "verb": "GET",
+        "endpoint": "/referral-code",
+        "verb_endpoint": "GET /referral-code",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 1,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:15",
+            "request_verb": "GET",
+            "request_uri": "/referral-code",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:14 GMT",
+                "server: uvicorn",
+                "content-length: 19",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"code\":\"0Q392R2F\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "216e0486b2f0574110147646b4eb9bf4db290b1b_1": {
+        "verb": "POST",
+        "endpoint": "/register",
+        "verb_endpoint": "POST /register",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "400",
+        "status_text": "Bad Request",
+        "error_message": "{\"detail\":\"You're already logged in. You can not register an account.\"}",
+        "request_order": 2,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:15",
+            "request_verb": "POST",
+            "request_uri": "/register",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\n    \"username\":\"fuzzstring\",\n    \"password\":\"fuzzstring\",\n    \"phone_number\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    }\r\n",
+            "response_status_code": "400",
+            "response_status_text": "Bad Request",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:15 GMT",
+                "server: uvicorn",
+                "content-length: 71",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"You're already logged in. You can not register an account.\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "216e0486b2f0574110147646b4eb9bf4db290b1b_2": {
+        "verb": "POST",
+        "endpoint": "/register",
+        "verb_endpoint": "POST /register",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "400",
+        "status_text": "Bad Request",
+        "error_message": "{\"detail\":\"You're already logged in. You can not register an account.\"}",
+        "request_order": 2,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:15",
+            "request_verb": "POST",
+            "request_uri": "/register",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\"username\":\"fuzzstring\",\"password\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}",
+            "response_status_code": "400",
+            "response_status_text": "Bad Request",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:15 GMT",
+                "server: uvicorn",
+                "content-length: 71",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"You're already logged in. You can not register an account.\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "3821896416150e0de472b83d906a39907020c31c_1": {
+        "verb": "GET",
+        "endpoint": "/admin/stats/disk",
+        "verb_endpoint": "GET /admin/stats/disk",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "403",
+        "status_text": "Forbidden",
+        "error_message": "{\"detail\":\"Only Chef is authorized to get current disk stats!\"}",
+        "request_order": 3,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:16",
+            "request_verb": "GET",
+            "request_uri": "/admin/stats/disk?parameters=fuzzstring",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "403",
+            "response_status_text": "Forbidden",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:15 GMT",
+                "server: uvicorn",
+                "content-length: 63",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Only Chef is authorized to get current disk stats!\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "3821896416150e0de472b83d906a39907020c31c_2": {
+        "verb": "GET",
+        "endpoint": "/admin/stats/disk",
+        "verb_endpoint": "GET /admin/stats/disk",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "403",
+        "status_text": "Forbidden",
+        "error_message": "{\"detail\":\"Only Chef is authorized to get current disk stats!\"}",
+        "request_order": 3,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:16",
+            "request_verb": "GET",
+            "request_uri": "/admin/stats/disk",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "403",
+            "response_status_text": "Forbidden",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:15 GMT",
+                "server: uvicorn",
+                "content-length: 63",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Only Chef is authorized to get current disk stats!\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "5e913fc323c1f62ba77b7dc916a4bf918a71a1e1_1": {
+        "verb": "PUT",
+        "endpoint": "/profile",
+        "verb_endpoint": "PUT /profile",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 1,
+        "status_code": "500",
+        "status_text": "Internal Server Error",
+        "error_message": "Internal Server Error",
+        "request_order": 4,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:16",
+            "request_verb": "PUT",
+            "request_uri": "/profile",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\n    \"username\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    ,\n    \"phone_number\":\n        \"fuzzstring\"\n    }\r\n",
+            "response_status_code": "500",
+            "response_status_text": "Internal Server Error",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:15 GMT",
+                "server: uvicorn",
+                "content-length: 21",
+                "content-type: text/plain; charset=utf-8"
+            ],
+            "response_body": "Internal Server Error"
+        },
+        "tracked_parameters": {}
+    },
+    "5e913fc323c1f62ba77b7dc916a4bf918a71a1e1_2": {
+        "verb": "PUT",
+        "endpoint": "/profile",
+        "verb_endpoint": "PUT /profile",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 1,
+        "status_code": "500",
+        "status_text": "Internal Server Error",
+        "error_message": "Internal Server Error",
+        "request_order": 4,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:16",
+            "request_verb": "PUT",
+            "request_uri": "/profile",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\"username\":\"fuzzstring\"}",
+            "response_status_code": "500",
+            "response_status_text": "Internal Server Error",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:16 GMT",
+                "server: uvicorn",
+                "content-length: 21",
+                "content-type: text/plain; charset=utf-8"
+            ],
+            "response_body": "Internal Server Error"
+        },
+        "tracked_parameters": {}
+    },
+    "6d5a5c453a4d686ba77c1104b90ef4cf5fce7628_1": {
+        "verb": "GET",
+        "endpoint": "/orders/status/{order_id}",
+        "verb_endpoint": "GET /orders/status/{order_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "404",
+        "status_text": "Not Found",
+        "error_message": "{\"detail\":\"Order not found\"}",
+        "request_order": 5,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:16",
+            "request_verb": "GET",
+            "request_uri": "/orders/status/1",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "404",
+            "response_status_text": "Not Found",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:16 GMT",
+                "server: uvicorn",
+                "content-length: 28",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Order not found\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "6d5a5c453a4d686ba77c1104b90ef4cf5fce7628_2": {
+        "verb": "GET",
+        "endpoint": "/orders/status/{order_id}",
+        "verb_endpoint": "GET /orders/status/{order_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "404",
+        "status_text": "Not Found",
+        "error_message": "{\"detail\":\"Order not found\"}",
+        "request_order": 5,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:17",
+            "request_verb": "GET",
+            "request_uri": "/orders/status/1",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "404",
+            "response_status_text": "Not Found",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:16 GMT",
+                "server: uvicorn",
+                "content-length: 28",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Order not found\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "73c6bdeead910fccb068e40c45bbc206f5f15b76_1": {
+        "verb": "POST",
+        "endpoint": "/token",
+        "verb_endpoint": "POST /token",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "422",
+        "status_text": "Unprocessable Entity",
+        "error_message": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}",
+        "request_order": 6,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:17",
+            "request_verb": "POST",
+            "request_uri": "/token",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "422",
+            "response_status_text": "Unprocessable Entity",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:16 GMT",
+                "server: uvicorn",
+                "content-length: 276",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}"
+        },
+        "tracked_parameters": {}
+    },
+    "73c6bdeead910fccb068e40c45bbc206f5f15b76_2": {
+        "verb": "POST",
+        "endpoint": "/token",
+        "verb_endpoint": "POST /token",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "422",
+        "status_text": "Unprocessable Entity",
+        "error_message": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}",
+        "request_order": 6,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:17",
+            "request_verb": "POST",
+            "request_uri": "/token",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "422",
+            "response_status_text": "Unprocessable Entity",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:16 GMT",
+                "server: uvicorn",
+                "content-length: 276",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}"
+        },
+        "tracked_parameters": {}
+    },
+    "88d34f7adca311dc6281d007477944b27f2ed0b1_1": {
+        "verb": "POST",
+        "endpoint": "/apply-referral",
+        "verb_endpoint": "POST /apply-referral",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 7,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:17",
+            "request_verb": "POST",
+            "request_uri": "/apply-referral",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\n    \"referral_code\":\"fuzzstring\"}\r\n",
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:17 GMT",
+                "server: uvicorn",
+                "content-length: 50",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"message\":\"Invalid referral code\",\"discount\":0.0}"
+        },
+        "tracked_parameters": {}
+    },
+    "9aa428d18f25b3a4fb4d6b9b56bfe10fd61b574c_1": {
+        "verb": "GET",
+        "endpoint": "/healthcheck",
+        "verb_endpoint": "GET /healthcheck",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 8,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:17",
+            "request_verb": "GET",
+            "request_uri": "/healthcheck",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:17 GMT",
+                "server: uvicorn",
+                "content-length: 11",
+                "content-type: application/json",
+                "x-powered-by: Python 3.10, FastAPI ^0.103.0"
+            ],
+            "response_body": "{\"ok\":true}"
+        },
+        "tracked_parameters": {}
+    },
+    "a39fdf51c2a556fa70a5920e7e349be090cfc326_1": {
+        "verb": "POST",
+        "endpoint": "/orders",
+        "verb_endpoint": "POST /orders",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "404",
+        "status_text": "Not Found",
+        "error_message": "{\"detail\":\"Coupon not found\"}",
+        "request_order": 9,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:18",
+            "request_verb": "POST",
+            "request_uri": "/orders",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\n    \"delivery_address\":\"fuzzstring\",\n    \"phone_number\":\"fuzzstring\",\n    \"items\":\n    [\n        {\n            \"menu_item_id\":1,\n            \"quantity\":1\n        }\n    ],\n    \"coupon_id\":\n        1\n    }\r\n",
+            "response_status_code": "404",
+            "response_status_text": "Not Found",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:17 GMT",
+                "server: uvicorn",
+                "content-length: 29",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Coupon not found\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "a39fdf51c2a556fa70a5920e7e349be090cfc326_2": {
+        "verb": "POST",
+        "endpoint": "/orders",
+        "verb_endpoint": "POST /orders",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "201",
+        "status_text": "Created",
+        "error_message": null,
+        "request_order": 9,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:18",
+            "request_verb": "POST",
+            "request_uri": "/orders",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}",
+            "response_status_code": "201",
+            "response_status_text": "Created",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:17 GMT",
+                "server: uvicorn",
+                "content-length: 128",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":4,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+        },
+        "tracked_parameters": {}
+    },
+    "a9234f1b7417bd318b7e83d8023dc53124ea5057_1": {
+        "verb": "GET",
+        "endpoint": "/discount-coupons",
+        "verb_endpoint": "GET /discount-coupons",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 10,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:18",
+            "request_verb": "GET",
+            "request_uri": "/discount-coupons",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:17 GMT",
+                "server: uvicorn",
+                "content-length: 2",
+                "content-type: application/json"
+            ],
+            "response_body": "[]"
+        },
+        "tracked_parameters": {}
+    },
+    "c35bfc1050594558056c54fd051f0827b7658d39_1": {
+        "verb": "PUT",
+        "endpoint": "/menu",
+        "verb_endpoint": "PUT /menu",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "403",
+        "status_text": "Forbidden",
+        "error_message": "{\"detail\":\"Unauthorized\"}",
+        "request_order": 11,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:18",
+            "request_verb": "PUT",
+            "request_uri": "/menu",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\n    \"name\":\"fuzzstring\",\n    \"price\":1.23,\n    \"category\":\"fuzzstring\",\n    \"image_url\":\n        \"fuzzstring\"\n    ,\n    \"description\":\n        \"fuzzstring\"\n    }\r\n",
+            "response_status_code": "403",
+            "response_status_text": "Forbidden",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:18 GMT",
+                "server: uvicorn",
+                "content-length: 25",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Unauthorized\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "c35bfc1050594558056c54fd051f0827b7658d39_2": {
+        "verb": "PUT",
+        "endpoint": "/menu",
+        "verb_endpoint": "PUT /menu",
+        "valid": 0,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "403",
+        "status_text": "Forbidden",
+        "error_message": "{\"detail\":\"Unauthorized\"}",
+        "request_order": 11,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:18",
+            "request_verb": "PUT",
+            "request_uri": "/menu",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "Content-Type: application/json",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": "{\"name\":\"fuzzstring\",\"price\":1.23,\"category\":\"fuzzstring\"}",
+            "response_status_code": "403",
+            "response_status_text": "Forbidden",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:18 GMT",
+                "server: uvicorn",
+                "content-length: 25",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"detail\":\"Unauthorized\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "e36d0cd7c7c467904c3624237b2ef72ee185e803_1": {
+        "verb": "GET",
+        "endpoint": "/orders",
+        "verb_endpoint": "GET /orders",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 12,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:19",
+            "request_verb": "GET",
+            "request_uri": "/orders?skip=1&limit=1",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:18 GMT",
+                "server: uvicorn",
+                "content-length: 2",
+                "content-type: application/json"
+            ],
+            "response_body": "[]"
+        },
+        "tracked_parameters": {}
+    },
+    "e5843c306d4990213f466e1a2f177f3baf15c831_1": {
+        "verb": "GET",
+        "endpoint": "/profile",
+        "verb_endpoint": "GET /profile",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 13,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:19",
+            "request_verb": "GET",
+            "request_uri": "/profile",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:18 GMT",
+                "server: uvicorn",
+                "content-length: 112",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"username\":\"rt_rest_a\",\"phone_number\":\"0900000401\",\"first_name\":\"rt\",\"last_name\":\"rt_rest_a\",\"role\":\"Customer\"}"
+        },
+        "tracked_parameters": {}
+    },
+    "ec3fce5cf6b606a1eb53ce1dd1be0a7d208c0e2d_1": {
+        "verb": "GET",
+        "endpoint": "/menu",
+        "verb_endpoint": "GET /menu",
+        "valid": 1,
+        "matching_prefix": [],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 14,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:19",
+            "request_verb": "GET",
+            "request_uri": "/menu",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:19 GMT",
+                "server: uvicorn",
+                "content-length: 1984",
+                "content-type: application/json"
+            ],
+            "response_body": "[{\"id\":1,\"name\":\"Pollos Classic Breakfast\",\"price\":2.99,\"category\":\"Pollos Breakfasts\",\"description\":null,\"image_base64\":null},{\"id\":2,\"name\":\"Pollos Chicken Biscuit\",\"price\":3.99,\"category\":\"Pollos Breakfasts\",\"description\":\"Fried chicken filet on a buttered biscuit\",\"image_base64\":null},{\"id\":3,\"name\":\"Pollos Breakfast Sandwich\",\"price\":4.59,\"category\":\"Pollos Breakfasts\",\"description\":\"Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun\",\"image_base64\":null},{\"id\":4,\"name\":\"Pollos Breakfast Tacos\",\"price\":4.99,\"category\":\"Pollos Breakfasts\",\"description\":null,\"image_base64\":null},{\"id\":5,\"name\":\"Basic Hand Held\",\"price\":2.49,\"category\":\"Pollos Burritos\",\"description\":\"Egg & potato\",\"image_base64\":null},{\"id\":6,\"name\":\"Basic Smothered Chile & Cheese on Top\",\"price\":3.39,\"category\":\"Pollos Burritos\",\"description\":\"Egg & potato\",\"image_base64\":null},{\"id\":7,\"name\":\"New Mexico\",\"price\":3.99,\"category\":\"Pollos Burritos\",\"description\":\"Egg, potato, green chile & cheese\",\"image_base64\":null},{\"id\":8,\"name\":\"Albuquerque\",\"price\":4.59,\"category\":\"Pollos Burritos\",\"description\":\"Sausage, egg, potato, red chile & cheese\",\"image_base64\":null},{\"id\":9,\"name\":\"Pollo Adovada\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Potato, red chile & cheese\",\"image_base64\":null},{\"id\":10,\"name\":\"Pollo Picante\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Bean, potato, green chile & cheese\",\"image_base64\":null},{\"id\":11,\"name\":\"Pollo Mexicana\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Potato, green chile & cheese\",\"image_base64\":null},{\"id\":12,\"name\":\"Giuso De Pollo\",\"price\":3.99,\"category\":\"Chicken Specialties\",\"description\":\"Bean, potato, red chile & cheese\",\"image_base64\":null},{\"id\":13,\"name\":\"Ice Cream\",\"price\":2.45,\"category\":\"Desserts\",\"description\":\"Cone\",\"image_base64\":null},{\"id\":14,\"name\":\"Chocoloate Shake\",\"price\":1.65,\"category\":\"Desserts\",\"description\":null,\"image_base64\":null}]"
+        },
+        "tracked_parameters": {}
+    },
+    "332d4c44dd73479016d7b3e9a776729bde0b533e": {
+        "verb": "PUT",
+        "endpoint": "/menu/{item_id}",
+        "verb_endpoint": "PUT /menu/{item_id}",
+        "valid": 0,
+        "matching_prefix": [
+            {
+                "id": "c35bfc1050594558056c54fd051f0827b7658d39_2",
+                "valid": 0
+            }
+        ],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": null,
+        "status_text": null,
+        "error_message": null,
+        "request_order": 15
+    },
+    "39c2d309933bd83c19014c1d34ff4c1ed99075bd": {
+        "verb": "DELETE",
+        "endpoint": "/menu/{item_id}",
+        "verb_endpoint": "DELETE /menu/{item_id}",
+        "valid": 0,
+        "matching_prefix": [
+            {
+                "id": "c35bfc1050594558056c54fd051f0827b7658d39_2",
+                "valid": 0
+            }
+        ],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": null,
+        "status_text": null,
+        "error_message": null,
+        "request_order": 16
+    },
+    "51c8f408112b1fa34dadb13a0d11c74c7bcc108d_1__2": {
+        "verb": "GET",
+        "endpoint": "/orders/{order_id}",
+        "verb_endpoint": "GET /orders/{order_id}",
+        "valid": 1,
+        "matching_prefix": [
+            {
+                "id": "a39fdf51c2a556fa70a5920e7e349be090cfc326_2",
+                "valid": 1
+            }
+        ],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": "200",
+        "status_text": "OK",
+        "error_message": null,
+        "request_order": 17,
+        "sample_request": {
+            "request_sent_timestamp": null,
+            "response_received_timestamp": "2026-12-08 15:44:20",
+            "request_verb": "GET",
+            "request_uri": "/orders/6",
+            "request_headers": [
+                "Accept: application/json",
+                "Host: localhost:8091",
+                "AUTHORIZATION TOKEN"
+            ],
+            "request_body": null,
+            "response_status_code": "200",
+            "response_status_text": "OK",
+            "response_headers": [
+                "date: Tue, 08 Dec 2026 15:44:19 GMT",
+                "server: uvicorn",
+                "content-length: 128",
+                "content-type: application/json"
+            ],
+            "response_body": "{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":6,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+        },
+        "tracked_parameters": {}
+    },
+    "c39bde6ef909e4871417c7f9afc2137a4e1040e5": {
+        "verb": "PATCH",
+        "endpoint": "/profile",
+        "verb_endpoint": "PATCH /profile",
+        "valid": 0,
+        "matching_prefix": [
+            {
+                "id": "5e913fc323c1f62ba77b7dc916a4bf918a71a1e1_2",
+                "valid": 0
+            }
+        ],
+        "invalid_due_to_sequence_failure": 0,
+        "invalid_due_to_resource_failure": 0,
+        "invalid_due_to_parser_failure": 0,
+        "invalid_due_to_500": 0,
+        "status_code": null,
+        "status_text": null,
+        "error_message": null,
+        "request_order": 18
+    }}

@@ -1,0 +1,16 @@
+{
+    "status_code": "200",
+    "checker_name": "NameSpaceRuleChecker",
+    "reproducible": false,
+    "verb": "GET",
+    "endpoint": "/menu",
+    "status_text": "OK",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "GET /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+            "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 1984\r\ncontent-type: application/json\r\n\r\n[{\"id\":1,\"name\":\"Pollos Classic Breakfast\",\"price\":2.99,\"category\":\"Pollos Breakfasts\",\"description\":null,\"image_base64\":null},{\"id\":2,\"name\":\"Pollos Chicken Biscuit\",\"price\":3.99,\"category\":\"Pollos Breakfasts\",\"description\":\"Fried chicken filet on a buttered biscuit\",\"image_base64\":null},{\"id\":3,\"name\":\"Pollos Breakfast Sandwich\",\"price\":4.59,\"category\":\"Pollos Breakfasts\",\"description\":\"Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun\",\"image_base64\":null},{\"id\":4,\"name\":\"Pollos Breakfast Tacos\",\"price\":4.99,\"category\":\"Pollos Breakfasts\",\"description\":null,\"image_base64\":null},{\"id\":5,\"name\":\"Basic Hand Held\",\"price\":2.49,\"category\":\"Pollos Burritos\",\"description\":\"Egg & potato\",\"image_base64\":null},{\"id\":6,\"name\":\"Basic Smothered Chile & Cheese on Top\",\"price\":3.39,\"category\":\"Pollos Burritos\",\"description\":\"Egg & potato\",\"image_base64\":null},{\"id\":7,\"name\":\"New Mexico\",\"price\":3.99,\"category\":\"Pollos Burritos\",\"description\":\"Egg, potato, green chile & cheese\",\"image_base64\":null},{\"id\":8,\"name\":\"Albuquerque\",\"price\":4.59,\"category\":\"Pollos Burritos\",\"description\":\"Sausage, egg, potato, red chile & cheese\",\"image_base64\":null},{\"id\":9,\"name\":\"Pollo Adovada\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Potato, red chile & cheese\",\"image_base64\":null},{\"id\":10,\"name\":\"Pollo Picante\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Bean, potato, green chile & cheese\",\"image_base64\":null},{\"id\":11,\"name\":\"Pollo Mexicana\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Potato, green chile & cheese\",\"image_base64\":null},{\"id\":12,\"name\":\"Giuso De Pollo\",\"price\":3.99,\"category\":\"Chicken Specialties\",\"description\":\"Bean, potato, red chile & cheese\",\"image_base64\":null},{\"id\":13,\"name\":\"Ice Cream\",\"price\":2.45,\"category\":\"Desserts\",\"description\":\"Cone\",\"image_base64\":null},{\"id\":14,\"name\":\"Chocoloate Shake\",\"price\":1.65,\"category\":\"Desserts\",\"description\":null,\"image_base64\":null}]"
+        }
+    ]
+}
