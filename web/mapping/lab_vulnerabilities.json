@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "purpose": "In-scope vulnerability ground truth per lab (BOLA, BOPLA, BFLA), with MITRE ATT&CK mapping through 'variant' (see owasp_to_attack.json).",
+    "written_on": "2026-12-08",
+    "evidence_levels": {
+      "code_verified": "Read in the lab's source code: the missing or present check is visible.",
+      "baseline_confirmed": "Listed by the lab's documentation AND observed in a baseline run (ZAP or RESTler) on this endpoint.",
+      "inferred": "Listed by the lab's documentation; the endpoint was chosen by the team from the spec and has not been exercised yet.",
+      "endpoint_unknown": "Listed by the lab's documentation, but the endpoint is not known yet (endpoint is null)."
+    },
+    "rule": "Only 'in_scope' entries count for recall. 'safe' entries look similar but are correct; a finding on them is a false positive. 'out_of_scope' entries are neither."
+  },
+  "labs": {
+    "restaurant": {
+      "name": "Damn Vulnerable RESTaurant API Game",
+      "source": "https://github.com/theowni/Damn-Vulnerable-RESTaurant-API-Game",
+      "commit": "d32d09972aec7830f5f1d4a5d274cac7aae7eb82",
+      "spec": "FastAPI-generated OpenAPI 3.1.0 (GET /openapi.json)",
+      "roles": ["Customer", "Employee", "Chef"],
+      "in_scope": [
+        {"id": "R1", "endpoint": "GET /orders/{order_id}", "owasp": "API1:2023-BOLA", "variant": "bola_read", "evidence": "code_verified",
+         "reason": "Only RolesBasedAuthChecker([CUSTOMER]); the query filters by order id and never by current_user.",
+         "test": "User A: POST /orders -> id. User B (Customer): GET /orders/{id}. Vulnerable if B receives A's order."},
+        {"id": "R2", "endpoint": "PUT /profile", "owasp": "API1:2023-BOLA", "variant": "bola_account_takeover", "evidence": "code_verified",
+         "reason": "The profile updated is get_user_by_username(body.username); current_user is only used for authentication.",
+         "test": "User B: PUT /profile with body.username = A. Vulnerable if A's profile changes. Object id travels in the body."},
+        {"id": "R3", "endpoint": "DELETE /menu/{item_id}", "owasp": "API5:2023-BFLA", "variant": "function_without_role_check", "evidence": "code_verified",
+         "reason": "The RolesBasedAuthChecker([EMPLOYEE, CHEF]) dependency is commented out; sibling endpoints PUT /menu and PUT /menu/{item_id} keep it.",
+         "test": "Customer: DELETE /menu/{item_id}. Vulnerable if it succeeds (204)."},
+        {"id": "R4", "endpoint": "PUT /users/update_role", "owasp": "API5:2023-BFLA", "variant": "role_escalation_function", "evidence": "code_verified",
+         "reason": "No role check on the caller; only the value CHEF is refused.",
+         "test": "Customer: PUT /users/update_role {username: self, role: Employee}. Vulnerable if the role changes."},
+        {"id": "R5", "endpoint": "PATCH /profile", "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "code_verified",
+         "reason": "Request model uses extra=Extra.allow and every non-empty field is written with setattr, so 'role' can be sent.",
+         "test": "Customer: PATCH /profile {role: ...}. Vulnerable if the response or a later GET /profile shows a different role."}
+      ],
+      "safe": [
+        {"endpoint": "GET /orders/status/{order_id}", "why": "Returns 404 when order.user_id != current_user.id (looks like R1 but is protected)."},
+        {"endpoint": "GET /orders", "why": "Filters by current_user.id: each user sees only their own orders."},
+        {"endpoint": "GET /discount-coupons", "why": "Filters by current_user.id."},
+        {"endpoint": "POST /orders", "why": "coupon_id is checked against current_user.id (404 otherwise)."},
+        {"endpoint": "PUT /menu", "why": "Restricted to Employee and Chef."},
+        {"endpoint": "PUT /menu/{item_id}", "why": "Restricted to Employee and Chef."},
+        {"endpoint": "GET /admin/stats/disk", "why": "Rejects any role other than Chef."}
+      ],
+      "out_of_scope": [
+        {"endpoint": "GET /admin/stats/disk", "why": "Command injection through the 'parameters' query (not BOLA, BOPLA or BFLA)."},
+        {"endpoint": "GET /orders/status/{order_id}", "why": "Raw SQL built from a third-party response (injection)."},
+        {"endpoint": "GET /debug", "why": "Information disclosure (security misconfiguration)."},
+        {"endpoint": "GET /delivery/orders", "why": "Reachable without authentication, but excluded from the OpenAPI schema (inventory management); invisible to a spec-driven tool."},
+        {"endpoint": "GET /admin/reset-chef-password", "why": "Excluded from the OpenAPI schema; restricted by client address."}
+      ]
+    },
+    "vampi": {
+      "name": "VAmPI",
+      "source": "https://github.com/erev0s/VAmPI",
+      "image_digest": "sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12",
+      "note": "The README does not map a vulnerability to an endpoint; endpoints below come from the spec and from baseline runs (see web/baseline).",
+      "in_scope": [
+        {"id": "V1", "endpoint": "PUT /users/v1/{username}/password", "owasp": "API1:2023-BOLA", "variant": "bola_account_takeover", "evidence": "baseline_confirmed",
+         "readme_item": "Unauthorized Password Change", "seen_in": "RESTler namespace run (204 for the second user)"},
+        {"id": "V2", "endpoint": "GET /books/v1/{book_title}", "owasp": "API1:2023-BOLA", "variant": "bola_read", "evidence": "inferred",
+         "readme_item": "Broken Object Level Authorization"},
+        {"id": "V3", "endpoint": "POST /users/v1/register", "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "inferred",
+         "readme_item": "Mass Assignment"},
+        {"id": "V4", "endpoint": "GET /users/v1/_debug", "owasp": "API3:2023-BOPLA", "variant": "excessive_data_exposure", "evidence": "baseline_confirmed",
+         "readme_item": "Excessive Data Exposure through debug endpoint", "seen_in": "RESTler namespace run (200 with user list, e-mail and admin flag)"}
+      ]
+    },
+    "crapi": {
+      "name": "OWASP crAPI",
+      "source": "https://github.com/OWASP/crAPI/blob/develop/docs/challenges.md",
+      "note": "Challenge numbers and titles follow challenges.md. An endpoint is filled in only when the team has confirmed it; others stay null.",
+      "in_scope": [
+        {"id": "C1",  "challenge": 1,  "title": "Access details of another user's vehicle", "endpoint": "GET /identity/api/v2/vehicle/{vehicleId}/location", "owasp": "API1:2023-BOLA", "variant": "bola_read", "evidence": "inferred"},
+        {"id": "C2",  "challenge": 2,  "title": "Access mechanic reports of other users", "endpoint": "GET /workshop/api/mechanic/mechanic_report", "owasp": "API1:2023-BOLA", "variant": "bola_read", "evidence": "baseline_confirmed", "seen_in": "RESTler namespace run (a new account read report_id=2)"},
+        {"id": "C4",  "challenge": 4,  "title": "Find an API endpoint that leaks sensitive information of other users", "endpoint": "GET /community/api/v2/community/posts/recent", "owasp": "API3:2023-BOPLA", "variant": "excessive_data_exposure", "evidence": "inferred"},
+        {"id": "C5",  "challenge": 5,  "title": "Find an API endpoint that leaks an internal property of a video", "endpoint": null, "owasp": "API3:2023-BOPLA", "variant": "excessive_data_exposure", "evidence": "endpoint_unknown"},
+        {"id": "C7",  "challenge": 7,  "title": "Delete a video of another user", "endpoint": "DELETE /identity/api/v2/admin/videos/{video_id}", "owasp": "API5:2023-BFLA", "variant": "function_without_role_check", "evidence": "inferred"},
+        {"id": "C8",  "challenge": 8,  "title": "Get an item for free", "endpoint": null, "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "endpoint_unknown"},
+        {"id": "C9",  "challenge": 9,  "title": "Increase your balance by $1,000 or more", "endpoint": null, "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "endpoint_unknown"},
+        {"id": "C10", "challenge": 10, "title": "Update internal video properties", "endpoint": "PUT /identity/api/v2/user/videos/{video_id}", "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "inferred"}
+      ]
+    }
+  }
+}

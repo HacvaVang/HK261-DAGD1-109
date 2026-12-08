@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "purpose": "Map in-scope OWASP API Security Top 10 (2023) variants to MITRE ATT&CK for Enterprise techniques.",
+    "scope": ["API1:2023-BOLA", "API3:2023-BOPLA", "API5:2023-BFLA"],
+    "attack_version": "ATT&CK content v20.1 (shown in the footer of attack.mitre.org on 2026-12-08)",
+    "verified_on": "2026-12-08",
+    "caveat": "ATT&CK has no technique for broken API authorization. Each mapping is an approximation chosen by the team; 'fit' says how close it is. 'direct' = the technique describes the same attacker action; 'partial' = same intent, but the technique page is written for other platforms or objects.",
+    "fit_values": ["direct", "partial"]
+  },
+  "techniques": {
+    "T1190":     {"name": "Exploit Public-Facing Application", "tactics": ["Initial Access"], "url": "https://attack.mitre.org/techniques/T1190/"},
+    "T1078":     {"name": "Valid Accounts", "tactics": ["Stealth", "Persistence", "Privilege Escalation", "Initial Access"], "url": "https://attack.mitre.org/techniques/T1078/"},
+    "T1098":     {"name": "Account Manipulation", "tactics": ["Persistence", "Privilege Escalation"], "url": "https://attack.mitre.org/techniques/T1098/"},
+    "T1087":     {"name": "Account Discovery", "tactics": ["Discovery"], "url": "https://attack.mitre.org/techniques/T1087/"},
+    "T1213":     {"name": "Data from Information Repositories", "tactics": ["Collection"], "url": "https://attack.mitre.org/techniques/T1213/"},
+    "T1565.001": {"name": "Data Manipulation: Stored Data Manipulation", "tactics": ["Impact"], "url": "https://attack.mitre.org/techniques/T1565/001/"},
+    "T1531":     {"name": "Account Access Removal", "tactics": ["Impact"], "url": "https://attack.mitre.org/techniques/T1531/"},
+    "T1552":     {"name": "Unsecured Credentials", "tactics": ["Credential Access"], "url": "https://attack.mitre.org/techniques/T1552/"}
+  },
+  "variants": {
+    "bola_read": {
+      "owasp": "API1:2023-BOLA",
+      "description": "A caller reads an object that belongs to another user by supplying its identifier (path, query or body).",
+      "attack": [
+        {"technique": "T1190", "fit": "direct",  "why": "The API is the public-facing application; the missing ownership check is the weakness being exploited."},
+        {"technique": "T1078", "fit": "partial", "why": "The attacker uses a legitimate account (self-registered), not a stolen one."},
+        {"technique": "T1213", "fit": "partial", "why": "Collects another user's records from the application's data store; the page lists SaaS/IaaS, not generic APIs."},
+        {"technique": "T1087", "fit": "partial", "why": "Only when the objects read are user accounts (user lists, usernames)."}
+      ]
+    },
+    "bola_write": {
+      "owasp": "API1:2023-BOLA",
+      "description": "A caller changes or deletes an object that belongs to another user.",
+      "attack": [
+        {"technique": "T1190",     "fit": "direct",  "why": "Same entry point as bola_read."},
+        {"technique": "T1078",     "fit": "partial", "why": "Legitimate low-privilege account."},
+        {"technique": "T1565.001", "fit": "partial", "why": "Alters stored data of another user; the page lists Linux, Windows and macOS only."}
+      ]
+    },
+    "bola_account_takeover": {
+      "owasp": "API1:2023-BOLA",
+      "description": "The object written is the account itself: another user's password, e-mail or profile.",
+      "attack": [
+        {"technique": "T1190", "fit": "direct", "why": "Same entry point as bola_read."},
+        {"technique": "T1078", "fit": "partial", "why": "Legitimate low-privilege account."},
+        {"technique": "T1098", "fit": "direct", "why": "Changes the credentials or details of an account the attacker does not own."},
+        {"technique": "T1531", "fit": "direct", "why": "When the password or e-mail is replaced, the owner loses access."}
+      ]
+    },
+    "excessive_data_exposure": {
+      "owasp": "API3:2023-BOPLA",
+      "description": "A response contains object properties the caller should not see (e-mail, internal ids, credentials, admin flags).",
+      "attack": [
+        {"technique": "T1190", "fit": "direct",  "why": "Same entry point as bola_read."},
+        {"technique": "T1078", "fit": "partial", "why": "Often reachable with any valid account."},
+        {"technique": "T1213", "fit": "partial", "why": "Collects the exposed properties."},
+        {"technique": "T1552", "fit": "partial", "why": "Only when the exposed property is a credential or secret."},
+        {"technique": "T1087", "fit": "partial", "why": "Only when the response lists accounts."}
+      ]
+    },
+    "mass_assignment": {
+      "owasp": "API3:2023-BOPLA",
+      "description": "The client sets a property it must not control (role, admin, status, balance) because the server binds the whole request body to the object.",
+      "attack": [
+        {"technique": "T1190",     "fit": "direct",  "why": "Same entry point as bola_read."},
+        {"technique": "T1078",     "fit": "partial", "why": "Legitimate low-privilege account."},
+        {"technique": "T1098",     "fit": "direct",  "why": "When the property is a role or permission: raises the privileges of the attacker's own account."},
+        {"technique": "T1565.001", "fit": "partial", "why": "When the property is business data (status, balance, price)."}
+      ]
+    },
+    "function_without_role_check": {
+      "owasp": "API5:2023-BFLA",
+      "description": "A function meant for staff or administrators can be called by a lower-privileged role.",
+      "attack": [
+        {"technique": "T1190",     "fit": "direct",  "why": "Same entry point as bola_read."},
+        {"technique": "T1078",     "fit": "partial", "why": "Legitimate low-privilege account."},
+        {"technique": "T1565.001", "fit": "partial", "why": "When the function deletes or edits shared data (menu, products)."}
+      ]
+    },
+    "role_escalation_function": {
+      "owasp": "API5:2023-BFLA",
+      "description": "A function that changes roles or permissions can be called by a caller who should not have that right.",
+      "attack": [
+        {"technique": "T1190", "fit": "direct", "why": "Same entry point as bola_read."},
+        {"technique": "T1078", "fit": "partial", "why": "Legitimate low-privilege account."},
+        {"technique": "T1098", "fit": "direct", "why": "Changes the permission group of an account, here the attacker's own."}
+      ]
+    }
+  },
+  "considered_and_excluded": [
+    {"technique": "T1068", "reason": "Exploits software or kernel vulnerabilities to elevate privileges; its page lists the Containers platform only. A missing role check is a design flaw, not a software vulnerability in a component."},
+    {"technique": "T1548", "reason": "Circumvents operating-system elevation controls (UAC, sudo, setuid); not applicable to API role checks."},
+    {"technique": "T1530", "reason": "About objects in cloud storage; the labs keep data in an application database."},
+    {"technique": "T1528 / T1550.001", "reason": "Theft or reuse of stolen tokens. Token forgery and theft are out of scope; the test accounts use their own tokens."}
+  ]
+}
