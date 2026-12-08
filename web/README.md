@@ -258,8 +258,10 @@ Báo cáo HTML/JSON/MD trong `baseline/zap/<lab>/`, bảng đối chiếu trong:
 - [`baseline/zap/vampi_baseline.md`](baseline/zap/vampi_baseline.md): trong phạm vi **0/4** (ngoài phạm vi 0/5)
 - [`baseline/zap/crapi_baseline.md`](baseline/zap/crapi_baseline.md): trong phạm vi **0/8** (ngoài phạm vi 1/7: SSRF),
   kèm 2 cảnh báo SQLi nghi là báo giả
+- [`baseline/zap/restaurant_baseline.md`](baseline/zap/restaurant_baseline.md): trong phạm vi **0/5**, kèm 3 cảnh báo
+  SQLi là báo giả (đối chiếu mã nguồn: các endpoint đó dùng ORM, dấu hiệu chỉ là lỗi 500)
 
-ZAP không phát hiện được lỗ hổng BOLA, BFLA hay BOPLA nào ở cả hai lab.
+ZAP không phát hiện được lỗ hổng BOLA, BFLA hay BOPLA nào ở cả ba lab (0/17).
 
 ## Baseline RESTler
 
@@ -287,10 +289,10 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 | Đồ thị phụ thuộc (KPI > 85%) | Recall 98% / precision 99% trên 6 spec. Đo mù trên PetClinic: recall 93%, precision 61% trước sửa |
 | Resource Tree | Xong, chưa có ground truth để đo |
 | Lab vAmPI, crAPI, Juice Shop | Xong |
-| Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc; chưa có baseline ZAP/RESTler |
+| Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc, baseline ZAP; chưa có baseline RESTler |
 | Ánh xạ OWASP → MITRE ATT&CK, chuẩn đo TP/FP | Xong bản đề xuất ([`mapping/`](mapping/README.md)), chờ Thịnh và thầy xác nhận |
 | Ghim phiên bản spec và Docker image | Xong ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
-| Baseline ZAP | Xong cho vAmPI, crAPI |
+| Baseline ZAP | Xong cho vAmPI, crAPI, RESTaurant |
 | Baseline RESTler | Xong cho vAmPI và crAPI |
 | Orchestrator / Test Runner, CI/CD | Chưa |
 | Feedback Loop | Chưa |
