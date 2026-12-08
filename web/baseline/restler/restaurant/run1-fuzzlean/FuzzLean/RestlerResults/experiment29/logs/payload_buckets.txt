@@ -1,0 +1,11 @@
+PUT /users/update_role
+	Other
+	{'username': 'fuzzstring', 'role': 'fuzzstring'}
+
+PUT /profile
+	Other
+	{'username': 'fuzzstring', 'first_name': 'fuzzstring', 'last_name': 'fuzzstring', 'phone_number': 'fuzzstring'}
+
+	StructMissing_/first_name/last_name/phone_number
+	{'username': 'fuzzstring'}
+

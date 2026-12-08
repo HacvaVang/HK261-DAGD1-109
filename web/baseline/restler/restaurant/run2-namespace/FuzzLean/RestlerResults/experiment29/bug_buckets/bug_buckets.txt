@@ -1,0 +1,33 @@
+main_driver_500: 2
+NameSpaceRuleChecker_20x: 4
+Total Buckets: 6
+-------------
+main_driver_500 - Bug was reproduced - main_driver_500_1.replay.txt
+Hash: main_driver_500_caeeb1d48aef4bab0d2b68aa71b63ea94e8ca838
+PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "role":fuzzstring}\r\n
+--------------------------------------------------------------------------------
+main_driver_500 - Bug was reproduced - main_driver_500_2.replay.txt
+Hash: main_driver_500_eb272dc4a885c869204bf089c2af30f6b5056ef3
+PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "first_name":\n        fuzzstring\n    ,\n    "last_name":\n        fuzzstring\n    ,\n    "phone_number":\n        fuzzstring\n    }\r\n
+--------------------------------------------------------------------------------
+NameSpaceRuleChecker_20x - Unable to reproduce bug - NameSpaceRuleChecker_20x_1.replay.txt
+Attempted to reproduce 0 time(s); Reproduced 0 time(s)
+Hash: NameSpaceRuleChecker_20x_a1fcdd900439f903e6f75890555fcc69cc2c687d
+POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "delivery_address":fuzzstring,\n    "phone_number":fuzzstring,\n    "items":\n    [\n        {\n            "menu_item_id":1,\n            "quantity":1\n        }\n    ],\n    "coupon_id":\n        1\n    }\r\n
+--------------------------------------------------------------------------------
+NameSpaceRuleChecker_20x - Unable to reproduce bug - NameSpaceRuleChecker_20x_2.replay.txt
+Attempted to reproduce 0 time(s); Reproduced 0 time(s)
+Hash: NameSpaceRuleChecker_20x_adcd55af0d38ae6f107316efded1bb4668259a53
+GET /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nauthentication_token_tag\r\n
+--------------------------------------------------------------------------------
+NameSpaceRuleChecker_20x - Unable to reproduce bug - NameSpaceRuleChecker_20x_3.replay.txt
+Attempted to reproduce 0 time(s); Reproduced 0 time(s)
+Hash: NameSpaceRuleChecker_20x_379f4400f4baaf9055ec3d0356e4c59070c9728d
+GET /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nauthentication_token_tag\r\n
+--------------------------------------------------------------------------------
+NameSpaceRuleChecker_20x - Unable to reproduce bug - NameSpaceRuleChecker_20x_4.replay.txt
+Attempted to reproduce 0 time(s); Reproduced 0 time(s)
+Hash: NameSpaceRuleChecker_20x_9ce519bfbb86d1f5744b92ecfc7cf8f01305cbce
+POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "delivery_address":fuzzstring,\n    "phone_number":fuzzstring,\n    "items":\n    [\n        {\n            "menu_item_id":1,\n            "quantity":1\n        }\n    ],\n    "coupon_id":\n        1\n    }\r\n
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nauthentication_token_tag\r\n
+--------------------------------------------------------------------------------

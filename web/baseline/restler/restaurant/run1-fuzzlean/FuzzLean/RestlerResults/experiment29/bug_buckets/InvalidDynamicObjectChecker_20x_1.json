@@ -1,0 +1,22 @@
+{
+    "status_code": "200",
+    "checker_name": "InvalidDynamicObjectChecker",
+    "reproducible": true,
+    "verb": "GET",
+    "endpoint": "/orders/{order_id}",
+    "status_text": "OK",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 20,
+            "replay_request": "POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}",
+            "response": "HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:43:05 GMT\r\nserver: uvicorn\r\ncontent-length: 130\r\ncontent-type: application/json\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":152,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+        },
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "GET /orders/152?injected_query_string=123 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+            "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:43:05 GMT\r\nserver: uvicorn\r\ncontent-length: 130\r\ncontent-type: application/json\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":152,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+        }
+    ]
+}

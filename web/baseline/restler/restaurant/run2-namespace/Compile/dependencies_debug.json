@@ -1,0 +1,1555 @@
+[
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/admin/stats/disk",
+          "method": "Get"
+        },
+        "ResourceReference": {
+          "QueryResource": "parameters"
+        },
+        "ContainerName": "disk",
+        "PathContainerName": "disk",
+        "CandidateTypeNames": [
+          "disk"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "parameters",
+        "ProducerParameterName": "parameters",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Query"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/apply-referral",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "referral_code",
+            "fullPath": {
+              "path": [
+                "referral_code"
+              ]
+            }
+          }
+        },
+        "ContainerName": "apply-referral",
+        "PathContainerName": "apply-referral",
+        "CandidateTypeNames": [
+          "apply__referral"
+        ],
+        "AccessPath": "referral_code",
+        "AccessPathParts": {
+          "path": [
+            "referral_code"
+          ]
+        },
+        "ResourceName": "referral_code",
+        "ProducerParameterName": "code",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "category",
+            "fullPath": {
+              "path": [
+                "category"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "category",
+        "AccessPathParts": {
+          "path": [
+            "category"
+          ]
+        },
+        "ResourceName": "category",
+        "ProducerParameterName": "category",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "description",
+            "fullPath": {
+              "path": [
+                "description"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "description",
+        "AccessPathParts": {
+          "path": [
+            "description"
+          ]
+        },
+        "ResourceName": "description",
+        "ProducerParameterName": "description",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "image_url",
+            "fullPath": {
+              "path": [
+                "image_url"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "image_url",
+        "AccessPathParts": {
+          "path": [
+            "image_url"
+          ]
+        },
+        "ResourceName": "image_url",
+        "ProducerParameterName": "url",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "name",
+            "fullPath": {
+              "path": [
+                "name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "name",
+        "AccessPathParts": {
+          "path": [
+            "name"
+          ]
+        },
+        "ResourceName": "name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "price",
+            "fullPath": {
+              "path": [
+                "price"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "price",
+        "AccessPathParts": {
+          "path": [
+            "price"
+          ]
+        },
+        "ResourceName": "price",
+        "ProducerParameterName": "price",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Number"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "PathResource": {
+            "name": "item_id",
+            "pathToParameter": [
+              "menu"
+            ],
+            "responsePath": {
+              "path": []
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "item_id",
+        "ProducerParameterName": "id",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Path"
+    },
+    "producer": {
+      "ResponseObject": {
+        "id": {
+          "RequestId": {
+            "endpoint": "/menu",
+            "method": "Put"
+          },
+          "ResourceReference": {
+            "BodyResource": {
+              "name": "id",
+              "fullPath": {
+                "path": [
+                  "id"
+                ]
+              }
+            }
+          },
+          "ContainerName": "menu",
+          "PathContainerName": "menu",
+          "CandidateTypeNames": [
+            "menu"
+          ],
+          "AccessPath": "id",
+          "AccessPathParts": {
+            "path": [
+              "id"
+            ]
+          },
+          "ResourceName": "id",
+          "ProducerParameterName": "id",
+          "IsNestedBodyResource": false,
+          "PrimitiveType": "Int"
+        }
+      }
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "category",
+            "fullPath": {
+              "path": [
+                "category"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "category",
+        "AccessPathParts": {
+          "path": [
+            "category"
+          ]
+        },
+        "ResourceName": "category",
+        "ProducerParameterName": "category",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "description",
+            "fullPath": {
+              "path": [
+                "description"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "description",
+        "AccessPathParts": {
+          "path": [
+            "description"
+          ]
+        },
+        "ResourceName": "description",
+        "ProducerParameterName": "description",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "image_url",
+            "fullPath": {
+              "path": [
+                "image_url"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "image_url",
+        "AccessPathParts": {
+          "path": [
+            "image_url"
+          ]
+        },
+        "ResourceName": "image_url",
+        "ProducerParameterName": "url",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "name",
+            "fullPath": {
+              "path": [
+                "name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "name",
+        "AccessPathParts": {
+          "path": [
+            "name"
+          ]
+        },
+        "ResourceName": "name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "price",
+            "fullPath": {
+              "path": [
+                "price"
+              ]
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPath": "price",
+        "AccessPathParts": {
+          "path": [
+            "price"
+          ]
+        },
+        "ResourceName": "price",
+        "ProducerParameterName": "price",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Number"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/menu/{item_id}",
+          "method": "Delete"
+        },
+        "ResourceReference": {
+          "PathResource": {
+            "name": "item_id",
+            "pathToParameter": [
+              "menu"
+            ],
+            "responsePath": {
+              "path": []
+            }
+          }
+        },
+        "ContainerName": "menu",
+        "PathContainerName": "menu",
+        "CandidateTypeNames": [
+          "menu"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "item_id",
+        "ProducerParameterName": "id",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Path"
+    },
+    "producer": {
+      "ResponseObject": {
+        "id": {
+          "RequestId": {
+            "endpoint": "/menu",
+            "method": "Put"
+          },
+          "ResourceReference": {
+            "BodyResource": {
+              "name": "id",
+              "fullPath": {
+                "path": [
+                  "id"
+                ]
+              }
+            }
+          },
+          "ContainerName": "menu",
+          "PathContainerName": "menu",
+          "CandidateTypeNames": [
+            "menu"
+          ],
+          "AccessPath": "id",
+          "AccessPathParts": {
+            "path": [
+              "id"
+            ]
+          },
+          "ResourceName": "id",
+          "ProducerParameterName": "id",
+          "IsNestedBodyResource": false,
+          "PrimitiveType": "Int"
+        }
+      }
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Get"
+        },
+        "ResourceReference": {
+          "QueryResource": "skip"
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "skip",
+        "ProducerParameterName": "skip",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Query"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Get"
+        },
+        "ResourceReference": {
+          "QueryResource": "limit"
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "limit",
+        "ProducerParameterName": "limit",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Query"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "coupon_id",
+            "fullPath": {
+              "path": [
+                "coupon_id"
+              ]
+            }
+          }
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPath": "coupon_id",
+        "AccessPathParts": {
+          "path": [
+            "coupon_id"
+          ]
+        },
+        "ResourceName": "coupon_id",
+        "ProducerParameterName": "id",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "delivery_address",
+            "fullPath": {
+              "path": [
+                "delivery_address"
+              ]
+            }
+          }
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPath": "delivery_address",
+        "AccessPathParts": {
+          "path": [
+            "delivery_address"
+          ]
+        },
+        "ResourceName": "delivery_address",
+        "ProducerParameterName": "address",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "items",
+            "fullPath": {
+              "path": [
+                "items",
+                "[0]"
+              ]
+            }
+          }
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPath": "items/[0]",
+        "AccessPathParts": {
+          "path": [
+            "items",
+            "[0]"
+          ]
+        },
+        "ResourceName": "items",
+        "ProducerParameterName": "items",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "menu_item_id",
+            "fullPath": {
+              "path": [
+                "items",
+                "[0]",
+                "menu_item_id"
+              ]
+            }
+          }
+        },
+        "ContainerName": "items",
+        "BodyContainerName": "items",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "item"
+        ],
+        "AccessPath": "items/[0]/menu_item_id",
+        "AccessPathParts": {
+          "path": [
+            "items",
+            "[0]",
+            "menu_item_id"
+          ]
+        },
+        "ResourceName": "menu_item_id",
+        "ProducerParameterName": "id",
+        "IsNestedBodyResource": true,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "quantity",
+            "fullPath": {
+              "path": [
+                "items",
+                "[0]",
+                "quantity"
+              ]
+            }
+          }
+        },
+        "ContainerName": "items",
+        "BodyContainerName": "items",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "item"
+        ],
+        "AccessPath": "items/[0]/quantity",
+        "AccessPathParts": {
+          "path": [
+            "items",
+            "[0]",
+            "quantity"
+          ]
+        },
+        "ResourceName": "quantity",
+        "ProducerParameterName": "quantity",
+        "IsNestedBodyResource": true,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "phone_number",
+            "fullPath": {
+              "path": [
+                "phone_number"
+              ]
+            }
+          }
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPath": "phone_number",
+        "AccessPathParts": {
+          "path": [
+            "phone_number"
+          ]
+        },
+        "ResourceName": "phone_number",
+        "ProducerParameterName": "number",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders/status/{order_id}",
+          "method": "Get"
+        },
+        "ResourceReference": {
+          "PathResource": {
+            "name": "order_id",
+            "pathToParameter": [
+              "orders",
+              "status"
+            ],
+            "responsePath": {
+              "path": []
+            }
+          }
+        },
+        "ContainerName": "status",
+        "PathContainerName": "status",
+        "CandidateTypeNames": [
+          "status"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "order_id",
+        "ProducerParameterName": "id",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Path"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/orders/{order_id}",
+          "method": "Get"
+        },
+        "ResourceReference": {
+          "PathResource": {
+            "name": "order_id",
+            "pathToParameter": [
+              "orders"
+            ],
+            "responsePath": {
+              "path": []
+            }
+          }
+        },
+        "ContainerName": "orders",
+        "PathContainerName": "orders",
+        "CandidateTypeNames": [
+          "order"
+        ],
+        "AccessPathParts": {
+          "path": []
+        },
+        "ResourceName": "order_id",
+        "ProducerParameterName": "id",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "Int"
+      },
+      "parameterKind": "Path"
+    },
+    "producer": {
+      "ResponseObject": {
+        "id": {
+          "RequestId": {
+            "endpoint": "/orders",
+            "method": "Post"
+          },
+          "ResourceReference": {
+            "BodyResource": {
+              "name": "id",
+              "fullPath": {
+                "path": [
+                  "id"
+                ]
+              }
+            }
+          },
+          "ContainerName": "orders",
+          "PathContainerName": "orders",
+          "CandidateTypeNames": [
+            "order"
+          ],
+          "AccessPath": "id",
+          "AccessPathParts": {
+            "path": [
+              "id"
+            ]
+          },
+          "ResourceName": "id",
+          "ProducerParameterName": "id",
+          "IsNestedBodyResource": false,
+          "PrimitiveType": "Int"
+        }
+      }
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "first_name",
+            "fullPath": {
+              "path": [
+                "first_name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "first_name",
+        "AccessPathParts": {
+          "path": [
+            "first_name"
+          ]
+        },
+        "ResourceName": "first_name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "last_name",
+            "fullPath": {
+              "path": [
+                "last_name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "last_name",
+        "AccessPathParts": {
+          "path": [
+            "last_name"
+          ]
+        },
+        "ResourceName": "last_name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "phone_number",
+            "fullPath": {
+              "path": [
+                "phone_number"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "phone_number",
+        "AccessPathParts": {
+          "path": [
+            "phone_number"
+          ]
+        },
+        "ResourceName": "phone_number",
+        "ProducerParameterName": "number",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "username",
+            "fullPath": {
+              "path": [
+                "username"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "username",
+        "AccessPathParts": {
+          "path": [
+            "username"
+          ]
+        },
+        "ResourceName": "username",
+        "ProducerParameterName": "username",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Patch"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "first_name",
+            "fullPath": {
+              "path": [
+                "first_name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "first_name",
+        "AccessPathParts": {
+          "path": [
+            "first_name"
+          ]
+        },
+        "ResourceName": "first_name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    },
+    "producer": {
+      "ResponseObject": {
+        "id": {
+          "RequestId": {
+            "endpoint": "/profile",
+            "method": "Put"
+          },
+          "ResourceReference": {
+            "BodyResource": {
+              "name": "first_name",
+              "fullPath": {
+                "path": [
+                  "first_name"
+                ]
+              }
+            }
+          },
+          "ContainerName": "profile",
+          "PathContainerName": "profile",
+          "CandidateTypeNames": [
+            "profile"
+          ],
+          "AccessPath": "first_name",
+          "AccessPathParts": {
+            "path": [
+              "first_name"
+            ]
+          },
+          "ResourceName": "first_name",
+          "ProducerParameterName": "name",
+          "IsNestedBodyResource": false,
+          "PrimitiveType": "String"
+        }
+      }
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Patch"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "last_name",
+            "fullPath": {
+              "path": [
+                "last_name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "last_name",
+        "AccessPathParts": {
+          "path": [
+            "last_name"
+          ]
+        },
+        "ResourceName": "last_name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    },
+    "producer": {
+      "ResponseObject": {
+        "id": {
+          "RequestId": {
+            "endpoint": "/profile",
+            "method": "Put"
+          },
+          "ResourceReference": {
+            "BodyResource": {
+              "name": "last_name",
+              "fullPath": {
+                "path": [
+                  "last_name"
+                ]
+              }
+            }
+          },
+          "ContainerName": "profile",
+          "PathContainerName": "profile",
+          "CandidateTypeNames": [
+            "profile"
+          ],
+          "AccessPath": "last_name",
+          "AccessPathParts": {
+            "path": [
+              "last_name"
+            ]
+          },
+          "ResourceName": "last_name",
+          "ProducerParameterName": "name",
+          "IsNestedBodyResource": false,
+          "PrimitiveType": "String"
+        }
+      }
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/profile",
+          "method": "Patch"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "phone_number",
+            "fullPath": {
+              "path": [
+                "phone_number"
+              ]
+            }
+          }
+        },
+        "ContainerName": "profile",
+        "PathContainerName": "profile",
+        "CandidateTypeNames": [
+          "profile"
+        ],
+        "AccessPath": "phone_number",
+        "AccessPathParts": {
+          "path": [
+            "phone_number"
+          ]
+        },
+        "ResourceName": "phone_number",
+        "ProducerParameterName": "number",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    },
+    "producer": {
+      "ResponseObject": {
+        "id": {
+          "RequestId": {
+            "endpoint": "/profile",
+            "method": "Put"
+          },
+          "ResourceReference": {
+            "BodyResource": {
+              "name": "phone_number",
+              "fullPath": {
+                "path": [
+                  "phone_number"
+                ]
+              }
+            }
+          },
+          "ContainerName": "profile",
+          "PathContainerName": "profile",
+          "CandidateTypeNames": [
+            "profile"
+          ],
+          "AccessPath": "phone_number",
+          "AccessPathParts": {
+            "path": [
+              "phone_number"
+            ]
+          },
+          "ResourceName": "phone_number",
+          "ProducerParameterName": "number",
+          "IsNestedBodyResource": false,
+          "PrimitiveType": "String"
+        }
+      }
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/register",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "first_name",
+            "fullPath": {
+              "path": [
+                "first_name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "register",
+        "PathContainerName": "register",
+        "CandidateTypeNames": [
+          "register"
+        ],
+        "AccessPath": "first_name",
+        "AccessPathParts": {
+          "path": [
+            "first_name"
+          ]
+        },
+        "ResourceName": "first_name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/register",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "last_name",
+            "fullPath": {
+              "path": [
+                "last_name"
+              ]
+            }
+          }
+        },
+        "ContainerName": "register",
+        "PathContainerName": "register",
+        "CandidateTypeNames": [
+          "register"
+        ],
+        "AccessPath": "last_name",
+        "AccessPathParts": {
+          "path": [
+            "last_name"
+          ]
+        },
+        "ResourceName": "last_name",
+        "ProducerParameterName": "name",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/register",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "password",
+            "fullPath": {
+              "path": [
+                "password"
+              ]
+            }
+          }
+        },
+        "ContainerName": "register",
+        "PathContainerName": "register",
+        "CandidateTypeNames": [
+          "register"
+        ],
+        "AccessPath": "password",
+        "AccessPathParts": {
+          "path": [
+            "password"
+          ]
+        },
+        "ResourceName": "password",
+        "ProducerParameterName": "password",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/register",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "phone_number",
+            "fullPath": {
+              "path": [
+                "phone_number"
+              ]
+            }
+          }
+        },
+        "ContainerName": "register",
+        "PathContainerName": "register",
+        "CandidateTypeNames": [
+          "register"
+        ],
+        "AccessPath": "phone_number",
+        "AccessPathParts": {
+          "path": [
+            "phone_number"
+          ]
+        },
+        "ResourceName": "phone_number",
+        "ProducerParameterName": "number",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/register",
+          "method": "Post"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "username",
+            "fullPath": {
+              "path": [
+                "username"
+              ]
+            }
+          }
+        },
+        "ContainerName": "register",
+        "PathContainerName": "register",
+        "CandidateTypeNames": [
+          "register"
+        ],
+        "AccessPath": "username",
+        "AccessPathParts": {
+          "path": [
+            "username"
+          ]
+        },
+        "ResourceName": "username",
+        "ProducerParameterName": "username",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/users/update_role",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "role",
+            "fullPath": {
+              "path": [
+                "role"
+              ]
+            }
+          }
+        },
+        "ContainerName": "update_role",
+        "PathContainerName": "update_role",
+        "CandidateTypeNames": [
+          "update__role"
+        ],
+        "AccessPath": "role",
+        "AccessPathParts": {
+          "path": [
+            "role"
+          ]
+        },
+        "ResourceName": "role",
+        "ProducerParameterName": "role",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  },
+  {
+    "consumer": {
+      "id": {
+        "RequestId": {
+          "endpoint": "/users/update_role",
+          "method": "Put"
+        },
+        "ResourceReference": {
+          "BodyResource": {
+            "name": "username",
+            "fullPath": {
+              "path": [
+                "username"
+              ]
+            }
+          }
+        },
+        "ContainerName": "update_role",
+        "PathContainerName": "update_role",
+        "CandidateTypeNames": [
+          "update__role"
+        ],
+        "AccessPath": "username",
+        "AccessPathParts": {
+          "path": [
+            "username"
+          ]
+        },
+        "ResourceName": "username",
+        "ProducerParameterName": "username",
+        "IsNestedBodyResource": false,
+        "PrimitiveType": "String"
+      },
+      "parameterKind": "Body"
+    }
+  }
+]

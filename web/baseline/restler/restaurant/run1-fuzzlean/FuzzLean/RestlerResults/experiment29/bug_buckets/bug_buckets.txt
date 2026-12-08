@@ -1,0 +1,57 @@
+main_driver_500: 2
+PayloadBodyChecker_500: 3
+InvalidValueChecker_500: 5
+LeakageRuleChecker_20x: 1
+InvalidDynamicObjectChecker_20x: 1
+Total Buckets: 12
+-------------
+main_driver_500 - Bug was reproduced - main_driver_500_1.replay.txt
+Hash: main_driver_500_caeeb1d48aef4bab0d2b68aa71b63ea94e8ca838
+PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "role":fuzzstring}\r\n
+--------------------------------------------------------------------------------
+main_driver_500 - Bug was reproduced - main_driver_500_2.replay.txt
+Hash: main_driver_500_eb272dc4a885c869204bf089c2af30f6b5056ef3
+PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "first_name":\n        fuzzstring\n    ,\n    "last_name":\n        fuzzstring\n    ,\n    "phone_number":\n        fuzzstring\n    }\r\n
+--------------------------------------------------------------------------------
+PayloadBodyChecker_500 - Bug was reproduced - PayloadBodyChecker_500_1.replay.txt
+Hash: PayloadBodyChecker_500_8d2281ceb2240837a3c9735d6214bbc3a257978c
+PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{"username":"fuzzstring","role":"fuzzstring"}
+--------------------------------------------------------------------------------
+PayloadBodyChecker_500 - Bug was reproduced - PayloadBodyChecker_500_2.replay.txt
+Hash: PayloadBodyChecker_500_0c775f035e75410ecc2d891bd528d6d721a320e4
+PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{"username":"fuzzstring","first_name":"fuzzstring","last_name":"fuzzstring","phone_number":"fuzzstring"}
+--------------------------------------------------------------------------------
+PayloadBodyChecker_500 - Bug was reproduced - PayloadBodyChecker_500_3.replay.txt
+Hash: PayloadBodyChecker_500_668f34f451ff0d2d3d21d22d578a67a8d3127853
+PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{"username":"fuzzstring"}
+--------------------------------------------------------------------------------
+InvalidValueChecker_500 - Bug was reproduced - InvalidValueChecker_500_1.replay.txt
+Hash: InvalidValueChecker_500_caeeb1d48aef4bab0d2b68aa71b63ea94e8ca838
+PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "role":fuzzstring}\r\n
+--------------------------------------------------------------------------------
+InvalidValueChecker_500 - Bug was reproduced - InvalidValueChecker_500_2.replay.txt
+Hash: InvalidValueChecker_500_eb272dc4a885c869204bf089c2af30f6b5056ef3
+PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "first_name":\n        fuzzstring\n    ,\n    "last_name":\n        fuzzstring\n    ,\n    "phone_number":\n        fuzzstring\n    }\r\n
+--------------------------------------------------------------------------------
+InvalidValueChecker_500 - Bug was reproduced - InvalidValueChecker_500_3.replay.txt
+Hash: InvalidValueChecker_500_656d99bb970fba097fe8679ab88703368c3bbdbb
+GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nauthentication_token_tag\r\n
+--------------------------------------------------------------------------------
+InvalidValueChecker_500 - Bug was reproduced - InvalidValueChecker_500_4.replay.txt
+Hash: InvalidValueChecker_500_a1fcdd900439f903e6f75890555fcc69cc2c687d
+POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "delivery_address":fuzzstring,\n    "phone_number":fuzzstring,\n    "items":\n    [\n        {\n            "menu_item_id":1,\n            "quantity":1\n        }\n    ],\n    "coupon_id":\n        1\n    }\r\n
+--------------------------------------------------------------------------------
+InvalidValueChecker_500 - Bug was reproduced - InvalidValueChecker_500_5.replay.txt
+Hash: InvalidValueChecker_500_1187c27d57234c35f9d40ae9b3c552acc85693ea
+GET /orders?skip=1&limit=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nauthentication_token_tag\r\n
+--------------------------------------------------------------------------------
+LeakageRuleChecker_20x - Bug was reproduced - LeakageRuleChecker_20x_1.replay.txt
+Hash: LeakageRuleChecker_20x_e528e0f557b72244d158b22044ad9f29ef9a5ef3
+PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "username":fuzzstring,\n    "first_name":\n        fuzzstring\n    ,\n    "last_name":\n        fuzzstring\n    ,\n    "phone_number":\n        fuzzstring\n    }\r\n
+PATCH /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "first_name":_READER_DELIM_profile_put_first_name_READER_DELIM,\n    "last_name":_READER_DELIM_profile_put_last_name_READER_DELIM,\n    "phone_number":_READER_DELIM_profile_put_phone_number_READER_DELIM}\r\n
+--------------------------------------------------------------------------------
+InvalidDynamicObjectChecker_20x - Bug was reproduced - InvalidDynamicObjectChecker_20x_1.replay.txt
+Hash: InvalidDynamicObjectChecker_20x_9ce519bfbb86d1f5744b92ecfc7cf8f01305cbce
+POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nauthentication_token_tag\r\n{\n    "delivery_address":fuzzstring,\n    "phone_number":fuzzstring,\n    "items":\n    [\n        {\n            "menu_item_id":1,\n            "quantity":1\n        }\n    ],\n    "coupon_id":\n        1\n    }\r\n
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nauthentication_token_tag\r\n
+--------------------------------------------------------------------------------

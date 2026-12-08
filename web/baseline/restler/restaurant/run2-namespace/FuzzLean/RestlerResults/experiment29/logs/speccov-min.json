@@ -1,0 +1,231 @@
+{
+    "033e755988b2c354e9f1969118da400d6229ea6c_1": {
+        "verb": "PUT",
+        "endpoint": "/users/update_role",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"username\":\"fuzzstring\",\n    \"role\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error"
+    },
+    "033e755988b2c354e9f1969118da400d6229ea6c_2": {
+        "verb": "PUT",
+        "endpoint": "/users/update_role",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "PUT /users/update_role HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"username\":\"fuzzstring\",\"role\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error"
+    },
+    "1f00718efd38f2f877cb9af0a099f8171b6cfc91_1": {
+        "verb": "GET",
+        "endpoint": "/referral-code",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /referral-code HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:14 GMT\r\nserver: uvicorn\r\ncontent-length: 19\r\ncontent-type: application/json\r\n\r\n{\"code\":\"0Q392R2F\"}"
+    },
+    "216e0486b2f0574110147646b4eb9bf4db290b1b_1": {
+        "verb": "POST",
+        "endpoint": "/register",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"username\":\"fuzzstring\",\n    \"password\":\"fuzzstring\",\n    \"phone_number\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    }\r\n",
+        "response": "HTTP/1.1 400 Bad Request\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 71\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"You're already logged in. You can not register an account.\"}"
+    },
+    "216e0486b2f0574110147646b4eb9bf4db290b1b_2": {
+        "verb": "POST",
+        "endpoint": "/register",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /register HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"username\":\"fuzzstring\",\"password\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 400 Bad Request\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 71\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"You're already logged in. You can not register an account.\"}"
+    },
+    "3821896416150e0de472b83d906a39907020c31c_1": {
+        "verb": "GET",
+        "endpoint": "/admin/stats/disk",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /admin/stats/disk?parameters=fuzzstring HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 63\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Only Chef is authorized to get current disk stats!\"}"
+    },
+    "3821896416150e0de472b83d906a39907020c31c_2": {
+        "verb": "GET",
+        "endpoint": "/admin/stats/disk",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /admin/stats/disk HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 63\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Only Chef is authorized to get current disk stats!\"}"
+    },
+    "5e913fc323c1f62ba77b7dc916a4bf918a71a1e1_1": {
+        "verb": "PUT",
+        "endpoint": "/profile",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"username\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    ,\n    \"phone_number\":\n        \"fuzzstring\"\n    }\r\n",
+        "response": "HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:15 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error"
+    },
+    "5e913fc323c1f62ba77b7dc916a4bf918a71a1e1_2": {
+        "verb": "PUT",
+        "endpoint": "/profile",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "PUT /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"username\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 500 Internal Server Error\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 21\r\ncontent-type: text/plain; charset=utf-8\r\n\r\nInternal Server Error"
+    },
+    "6d5a5c453a4d686ba77c1104b90ef4cf5fce7628_1": {
+        "verb": "GET",
+        "endpoint": "/orders/status/{order_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 28\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Order not found\"}"
+    },
+    "6d5a5c453a4d686ba77c1104b90ef4cf5fce7628_2": {
+        "verb": "GET",
+        "endpoint": "/orders/status/{order_id}",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "GET /orders/status/1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 28\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Order not found\"}"
+    },
+    "73c6bdeead910fccb068e40c45bbc206f5f15b76_1": {
+        "verb": "POST",
+        "endpoint": "/token",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /token HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 422 Unprocessable Entity\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 276\r\ncontent-type: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}"
+    },
+    "73c6bdeead910fccb068e40c45bbc206f5f15b76_2": {
+        "verb": "POST",
+        "endpoint": "/token",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /token HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 422 Unprocessable Entity\r\ndate: Tue, 08 Dec 2026 15:44:16 GMT\r\nserver: uvicorn\r\ncontent-length: 276\r\ncontent-type: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}"
+    },
+    "88d34f7adca311dc6281d007477944b27f2ed0b1_1": {
+        "verb": "POST",
+        "endpoint": "/apply-referral",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /apply-referral HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"referral_code\":\"fuzzstring\"}\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 50\r\ncontent-type: application/json\r\n\r\n{\"message\":\"Invalid referral code\",\"discount\":0.0}"
+    },
+    "9aa428d18f25b3a4fb4d6b9b56bfe10fd61b574c_1": {
+        "verb": "GET",
+        "endpoint": "/healthcheck",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /healthcheck HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 11\r\ncontent-type: application/json\r\nx-powered-by: Python 3.10, FastAPI ^0.103.0\r\n\r\n{\"ok\":true}"
+    },
+    "a39fdf51c2a556fa70a5920e7e349be090cfc326_1": {
+        "verb": "POST",
+        "endpoint": "/orders",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"delivery_address\":\"fuzzstring\",\n    \"phone_number\":\"fuzzstring\",\n    \"items\":\n    [\n        {\n            \"menu_item_id\":1,\n            \"quantity\":1\n        }\n    ],\n    \"coupon_id\":\n        1\n    }\r\n",
+        "response": "HTTP/1.1 404 Not Found\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 29\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Coupon not found\"}"
+    },
+    "a39fdf51c2a556fa70a5920e7e349be090cfc326_2": {
+        "verb": "POST",
+        "endpoint": "/orders",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":4,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+    },
+    "a9234f1b7417bd318b7e83d8023dc53124ea5057_1": {
+        "verb": "GET",
+        "endpoint": "/discount-coupons",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /discount-coupons HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 2\r\ncontent-type: application/json\r\n\r\n[]"
+    },
+    "c35bfc1050594558056c54fd051f0827b7658d39_1": {
+        "verb": "PUT",
+        "endpoint": "/menu",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "PUT /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\n    \"name\":\"fuzzstring\",\n    \"price\":1.23,\n    \"category\":\"fuzzstring\",\n    \"image_url\":\n        \"fuzzstring\"\n    ,\n    \"description\":\n        \"fuzzstring\"\n    }\r\n",
+        "response": "HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Unauthorized\"}"
+    },
+    "c35bfc1050594558056c54fd051f0827b7658d39_2": {
+        "verb": "PUT",
+        "endpoint": "/menu",
+        "valid": 0,
+        "matching_prefix": [],
+        "request": "PUT /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"name\":\"fuzzstring\",\"price\":1.23,\"category\":\"fuzzstring\"}",
+        "response": "HTTP/1.1 403 Forbidden\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: application/json\r\n\r\n{\"detail\":\"Unauthorized\"}"
+    },
+    "e36d0cd7c7c467904c3624237b2ef72ee185e803_1": {
+        "verb": "GET",
+        "endpoint": "/orders",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /orders?skip=1&limit=1 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 2\r\ncontent-type: application/json\r\n\r\n[]"
+    },
+    "e5843c306d4990213f466e1a2f177f3baf15c831_1": {
+        "verb": "GET",
+        "endpoint": "/profile",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /profile HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:18 GMT\r\nserver: uvicorn\r\ncontent-length: 112\r\ncontent-type: application/json\r\n\r\n{\"username\":\"rt_rest_a\",\"phone_number\":\"0900000401\",\"first_name\":\"rt\",\"last_name\":\"rt_rest_a\",\"role\":\"Customer\"}"
+    },
+    "ec3fce5cf6b606a1eb53ce1dd1be0a7d208c0e2d_1": {
+        "verb": "GET",
+        "endpoint": "/menu",
+        "valid": 1,
+        "matching_prefix": [],
+        "request": "GET /menu HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 1984\r\ncontent-type: application/json\r\n\r\n[{\"id\":1,\"name\":\"Pollos Classic Breakfast\",\"price\":2.99,\"category\":\"Pollos Breakfasts\",\"description\":null,\"image_base64\":null},{\"id\":2,\"name\":\"Pollos Chicken Biscuit\",\"price\":3.99,\"category\":\"Pollos Breakfasts\",\"description\":\"Fried chicken filet on a buttered biscuit\",\"image_base64\":null},{\"id\":3,\"name\":\"Pollos Breakfast Sandwich\",\"price\":4.59,\"category\":\"Pollos Breakfasts\",\"description\":\"Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun\",\"image_base64\":null},{\"id\":4,\"name\":\"Pollos Breakfast Tacos\",\"price\":4.99,\"category\":\"Pollos Breakfasts\",\"description\":null,\"image_base64\":null},{\"id\":5,\"name\":\"Basic Hand Held\",\"price\":2.49,\"category\":\"Pollos Burritos\",\"description\":\"Egg & potato\",\"image_base64\":null},{\"id\":6,\"name\":\"Basic Smothered Chile & Cheese on Top\",\"price\":3.39,\"category\":\"Pollos Burritos\",\"description\":\"Egg & potato\",\"image_base64\":null},{\"id\":7,\"name\":\"New Mexico\",\"price\":3.99,\"category\":\"Pollos Burritos\",\"description\":\"Egg, potato, green chile & cheese\",\"image_base64\":null},{\"id\":8,\"name\":\"Albuquerque\",\"price\":4.59,\"category\":\"Pollos Burritos\",\"description\":\"Sausage, egg, potato, red chile & cheese\",\"image_base64\":null},{\"id\":9,\"name\":\"Pollo Adovada\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Potato, red chile & cheese\",\"image_base64\":null},{\"id\":10,\"name\":\"Pollo Picante\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Bean, potato, green chile & cheese\",\"image_base64\":null},{\"id\":11,\"name\":\"Pollo Mexicana\",\"price\":5.49,\"category\":\"Chicken Specialties\",\"description\":\"Potato, green chile & cheese\",\"image_base64\":null},{\"id\":12,\"name\":\"Giuso De Pollo\",\"price\":3.99,\"category\":\"Chicken Specialties\",\"description\":\"Bean, potato, red chile & cheese\",\"image_base64\":null},{\"id\":13,\"name\":\"Ice Cream\",\"price\":2.45,\"category\":\"Desserts\",\"description\":\"Cone\",\"image_base64\":null},{\"id\":14,\"name\":\"Chocoloate Shake\",\"price\":1.65,\"category\":\"Desserts\",\"description\":null,\"image_base64\":null}]"
+    },
+    "332d4c44dd73479016d7b3e9a776729bde0b533e": {
+        "verb": "PUT",
+        "endpoint": "/menu/{item_id}",
+        "valid": 0,
+        "matching_prefix": [
+            {
+                "id": "c35bfc1050594558056c54fd051f0827b7658d39_2",
+                "valid": 0
+            }
+        ]
+    },
+    "39c2d309933bd83c19014c1d34ff4c1ed99075bd": {
+        "verb": "DELETE",
+        "endpoint": "/menu/{item_id}",
+        "valid": 0,
+        "matching_prefix": [
+            {
+                "id": "c35bfc1050594558056c54fd051f0827b7658d39_2",
+                "valid": 0
+            }
+        ]
+    },
+    "51c8f408112b1fa34dadb13a0d11c74c7bcc108d_1__2": {
+        "verb": "GET",
+        "endpoint": "/orders/{order_id}",
+        "valid": 1,
+        "matching_prefix": [
+            {
+                "id": "a39fdf51c2a556fa70a5920e7e349be090cfc326_2",
+                "valid": 1
+            }
+        ],
+        "request": "GET /orders/6 HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nAUTHORIZATION TOKEN\r\n\r\n",
+        "response": "HTTP/1.1 200 OK\r\ndate: Tue, 08 Dec 2026 15:44:19 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":6,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+    },
+    "c39bde6ef909e4871417c7f9afc2137a4e1040e5": {
+        "verb": "PATCH",
+        "endpoint": "/profile",
+        "valid": 0,
+        "matching_prefix": [
+            {
+                "id": "5e913fc323c1f62ba77b7dc916a4bf918a71a1e1_2",
+                "valid": 0
+            }
+        ]
+    }}

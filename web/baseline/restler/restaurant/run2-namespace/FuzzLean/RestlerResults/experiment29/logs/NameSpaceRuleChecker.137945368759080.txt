@@ -1,0 +1,95 @@
+
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+POST /orders HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+Content-Type: application/json
+_OMITTED_AUTH_TOKEN_
+
+{"delivery_address":"fuzzstring","phone_number":"fuzzstring"}
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 201
+POST /orders
+Hijacked values: {}
+
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+GET /orders?skip=1&limit=1 HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+Hijacked values: {}
+
+                    The last request contains trigger_object: profile
+                    The last request rendering is:
+GET /profile HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /profile
+Hijacked values: {}
+
+                    The last request contains trigger_object: menu
+                    The last request rendering is:
+GET /menu HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+GET /menu
+Hijacked values: {}
+
+                    The last request contains trigger_object: orders
+                    The last request rendering is:
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM HTTP/1.1
+Accept: application/json
+Host: localhost:8091
+_OMITTED_AUTH_TOKEN_
+
+
+
+
+Re-rendering start of original sequence
+Re-rendering the last request with the attacker credentials.
+Hijack request rendering
+
+Suspect sequence: 200
+POST /orders
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM
+Hijacked values: {'_orders_post_id': '7'}
+Subsequence rendering up to: 0
+Hijack request rendering
+
+Suspect sequence: 200
+POST /orders
+GET /orders/_READER_DELIM_orders_post_id_READER_DELIM

@@ -1,0 +1,364 @@
+{
+  "0": {},
+  "400": {
+    "95edf5c6-cfea-4633-8707-1ea2de076382": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/register",
+            "query": "",
+            "body": "{\"username\":\"fuzzstring\",\"password\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "Bad Request",
+            "content": "{\"detail\":\"You\\'re already logged in. You can not register an account.\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/register",
+            "query": "",
+            "body": "{\n    \"username\":\"fuzzstring\",\n    \"password\":\"fuzzstring\",\n    \"phone_number\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    }\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 400,
+            "codeDescription": "Bad Request",
+            "content": "{\"detail\":\"You\\'re already logged in. You can not register an account.\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "403": {
+    "7e00858d-6bdf-40d5-bebe-bcbf56ec7faf": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/menu",
+            "query": "",
+            "body": "{\"name\":\"fuzzstring\",\"price\":1.23,\"category\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "Forbidden",
+            "content": "{\"detail\":\"Unauthorized\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "ee4f36b5-5159-4881-8655-796c65682a8f": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/admin/stats/disk",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "Forbidden",
+            "content": "{\"detail\":\"Only Chef is authorized to get current disk stats!\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/admin/stats/disk",
+            "query": "parameters=fuzzstring",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "Forbidden",
+            "content": "{\"detail\":\"Only Chef is authorized to get current disk stats!\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "f4bd4a8b-7981-404b-b6be-864dfed0b23f": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/menu",
+            "query": "",
+            "body": "{\n    \"name\":\"fuzzstring\",\n    \"price\":1.23,\n    \"category\":\"fuzzstring\",\n    \"image_url\":\n        \"fuzzstring\"\n    ,\n    \"description\":\n        \"fuzzstring\"\n    }\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 403,
+            "codeDescription": "Forbidden",
+            "content": "{\"detail\":\"Unauthorized\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "404": {
+    "477ce896-afd3-4663-955a-f40781fcb78b": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/orders",
+            "query": "",
+            "body": "{\n    \"delivery_address\":\"fuzzstring\",\n    \"phone_number\":\"fuzzstring\",\n    \"items\":\n    [\n        {\n            \"menu_item_id\":1,\n            \"quantity\":1\n        }\n    ],\n    \"coupon_id\":\n        1\n    }\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "Not Found",
+            "content": "{\"detail\":\"Coupon not found\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "7b74cf3a-fcc2-4153-a56d-3145d20627c4": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/orders/status/1",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "Not Found",
+            "content": "{\"detail\":\"Order not found\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ],
+    "f3f51698-e5cb-445d-84f8-4639687f66c8": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "GET",
+            "path": "/orders/status/1",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 404,
+            "codeDescription": "Not Found",
+            "content": "{\"detail\":\"Order not found\"}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "422": {
+    "c1545e10-ee9d-4fb6-a275-b82a4e08eda6": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/token",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 422,
+            "codeDescription": "Unprocessable Entity",
+            "content": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      },
+      {
+        "request": {
+          "RequestData": {
+            "method": "POST",
+            "path": "/token",
+            "query": "",
+            "body": ""
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 422,
+            "codeDescription": "Unprocessable Entity",
+            "content": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"username\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"password\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.10/v/missing\"}]}",
+            "isFailure": true,
+            "isBug": false
+          }
+        }
+      }
+    ]
+  },
+  "500": {
+    "02b3a068-7286-4e86-aa28-92de3102db8c": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/users/update_role",
+            "query": "",
+            "body": "{\n    \"username\":\"fuzzstring\",\n    \"role\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "Internal Server Error",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ],
+    "1ff08688-d3da-4aa2-bf61-a9f12b9acd78": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/profile",
+            "query": "",
+            "body": "{\n    \"username\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    ,\n    \"phone_number\":\n        \"fuzzstring\"\n    }\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "Internal Server Error",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ],
+    "42005c1a-d63a-486b-85d7-29d25228b13e": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/profile",
+            "query": "",
+            "body": "{\"username\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "Internal Server Error",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ],
+    "8d8f698f-e311-40c0-853b-387bf91edca2": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/users/update_role",
+            "query": "",
+            "body": "{\"username\":\"fuzzstring\",\"role\":\"fuzzstring\"}"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "Internal Server Error",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ],
+    "b956542c-ae07-4f95-b00b-b807a12415a9": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/users/update_role",
+            "query": "",
+            "body": "{\n    \"username\":\"fuzzstring\",\n    \"role\":\"fuzzstring\"}\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "Internal Server Error",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ],
+    "eaffdc72-87a3-4f40-8475-dc362e24ba25": [
+      {
+        "request": {
+          "RequestData": {
+            "method": "PUT",
+            "path": "/profile",
+            "query": "",
+            "body": "{\n    \"username\":\"fuzzstring\",\n    \"first_name\":\n        \"fuzzstring\"\n    ,\n    \"last_name\":\n        \"fuzzstring\"\n    ,\n    \"phone_number\":\n        \"fuzzstring\"\n    }\r\n"
+          }
+        },
+        "response": {
+          "ResponseData": {
+            "code": 500,
+            "codeDescription": "Internal Server Error",
+            "content": "Internal Server Error",
+            "isFailure": true,
+            "isBug": true
+          }
+        }
+      }
+    ]
+  }
+}

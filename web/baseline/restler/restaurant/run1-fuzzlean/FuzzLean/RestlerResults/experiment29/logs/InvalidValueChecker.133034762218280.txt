@@ -1,0 +1,1762 @@
+Testing request: /users/update_role PUT
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 16, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+Fuzzing request block 18, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+Tested 200 combinations for request /users/update_role PUT, combination 1
+Testing request: /users/update_role PUT
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 16, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+Fuzzing request block 19, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+
+Suspect sequence: 500
+PUT /users/update_role
+Tested 200 combinations for request /users/update_role PUT, combination 2
+Testing request: /referral-code GET
+Testing request: /register POST
+Found 5 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Fuzzing request block 16, type: restler_fuzzable_string
+Fuzzing request block 18, type: restler_fuzzable_string
+Fuzzing request block 20, type: restler_fuzzable_string
+Fuzzing request block 22, type: restler_fuzzable_string
+Tested 500 combinations for request /register POST, combination 1
+Testing request: /register POST
+Found 3 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Fuzzing request block 17, type: restler_fuzzable_string
+Fuzzing request block 20, type: restler_fuzzable_string
+Tested 300 combinations for request /register POST, combination 2
+Testing request: /admin/stats/disk GET
+Found 1 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 10, type: restler_fuzzable_string
+Tested 100 combinations for request /admin/stats/disk GET, combination 1
+Testing request: /admin/stats/disk GET
+Testing request: /profile PUT
+Found 4 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+Fuzzing request block 16, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+Fuzzing request block 18, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+Fuzzing request block 20, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+Tested 400 combinations for request /profile PUT, combination 1
+Testing request: /profile PUT
+Found 1 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+
+Suspect sequence: 500
+PUT /profile
+Tested 100 combinations for request /profile PUT, combination 2
+Testing request: /orders/status/1 GET
+Found 1 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 7, type: restler_fuzzable_int
+
+Suspect sequence: 500
+GET /orders/status/1
+Tested 100 combinations for request /orders/status/1 GET, combination 1
+Testing request: /orders/status/1 GET
+Testing request: /token POST
+Testing request: /token POST
+Testing request: /apply-referral POST
+Found 1 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Tested 100 combinations for request /apply-referral POST, combination 1
+Testing request: /healthcheck GET
+Testing request: /orders POST
+Found 5 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Fuzzing request block 16, type: restler_fuzzable_string
+Fuzzing request block 18, type: restler_fuzzable_int
+Fuzzing request block 20, type: restler_fuzzable_int
+Fuzzing request block 22, type: restler_fuzzable_int
+
+Suspect sequence: 500
+POST /orders
+Tested 500 combinations for request /orders POST, combination 1
+Testing request: /orders POST
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Fuzzing request block 17, type: restler_fuzzable_string
+Tested 200 combinations for request /orders POST, combination 2
+Testing request: /discount-coupons GET
+Testing request: /menu PUT
+Found 5 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Fuzzing request block 16, type: restler_fuzzable_number
+Fuzzing request block 18, type: restler_fuzzable_string
+Fuzzing request block 20, type: restler_fuzzable_string
+Fuzzing request block 22, type: restler_fuzzable_string
+Tested 500 combinations for request /menu PUT, combination 1
+Testing request: /menu PUT
+Found 3 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 14, type: restler_fuzzable_string
+Fuzzing request block 17, type: restler_fuzzable_number
+Fuzzing request block 20, type: restler_fuzzable_string
+Tested 300 combinations for request /menu PUT, combination 2
+Testing request: /orders GET
+Found 2 fuzzable blocks.
+Budget: 100 values per parameter.
+Fuzzing request block 6, type: restler_fuzzable_int
+
+Suspect sequence: 500
+GET /orders
+Fuzzing request block 9, type: restler_fuzzable_int
+
+Suspect sequence: 500
+GET /orders
+Tested 200 combinations for request /orders GET, combination 1
+Testing request: /profile GET
+Testing request: /menu GET
+Testing request: /orders/_READER_DELIM_orders_post_id_READER_DELIM GET

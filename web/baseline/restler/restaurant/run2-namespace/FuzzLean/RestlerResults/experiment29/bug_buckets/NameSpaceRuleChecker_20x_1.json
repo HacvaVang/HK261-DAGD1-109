@@ -1,0 +1,16 @@
+{
+    "status_code": "201",
+    "checker_name": "NameSpaceRuleChecker",
+    "reproducible": false,
+    "verb": "POST",
+    "endpoint": "/orders",
+    "status_text": "Created",
+    "request_sequence": [
+        {
+            "producer_timing_delay": 0,
+            "max_async_wait_time": 0,
+            "replay_request": "POST /orders HTTP/1.1\r\nAccept: application/json\r\nHost: localhost:8091\r\nContent-Type: application/json\r\nAUTHORIZATION TOKEN\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\"}",
+            "response": "HTTP/1.1 201 Created\r\ndate: Tue, 08 Dec 2026 15:44:17 GMT\r\nserver: uvicorn\r\ncontent-length: 128\r\ncontent-type: application/json\r\n\r\n{\"delivery_address\":\"fuzzstring\",\"phone_number\":\"fuzzstring\",\"id\":4,\"user_id\":7,\"items\":[],\"status\":\"Pending\",\"final_price\":0.0}"
+        }
+    ]
+}
