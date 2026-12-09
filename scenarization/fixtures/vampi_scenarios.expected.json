@@ -1,0 +1,1982 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "SCN_001",
+      "finding_id": "F1",
+      "target_operation": {
+        "operation_id": "get_book",
+        "endpoint": "/books/v1/{book_title}",
+        "method": "GET"
+      },
+      "owasp_category": "API1:2023",
+      "vulnerability_type": "BOLA_OBJECT_READ",
+      "template_id": "BOLA_OBJECT_READ",
+      "abstract_sequence": "C^A,R^A,R^B",
+      "actors": {
+        "userA": {
+          "role": "authorized"
+        },
+        "userB": {
+          "role": "tester"
+        }
+      },
+      "variables": {
+        "actor.userA.token": {
+          "kind": "extracted",
+          "source": "$s1.response.body.auth_token",
+          "produced_by": "s1"
+        },
+        "gen.username": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "actor.userA.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userB.token": {
+          "kind": "extracted",
+          "source": "$s2.response.body.auth_token",
+          "produced_by": "s2"
+        },
+        "actor.userB.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userB.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "gen.book_title": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.secret": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "book.book_title": {
+          "kind": "extracted",
+          "source": "$s3.request.body.book_title",
+          "produced_by": "s3"
+        }
+      },
+      "security_assumptions": [
+        "expected_policy=owner-only (source=inferred): giả thuyết của LLM, chưa xác nhận"
+      ],
+      "pre_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userA.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userB.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "NEQ",
+            "args": [
+              {
+                "ref": "$actor.userA.id"
+              },
+              {
+                "ref": "$actor.userB.id"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "OWNS",
+            "args": [
+              {
+                "ref": "$actor.userA.id"
+              },
+              {
+                "ref": "$var.book.book_title"
+              }
+            ]
+          }
+        ]
+      },
+      "call_sequence": [
+        {
+          "step_id": "s1",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$actor.userA.username",
+              "password": "$actor.userA.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userA.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s1.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userB",
+          "request": {
+            "body": {
+              "username": "$actor.userB.username",
+              "password": "$actor.userB.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userB.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s2.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "purpose": "SETUP",
+          "operation": {
+            "method": "POST",
+            "path": "/books/v1",
+            "operation_id": "add_book"
+          },
+          "actor": "userA",
+          "request": {
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            },
+            "body": {
+              "book_title": "$gen.book_title",
+              "secret": "$gen.secret"
+            }
+          },
+          "depends_on": [
+            "s1"
+          ],
+          "extract": {
+            "book.book_title": "request.body.book_title"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s3.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s4",
+          "purpose": "BASELINE",
+          "operation": {
+            "method": "GET",
+            "path": "/books/v1/{book_title}",
+            "operation_id": "get_book"
+          },
+          "actor": "userA",
+          "request": {
+            "path_params": {
+              "book_title": "$var.book.book_title"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s3"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s4.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s5",
+          "purpose": "SECURITY_TEST",
+          "operation": {
+            "method": "GET",
+            "path": "/books/v1/{book_title}",
+            "operation_id": "get_book"
+          },
+          "actor": "userB",
+          "request": {
+            "path_params": {
+              "book_title": "$var.book.book_title"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userB.token"
+            }
+          },
+          "depends_on": [
+            "s2",
+            "s4"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        }
+      ],
+      "post_condition": {
+        "type": "predicate",
+        "name": "STATUS_IN",
+        "args": [
+          {
+            "ref": "$s5.response.status"
+          },
+          {
+            "value": [
+              401,
+              403,
+              404
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "retest_with_alternative_value": false
+      },
+      "warnings": []
+    },
+    {
+      "scenario_id": "SCN_002",
+      "finding_id": "F2",
+      "target_operation": {
+        "operation_id": "update_password",
+        "endpoint": "/users/v1/{username}/password",
+        "method": "PUT"
+      },
+      "owasp_category": "API1:2023",
+      "vulnerability_type": "BOLA_OBJECT_UPDATE",
+      "template_id": "BOLA_OBJECT_UPDATE",
+      "abstract_sequence": "C^A,R^A,U^B,R^A",
+      "actors": {
+        "userA": {
+          "role": "authorized"
+        },
+        "userB": {
+          "role": "tester"
+        }
+      },
+      "variables": {
+        "actor.userA.token": {
+          "kind": "extracted",
+          "source": "$s1.response.body.auth_token",
+          "produced_by": "s1"
+        },
+        "gen.username": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "actor.userA.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userB.token": {
+          "kind": "extracted",
+          "source": "$s2.response.body.auth_token",
+          "produced_by": "s2"
+        },
+        "actor.userB.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userB.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "gen.email": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "user.username": {
+          "kind": "extracted",
+          "source": "$s3.request.body.username",
+          "produced_by": "s3"
+        }
+      },
+      "security_assumptions": [
+        "expected_policy=deny (source=inferred): giả thuyết của LLM, chưa xác nhận"
+      ],
+      "pre_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userA.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userB.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "NEQ",
+            "args": [
+              {
+                "ref": "$actor.userA.id"
+              },
+              {
+                "ref": "$actor.userB.id"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "OWNS",
+            "args": [
+              {
+                "ref": "$actor.userA.id"
+              },
+              {
+                "ref": "$var.user.username"
+              }
+            ]
+          }
+        ]
+      },
+      "call_sequence": [
+        {
+          "step_id": "s1",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$actor.userA.username",
+              "password": "$actor.userA.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userA.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s1.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userB",
+          "request": {
+            "body": {
+              "username": "$actor.userB.username",
+              "password": "$actor.userB.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userB.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s2.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "purpose": "SETUP",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/register",
+            "operation_id": "register_user"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$gen.username",
+              "password": "$gen.password",
+              "email": "$gen.email"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "user.username": "request.body.username"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s3.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s4",
+          "purpose": "BASELINE",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1/{username}",
+            "operation_id": "get_user"
+          },
+          "actor": "userA",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s3"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s4.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s5",
+          "purpose": "SECURITY_TEST",
+          "operation": {
+            "method": "PUT",
+            "path": "/users/v1/{username}/password",
+            "operation_id": "update_password"
+          },
+          "actor": "userB",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userB.token"
+            },
+            "body": {
+              "password": "$gen.password"
+            }
+          },
+          "depends_on": [
+            "s2",
+            "s4"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        },
+        {
+          "step_id": "s6",
+          "purpose": "VERIFICATION",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1/{username}",
+            "operation_id": "get_user"
+          },
+          "actor": "userA",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s5"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        }
+      ],
+      "post_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "STATUS_IN",
+            "args": [
+              {
+                "ref": "$s5.response.status"
+              },
+              {
+                "value": [
+                  401,
+                  403,
+                  404
+                ]
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "VALUE_UNCHANGED",
+            "args": [
+              {
+                "ref": "$s4.response.body"
+              },
+              {
+                "ref": "$s6.response.body"
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "retest_with_alternative_value": false
+      },
+      "warnings": []
+    },
+    {
+      "scenario_id": "SCN_003",
+      "finding_id": "F3",
+      "target_operation": {
+        "operation_id": "delete_user",
+        "endpoint": "/users/v1/{username}",
+        "method": "DELETE"
+      },
+      "owasp_category": "API1:2023",
+      "vulnerability_type": "BOLA_OBJECT_DELETE",
+      "template_id": "BOLA_OBJECT_DELETE",
+      "abstract_sequence": "C^A,R^A,D^B,R^A",
+      "actors": {
+        "userA": {
+          "role": "authorized"
+        },
+        "userB": {
+          "role": "tester"
+        }
+      },
+      "variables": {
+        "actor.userA.token": {
+          "kind": "extracted",
+          "source": "$s1.response.body.auth_token",
+          "produced_by": "s1"
+        },
+        "gen.username": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "actor.userA.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userB.token": {
+          "kind": "extracted",
+          "source": "$s2.response.body.auth_token",
+          "produced_by": "s2"
+        },
+        "actor.userB.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userB.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "gen.email": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "user.username": {
+          "kind": "extracted",
+          "source": "$s3.request.body.username",
+          "produced_by": "s3"
+        }
+      },
+      "security_assumptions": [
+        "expected_policy=deny (source=inferred): giả thuyết của LLM, chưa xác nhận"
+      ],
+      "pre_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userA.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userB.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "NEQ",
+            "args": [
+              {
+                "ref": "$actor.userA.id"
+              },
+              {
+                "ref": "$actor.userB.id"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "OWNS",
+            "args": [
+              {
+                "ref": "$actor.userA.id"
+              },
+              {
+                "ref": "$var.user.username"
+              }
+            ]
+          }
+        ]
+      },
+      "call_sequence": [
+        {
+          "step_id": "s1",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$actor.userA.username",
+              "password": "$actor.userA.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userA.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s1.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userB",
+          "request": {
+            "body": {
+              "username": "$actor.userB.username",
+              "password": "$actor.userB.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userB.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s2.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "purpose": "SETUP",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/register",
+            "operation_id": "register_user"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$gen.username",
+              "password": "$gen.password",
+              "email": "$gen.email"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "user.username": "request.body.username"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s3.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s4",
+          "purpose": "BASELINE",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1/{username}",
+            "operation_id": "get_user"
+          },
+          "actor": "userA",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s3"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s4.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s5",
+          "purpose": "SECURITY_TEST",
+          "operation": {
+            "method": "DELETE",
+            "path": "/users/v1/{username}",
+            "operation_id": "delete_user"
+          },
+          "actor": "userB",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userB.token"
+            }
+          },
+          "depends_on": [
+            "s2",
+            "s4"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        },
+        {
+          "step_id": "s6",
+          "purpose": "VERIFICATION",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1/{username}",
+            "operation_id": "get_user"
+          },
+          "actor": "userA",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s5"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        }
+      ],
+      "post_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "STATUS_IN",
+            "args": [
+              {
+                "ref": "$s5.response.status"
+              },
+              {
+                "value": [
+                  401,
+                  403,
+                  404
+                ]
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$s6.response.body"
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "retest_with_alternative_value": false
+      },
+      "warnings": []
+    },
+    {
+      "scenario_id": "SCN_004",
+      "finding_id": "F4",
+      "target_operation": {
+        "operation_id": "register_user",
+        "endpoint": "/users/v1/register",
+        "method": "POST"
+      },
+      "owasp_category": "API3:2023",
+      "vulnerability_type": "BOPLA_CREATE_INJECTION",
+      "template_id": "BOPLA_CREATE_INJECTION",
+      "abstract_sequence": "C^{+f},R",
+      "actors": {
+        "admin": {
+          "role": "authorized"
+        },
+        "anon_user": {
+          "role": "tester"
+        }
+      },
+      "variables": {
+        "actor.admin.token": {
+          "kind": "extracted",
+          "source": "$s1.response.body.auth_token",
+          "produced_by": "s1"
+        },
+        "gen.username": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "actor.admin.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.admin.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.anon_user.token": {
+          "kind": "extracted",
+          "source": "$s2.response.body.auth_token",
+          "produced_by": "s2"
+        },
+        "actor.anon_user.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.anon_user.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "gen.email": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "inject.admin": {
+          "kind": "generated",
+          "source": "attacker-chosen value"
+        }
+      },
+      "security_assumptions": [
+        "expected_policy=deny (source=inferred): giả thuyết của LLM, chưa xác nhận"
+      ],
+      "pre_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.admin.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.anon_user.token"
+              }
+            ]
+          }
+        ]
+      },
+      "call_sequence": [
+        {
+          "step_id": "s1",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "admin",
+          "request": {
+            "body": {
+              "username": "$actor.admin.username",
+              "password": "$actor.admin.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.admin.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s1.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "anon_user",
+          "request": {
+            "body": {
+              "username": "$actor.anon_user.username",
+              "password": "$actor.anon_user.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.anon_user.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s2.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "purpose": "SECURITY_TEST",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/register",
+            "operation_id": "register_user"
+          },
+          "actor": "anon_user",
+          "request": {
+            "body": {
+              "username": "$gen.username",
+              "password": "$gen.password",
+              "email": "$gen.email",
+              "admin": "$inject.admin"
+            }
+          },
+          "depends_on": [
+            "s2"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        }
+      ],
+      "post_condition": {
+        "type": "predicate",
+        "name": "STATUS_IN",
+        "args": [
+          {
+            "ref": "$s3.response.status"
+          },
+          {
+            "value": [
+              400,
+              403,
+              422
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "retest_with_alternative_value": true
+      },
+      "warnings": [
+        "Không có operation READ khả dụng cho bước verify: bỏ bước, hậu điều kiện chỉ dựa trên status"
+      ]
+    },
+    {
+      "scenario_id": "SCN_005",
+      "finding_id": "F5",
+      "target_operation": {
+        "operation_id": "get_users",
+        "endpoint": "/users/v1",
+        "method": "GET"
+      },
+      "owasp_category": "API3:2023",
+      "vulnerability_type": "BOPLA_PROPERTY_READ",
+      "template_id": "BOPLA_PROPERTY_READ",
+      "abstract_sequence": "Setup,R^H,R^L",
+      "actors": {
+        "admin": {
+          "role": "authorized"
+        },
+        "userA": {
+          "role": "tester"
+        }
+      },
+      "variables": {
+        "actor.admin.token": {
+          "kind": "extracted",
+          "source": "$s1.response.body.auth_token",
+          "produced_by": "s1"
+        },
+        "gen.username": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "actor.admin.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.admin.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.token": {
+          "kind": "extracted",
+          "source": "$s2.response.body.auth_token",
+          "produced_by": "s2"
+        },
+        "actor.userA.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "gen.email": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "user.username": {
+          "kind": "extracted",
+          "source": "$s3.request.body.username",
+          "produced_by": "s3"
+        }
+      },
+      "security_assumptions": [
+        "expected_policy=deny (source=inferred): giả thuyết của LLM, chưa xác nhận"
+      ],
+      "pre_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.admin.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userA.token"
+              }
+            ]
+          }
+        ]
+      },
+      "call_sequence": [
+        {
+          "step_id": "s1",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "admin",
+          "request": {
+            "body": {
+              "username": "$actor.admin.username",
+              "password": "$actor.admin.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.admin.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s1.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$actor.userA.username",
+              "password": "$actor.userA.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userA.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s2.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "purpose": "SETUP",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/register",
+            "operation_id": "register_user"
+          },
+          "actor": "admin",
+          "request": {
+            "body": {
+              "username": "$gen.username",
+              "password": "$gen.password",
+              "email": "$gen.email"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "user.username": "request.body.username"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s3.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s4",
+          "purpose": "BASELINE",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1",
+            "operation_id": "get_users"
+          },
+          "actor": "admin",
+          "request": {},
+          "depends_on": [
+            "s3"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s4.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s5",
+          "purpose": "SECURITY_TEST",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1",
+            "operation_id": "get_users"
+          },
+          "actor": "userA",
+          "request": {},
+          "depends_on": [
+            "s4"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        }
+      ],
+      "post_condition": {
+        "type": "not",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "FIELD_EXISTS",
+            "args": [
+              {
+                "ref": "$s5.response.body"
+              },
+              {
+                "value": "password"
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "retest_with_alternative_value": false
+      },
+      "warnings": []
+    },
+    {
+      "scenario_id": "SCN_006",
+      "finding_id": "F6",
+      "target_operation": {
+        "operation_id": "delete_user",
+        "endpoint": "/users/v1/{username}",
+        "method": "DELETE"
+      },
+      "owasp_category": "API5:2023",
+      "vulnerability_type": "BFLA_FUNCTION_ACCESS",
+      "template_id": "BFLA_FUNCTION_ACCESS",
+      "abstract_sequence": "Setup,F^H,F^L,Verify",
+      "actors": {
+        "admin": {
+          "role": "authorized"
+        },
+        "userA": {
+          "role": "tester"
+        }
+      },
+      "variables": {
+        "actor.admin.token": {
+          "kind": "extracted",
+          "source": "$s1.response.body.auth_token",
+          "produced_by": "s1"
+        },
+        "gen.username": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "actor.admin.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.admin.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.token": {
+          "kind": "extracted",
+          "source": "$s2.response.body.auth_token",
+          "produced_by": "s2"
+        },
+        "actor.userA.username": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "actor.userA.password": {
+          "kind": "preprovisioned",
+          "source": "actor credentials in runtime config"
+        },
+        "gen.email": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "user.username": {
+          "kind": "extracted",
+          "source": "$s3.request.body.username",
+          "produced_by": "s3"
+        },
+        "gen.username.g2": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.password.g2": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "gen.email.g2": {
+          "kind": "generated",
+          "source": "runtime data generator"
+        },
+        "user.username.g2": {
+          "kind": "extracted",
+          "source": "$s5.request.body.username",
+          "produced_by": "s5"
+        }
+      },
+      "security_assumptions": [
+        "expected_policy=admin-only (source=inferred): giả thuyết của LLM, chưa xác nhận"
+      ],
+      "pre_condition": {
+        "type": "and",
+        "args": [
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.admin.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "EXISTS",
+            "args": [
+              {
+                "ref": "$actor.userA.token"
+              }
+            ]
+          },
+          {
+            "type": "predicate",
+            "name": "NEQ",
+            "args": [
+              {
+                "ref": "$actor.admin.role"
+              },
+              {
+                "ref": "$actor.userA.role"
+              }
+            ]
+          }
+        ]
+      },
+      "call_sequence": [
+        {
+          "step_id": "s1",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "admin",
+          "request": {
+            "body": {
+              "username": "$actor.admin.username",
+              "password": "$actor.admin.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.admin.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s1.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "purpose": "AUTHENTICATION",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/login",
+            "operation_id": "login"
+          },
+          "actor": "userA",
+          "request": {
+            "body": {
+              "username": "$actor.userA.username",
+              "password": "$actor.userA.password"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "actor.userA.token": "response.body.auth_token"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s2.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "purpose": "SETUP",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/register",
+            "operation_id": "register_user"
+          },
+          "actor": "admin",
+          "request": {
+            "body": {
+              "username": "$gen.username",
+              "password": "$gen.password",
+              "email": "$gen.email"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "user.username": "request.body.username"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s3.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s4",
+          "purpose": "BASELINE",
+          "operation": {
+            "method": "DELETE",
+            "path": "/users/v1/{username}",
+            "operation_id": "delete_user"
+          },
+          "actor": "admin",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.admin.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s3"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s4.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s5",
+          "purpose": "SETUP",
+          "operation": {
+            "method": "POST",
+            "path": "/users/v1/register",
+            "operation_id": "register_user"
+          },
+          "actor": "admin",
+          "request": {
+            "body": {
+              "username": "$gen.username.g2",
+              "password": "$gen.password.g2",
+              "email": "$gen.email.g2"
+            }
+          },
+          "depends_on": [],
+          "extract": {
+            "user.username.g2": "request.body.username"
+          },
+          "save_response": false,
+          "assertions": [
+            {
+              "type": "predicate",
+              "name": "STATUS_IN",
+              "args": [
+                {
+                  "ref": "$s5.response.status"
+                },
+                {
+                  "value": [
+                    200,
+                    201,
+                    204
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "s6",
+          "purpose": "SECURITY_TEST",
+          "operation": {
+            "method": "DELETE",
+            "path": "/users/v1/{username}",
+            "operation_id": "delete_user"
+          },
+          "actor": "userA",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username.g2"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.userA.token"
+            }
+          },
+          "depends_on": [
+            "s2",
+            "s5"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        },
+        {
+          "step_id": "s7",
+          "purpose": "VERIFICATION",
+          "operation": {
+            "method": "GET",
+            "path": "/users/v1/{username}",
+            "operation_id": "get_user"
+          },
+          "actor": "admin",
+          "request": {
+            "path_params": {
+              "username": "$var.user.username.g2"
+            },
+            "headers": {
+              "Authorization": "Bearer $actor.admin.token"
+            }
+          },
+          "depends_on": [
+            "s1",
+            "s6"
+          ],
+          "extract": {},
+          "save_response": true,
+          "assertions": []
+        }
+      ],
+      "post_condition": {
+        "type": "predicate",
+        "name": "STATUS_IN",
+        "args": [
+          {
+            "ref": "$s6.response.status"
+          },
+          {
+            "value": [
+              401,
+              403
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "retest_with_alternative_value": false
+      },
+      "warnings": []
+    }
+  ],
+  "report": {
+    "skipped": [
+      {
+        "finding": "F7",
+        "reason": "status=dismissed"
+      }
+    ],
+    "unsupported": [
+      {
+        "finding": "F8",
+        "reason": "không có template cho BOLA+CRUD=NONE"
+      }
+    ],
+    "failed": [
+      {
+        "finding": "F9",
+        "reason": "BOPLA cần target_properties"
+      }
+    ]
+  },
+  "stats": {
+    "findings": 9,
+    "generated": 6
+  }
+}

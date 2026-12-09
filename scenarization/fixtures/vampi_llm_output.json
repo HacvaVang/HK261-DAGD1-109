@@ -1,0 +1,24 @@
+{
+ "operations": [
+  {"operation_id":"login","method":"POST","path":"/users/v1/login","crud":"NONE","action":"AUTHENTICATE","auth_required":false,"request_fields":["username","password"],"token_field":"auth_token"},
+  {"operation_id":"register_user","method":"POST","path":"/users/v1/register","crud":"C","resource_type":"user","auth_required":false,
+   "request_fields":["username","password","email"],"resource_identifiers":[{"name":"username","location":"body"}],"state_effect":"create"},
+  {"operation_id":"get_users","method":"GET","path":"/users/v1","crud":"RM","resource_type":"user","auth_required":false,"response_fields":["username","email","password"]},
+  {"operation_id":"get_user","method":"GET","path":"/users/v1/{username}","crud":"R","resource_type":"user","resource_identifiers":[{"name":"username","location":"path"}],"response_fields":["username","email","admin"]},
+  {"operation_id":"update_password","method":"PUT","path":"/users/v1/{username}/password","crud":"U","resource_type":"user","request_fields":["password"],"resource_identifiers":[{"name":"username","location":"path"}],"state_effect":"modify"},
+  {"operation_id":"delete_user","method":"DELETE","path":"/users/v1/{username}","crud":"D","action":"DELETE_USER","resource_type":"user","resource_identifiers":[{"name":"username","location":"path"}],"state_effect":"delete"},
+  {"operation_id":"add_book","method":"POST","path":"/books/v1","crud":"C","resource_type":"book","request_fields":["book_title","secret"],"resource_identifiers":[{"name":"book_title","location":"body"}],"state_effect":"create"},
+  {"operation_id":"get_book","method":"GET","path":"/books/v1/{book_title}","crud":"R","resource_type":"book","resource_identifiers":[{"name":"book_title","location":"path"}],"response_fields":["book_title","secret","user"]}
+ ],
+ "findings": [
+  {"finding_id":"F1","category":"BOLA","operation_id":"get_book","test_kind":"OBJECT_READ","authorized_actor":"userA","test_actor":"userB","expected_policy":"owner-only"},
+  {"finding_id":"F2","category":"BOLA","operation_id":"update_password","authorized_actor":"userA","test_actor":"userB"},
+  {"finding_id":"F3","category":"BOLA","operation_id":"delete_user","authorized_actor":"userA","test_actor":"userB"},
+  {"finding_id":"F4","category":"BOPLA","operation_id":"register_user","test_kind":"CREATE_INJECTION","target_properties":["admin"],"authorized_actor":"admin","test_actor":"anon_user"},
+  {"finding_id":"F5","category":"BOPLA","operation_id":"get_users","target_properties":["password"],"authorized_actor":"admin","test_actor":"userA"},
+  {"finding_id":"F6","category":"BFLA","operation_id":"delete_user","authorized_actor":"admin","test_actor":"userA","expected_policy":"admin-only","policy_source":"inferred"},
+  {"finding_id":"F7","category":"BOLA","operation_id":"get_users","status":"dismissed"},
+  {"finding_id":"F8","category":"BOLA","operation_id":"login"},
+  {"finding_id":"F9","category":"BOPLA","operation_id":"get_user","test_kind":"PROPERTY_READ"}
+ ]
+}
