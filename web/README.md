@@ -19,6 +19,7 @@ Chưa có: gọi LLM, sinh payload, thực thi request lên lab, feedback loop, 
 - Lab bắt buộc: crAPI và vAmPI. Lab thứ ba thay DVGA: Damn Vulnerable RESTaurant (REST, OpenAPI spec chuẩn, ground truth từ mã nguồn).
 
 Spec và Docker image đều được ghim phiên bản để kết quả tái lập được: xem [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+Hướng dẫn chạy từng bước (parser, test, lab, baseline): [`RUNNING.md`](RUNNING.md).
 
 ## Cấu trúc
 
