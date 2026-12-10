@@ -23,7 +23,9 @@ prompt_architecture/
 |   |-- 01_system_prompt.md
 |   |-- 01_system_prompt_revised.md
 |   |-- 03_cot_template.md
-|   `-- 04_output.schema.json
+|   |-- 04_output.schema.json
+|   |-- 04_output.v2.schema.json
+|   `-- 04_output.v3.schema.json
 |-- prompt/
 |   |-- API1_2023/
 |   |-- API2_2023/
@@ -47,7 +49,9 @@ prompt_architecture/
 - `test_prompt.py`: đọc prompt mới nhất trong `assembled/`, đọc dữ liệu trong `openapi_ir/`, gọi Ollama và lưu phản hồi JSON.
 - `layers/01_system_prompt.md` và `01_system_prompt_revised.md`: nội dung system prompt dùng để định nghĩa vai trò, taxonomy và quy tắc phân tích. Script assembly mặc định sử dụng bản `_revised`.
 - `layers/03_cot_template.md`: hướng dẫn quy trình phân tích từng bước.
-- `layers/04_output.schema.json`: JSON Schema bắt buộc cho phản hồi của mô hình.
+- `layers/04_output.schema.json`: schema đầu ra mặc định được `assemble.py` sử dụng.
+- `layers/04_output.v2.schema.json`: schema cho kết quả tổng hợp nhiều endpoint.
+- `layers/04_output.v3.schema.json`: schema cho phản hồi một endpoint trong mỗi lần gọi LLM.
 - `prompt/`: các bộ dữ liệu Few-shot/Eval được tổ chức theo API Security category.
 - `prompt/sample/record.schema.json`: JSON Schema dùng để kiểm tra từng dòng dữ liệu Few-shot/Eval.
 - `prompt/sample/validate_data.py`: kiểm tra dữ liệu Few-shot/Eval, trùng lặp, coverage và rò rỉ dữ liệu giữa hai tập.
@@ -190,17 +194,17 @@ python test_prompt.py
 Script:
 
 1. Chọn file `.md` được cập nhật gần nhất trong `assembled/`.
-2. Đọc tất cả file `.json` và `.yaml` trong `openapi_ir/`.
-3. Gửi prompt tới Ollama model `llama3.1:8b`.
-4. Yêu cầu Ollama tuân theo `layers/04_output.schema.json`.
-5. Lưu kết quả vào `result.json`.
-6. Lưu dữ liệu debug khi `SAVE_DEBUG_FILES = True`.
+2. Đọc IR trong từng file `.json`/`.yaml` (các trường `dependency_stats`, `resource_tree`, `endpoints`; cần PyYAML nếu dùng YAML).
+3. Dùng nội dung prompt mới nhất trong `assembled/` làm system prompt.
+4. Gửi riêng từng endpoint cùng dependency stats và resource tree tới Ollama model `llama3.1:8b`.
+5. Yêu cầu Ollama tuân theo `layers/04_output.v3.schema.json` cho từng endpoint, rồi gộp kết quả theo cấu trúc `layers/04_output.v2.schema.json` vào `result.json`.
+6. Lưu dữ liệu debug riêng cho mỗi endpoint khi `SAVE_DEBUG_FILES = True`.
 
 Các file debug được ghi trong thư mục hiện tại, mặc định gồm:
 
 - `result.json`
-- `debug_prompt.txt`
-- `debug_payload.json`
+- `debug_prompt_<index>.txt`
+- `debug_payload_<index>.json`
 - `debug_stats.json`
 
 Khi chạy từ thư mục `prompt_architecture`, các file kết quả nằm trong thư mục đó. Khi chạy từ thư mục gốc bằng `python prompt_architecture/test_prompt.py`, script vẫn xác định đường dẫn gốc theo vị trí file, nhưng `result.json` và các file debug được ghi theo thư mục làm việc hiện tại.
@@ -212,7 +216,7 @@ Get-Content result.json
 python -m json.tool result.json
 ```
 
-Phản hồi phải theo `04_output.schema.json`, bao gồm:
+Mỗi phản hồi của Ollama theo `04_output.v3.schema.json` có một object `endpoint`. Sau khi gộp, `result.json` theo cấu trúc `04_output.v2.schema.json`, bao gồm:
 
 - `endpoints`: danh sách endpoint được phân tích.
 - `endpoint`: thông tin `endpoint_id`, `path`, `method`, `operation_id` và `summary`.
@@ -253,8 +257,8 @@ Rồi kiểm tra thư mục `assembled/` có file `.md` mới.
 
 - Kiểm tra `OLLAMA_URL` trong `test_prompt.py`.
 - Kiểm tra model đúng tên `llama3.1:8b`.
-- Xem `debug_payload.json` để kiểm tra schema và dữ liệu đầu vào.
-- Xem `debug_prompt.txt` để kiểm tra prompt đã gửi.
+- Xem `debug_payload_<index>.json` để kiểm tra schema và dữ liệu đầu vào.
+- Xem `debug_prompt_<index>.txt` để kiểm tra prompt đã gửi cho endpoint tương ứng.
 
 ## Ghi chú bảo mật
 
@@ -276,5 +280,7 @@ Kết quả của mô hình là giả thuyết bảo mật dựa trên đặc t�
 
 - System prompt: [`layers/01_system_prompt_revised.md`](layers/01_system_prompt_revised.md).
 - Output schema: [`layers/04_output.schema.json`](layers/04_output.schema.json).
+- Schema phản hồi từng endpoint: [`layers/04_output.v3.schema.json`](layers/04_output.v3.schema.json).
+- Schema kết quả đã gộp: [`layers/04_output.v2.schema.json`](layers/04_output.v2.schema.json).
 - Script gửi prompt tới Ollama: [`test_prompt.py`](test_prompt.py).
 - Lịch sử các prompt đã ghép: [`assembled/`](assembled/).

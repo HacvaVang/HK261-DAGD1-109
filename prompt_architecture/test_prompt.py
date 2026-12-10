@@ -1,6 +1,7 @@
+import importlib
 import json
 # from jsonschema import Draft202012Validator
-import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -14,48 +15,27 @@ from pathlib import Path
 # vì vậy đi lên một cấp để tới thư mục gốc của project.
 PROJECT_DIR = Path(__file__).resolve().parent
 
-OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.schema.json"
+OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.v3.schema.json"
 ASSEMBLE_DIR = PROJECT_DIR / "assembled"
 IR_DIR = PROJECT_DIR / "openapi_ir"
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
+MAX_WORKERS = 1
 
 # Bật/tắt việc lưu prompt và phản hồi thô để debug
 SAVE_DEBUG_FILES = True
-
-
-SYSTEM_PROMPT = """
-Bạn là chuyên gia kiểm thử bảo mật API.
-Phân tích dữ liệu OpenAPI để tìm dấu hiệu tiềm ẩn lỗ hổng thuộc các hệ:
-- BOLA
-- BFLA
-- BOPLA
-
-Chỉ dựa trên bằng chứng trong dữ liệu. Nếu chưa đủ thông tin để xác nhận,
-hãy ghi rõ là nguy cơ cần kiểm thử, không khẳng định API có lỗ hổng.
-
-Trả lời bằng tiếng Anh, ưu tiên JSON với các trường:
-summary, findings.
-Mỗi finding gồm:
-vulnerability_type, method, endpoint, evidence, reason,
-test_steps, expected_secure_behavior.
-
-Trong trường reason, hãy giải thích ngắn gọn mối liên hệ giữa evidence
-và nguy cơ bảo mật. Không tự tạo endpoint hoặc bằng chứng.
-""".strip()
-
 
 # ============================================================
 # ĐỌC DỮ LIỆU ĐẦU VÀO
 # ============================================================
 
-def read_openapi(folder: Path) -> list[str]:
-    """Đọc các file .json và .yaml trong folder và các folder con."""
-    contents = []
+def read_openapi(folder: Path) -> list[tuple[Path, dict]]:
+    """Đọc các file IR có dependency_stats, resource_tree và endpoints."""
+    ir_files = []
 
     if not folder.exists():
         print(f"[WARNING] Không tìm thấy folder OpenAPI IR: {folder}")
-        return contents
+        return ir_files
 
     paths = sorted(
         p for p in folder.rglob("*")
@@ -67,12 +47,92 @@ def read_openapi(folder: Path) -> list[str]:
     for path in paths:
         try:
             text = path.read_text(encoding="utf-8-sig")
-            contents.append(f"\n--- FILE: {path} ---\n{text}")
+            if path.suffix.lower() == ".json":
+                ir_data = json.loads(text)
+            else:
+                try:
+                    yaml = importlib.import_module("yaml")
+                except ModuleNotFoundError as error:
+                    raise RuntimeError(
+                        "Cần cài PyYAML để đọc OpenAPI IR dạng YAML."
+                    ) from error
+                try:
+                    ir_data = yaml.safe_load(text)
+                except yaml.YAMLError as error:
+                    raise ValueError(f"YAML không hợp lệ: {error}") from error
+
+            if not isinstance(ir_data, dict):
+                raise ValueError("IR phải là một object.")
+
+            if "data" in ir_data:
+                ir_data = ir_data["data"]
+            if not isinstance(ir_data, dict):
+                raise ValueError("Trường data trong response phải là một object.")
+
+            required_fields = {"dependency_stats", "resource_tree", "endpoints"}
+            missing_fields = required_fields - ir_data.keys()
+            if missing_fields:
+                raise ValueError(
+                    "IR thiếu các trường: " + ", ".join(sorted(missing_fields))
+                )
+            if not isinstance(ir_data["endpoints"], list):
+                raise ValueError("Trường endpoints phải là một danh sách.")
+            if not all(isinstance(endpoint, dict) for endpoint in ir_data["endpoints"]):
+                raise ValueError("Mỗi endpoint phải là một object.")
+
+            ir_files.append((path, ir_data))
             print(f"[READ] {path}")
-        except Exception as error:
+        except (OSError, UnicodeError, json.JSONDecodeError, RuntimeError, ValueError) as error:
             print(f"[SKIP] {path}: {error}")
 
-    return contents
+    return ir_files
+
+
+def build_static_context(source: Path, ir_data: dict) -> str:
+    openapi_ir = {
+        key: value
+        for key, value in ir_data.items()
+        if key not in {"dependency_stats", "resource_tree", "endpoints"}
+    }
+    ir_json = json.dumps(openapi_ir, ensure_ascii=False, indent=2)
+    odg_json = json.dumps(
+        ir_data["dependency_stats"],
+        ensure_ascii=False,
+        indent=2,
+    )
+    resource_tree_json = json.dumps(
+        ir_data["resource_tree"],
+        ensure_ascii=False,
+        indent=2,
+    )
+
+    return f"""
+Phân tích TARGET OPERATION để nhận diện các lỗ hổng tiềm năng thuộc BOLA, BOPLA và BFLA.
+Sử dụng toàn bộ IR, ODG và Resource Tree làm ngữ cảnh hỗ trợ suy luận liên API.
+Chỉ trả về kết quả đánh giá của TARGET OPERATION. Không tạo finding riêng cho các operation khác.
+Nếu không đủ bằng chứng, vẫn phải trả về kết quả đánh giá cho TARGET OPERATION theo output schema.
+
+## Đây là SOURCE FILE được cung cấp.
+{source}
+
+## OpenAPI IR
+{ir_json}
+
+## ODG
+{odg_json}
+
+## Resource Tree
+{resource_tree_json}
+""".strip()
+
+
+def build_user_prompt(static_context: str, target: dict) -> str:
+    return (
+        f"{static_context}\n\n"
+        "Từ thông tin được cung cấp ở trên, nhận diện lỗ hổng cho ENDPOINT sau.\n\n"
+        "## Target Endpoint\n"
+        f"{json.dumps(target, ensure_ascii=False, indent=2)}"
+    )
 
 
 def read_prompt(folder: Path) -> str:
@@ -105,7 +165,7 @@ def read_prompt(folder: Path) -> str:
 # GỌI OLLAMA VÀ HIỂN THỊ DEBUG
 # ============================================================
 
-def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
+def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug_prefix: str, endpoint_id: str) -> tuple[str, dict]:
 
     payload = {
         "model": "llama3.1:8b",
@@ -113,39 +173,39 @@ def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
         "messages": [
             {
                 "role": "system",
-                "content": SYSTEM_PROMPT
+                "content": system_prompt
             },
             {
                 "role": "user",
                 "content": user_prompt
             },
         ],
-        "stream": True,
+        "stream": False,
         
         # Structured Output
         "format": output_schema,
 
         "options": {
-            "temperature": 0,
-            "num_ctx": 40960
+            "temperature": 0.1,
+            "num_ctx": 24576,
+            "num_predict": 2048,
+            "num_thread": 4,
         },
     }
 
     if SAVE_DEBUG_FILES:
-        Path("debug_prompt.txt").write_text(
+        Path(f"debug_prompt_{debug_prefix}.txt").write_text(
             "===== SYSTEM PROMPT =====\n"
-            + SYSTEM_PROMPT
+            + system_prompt
             + "\n\n===== USER PROMPT =====\n"
             + user_prompt,
             encoding="utf-8",
         )
 
-        Path("debug_payload.json").write_text(
+        Path(f"debug_payload_{debug_prefix}.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-
-        print("[DEBUG] Đã lưu prompt và payload.")
 
     request = urllib.request.Request(
         OLLAMA_URL,
@@ -154,83 +214,80 @@ def call_ollama(user_prompt: str, output_schema: dict) -> tuple[str, dict]:
         method="POST",
     )
 
-    print(f"\n[OLLAMA] Model: llama3.1:8b")
-    print(f"[OLLAMA] Endpoint: {OLLAMA_URL}")
-    print("[OLLAMA] Output mode: JSON Schema")
-    print("[OLLAMA] Đang gửi prompt...")
-
-    print("\n========== PHẢN HỒI TỪ LLM (STREAM) ==========\n")
-
-    start_time = time.perf_counter()
-    response_parts = []
-    final_chunk = {}
-
+    print(f"[{endpoint_id}] REQUEST START", flush=True)
     with urllib.request.urlopen(request, timeout=600) as response:
+        print(f"[{endpoint_id}] RESPONSE RECEIVED", flush=True)
+        response_body = response.read().decode("utf-8")
+    print(f"[{endpoint_id}] STREAM COMPLETED", flush=True)
+    result = json.loads(response_body)
 
-        for raw_line in response:
-            if not raw_line.strip():
-                continue
+    if result.get("error"):
+        raise RuntimeError(result["error"])
 
-            chunk = json.loads(
-                raw_line.decode("utf-8")
-            )
-
-            # Kiểm tra lỗi trong streaming response
-            if chunk.get("error"):
-                raise RuntimeError(chunk["error"])
-
-            message = chunk.get("message", {})
-            token_text = message.get("content", "")
-
-            if token_text:
-                print(token_text, end="", flush=True)
-                response_parts.append(token_text)
-
-            if chunk.get("done"):
-                final_chunk = chunk
-                break
-
-    elapsed = time.perf_counter() - start_time
-    answer = "".join(response_parts)
-
-    # Kiểm tra stream đã hoàn thành
-    if not final_chunk:
+    if not result.get("done"):
         raise RuntimeError(
-            "Ollama stream ended without a final chunk."
+            "Ollama response did not complete."
         )
 
+    message = result.get("message", {})
+    answer = message.get("content", "") if isinstance(message, dict) else ""
     if not answer.strip():
         raise RuntimeError(
             "Ollama returned an empty response."
         )
 
-    print("\n\n========== KẾT THÚC PHẢN HỒI ==========")
-    print(f"[DEBUG] Thời gian gọi model: {elapsed:.2f} giây")
-
-    stats = {
-        "done_reason": final_chunk.get("done_reason"),
-        "total_duration_ns": final_chunk.get("total_duration"),
-        "load_duration_ns": final_chunk.get("load_duration"),
-        "prompt_eval_count": final_chunk.get("prompt_eval_count"),
-        "prompt_eval_duration_ns": final_chunk.get(
-            "prompt_eval_duration"
+    metrics = {
+        "prompt_tokens": result.get("prompt_eval_count", 0),
+        "prompt_eval_seconds": result.get("prompt_eval_duration", 0) / 1e9,
+        "output_tokens": result.get("eval_count", 0),
+        "eval_seconds": result.get("eval_duration", 0) / 1e9,
+        "generation_tps": (
+            result.get("eval_count", 0) * 1e9
+            / max(result.get("eval_duration", 0), 1)
         ),
-        "eval_count": final_chunk.get("eval_count"),
-        "eval_duration_ns": final_chunk.get(
-            "eval_duration"
-        ),
-        "elapsed_seconds": round(elapsed, 2),
     }
 
-    print("\n========== THỐNG KÊ ==========")
-    print(json.dumps(stats, ensure_ascii=False, indent=2))
-
-    if stats["done_reason"] == "length":
+    if result.get("done_reason") == "length":
         raise RuntimeError(
             "LLM output reached the generation limit."
         )
 
-    return answer, stats
+    return answer, metrics
+
+
+def process_endpoint(
+    index: int,
+    static_context: str,
+    endpoint: dict,
+    system_prompt: str,
+    output_schema: dict,
+) -> tuple[int, str, dict, str, dict]:
+    endpoint_id = endpoint.get("endpoint_id", f"endpoint_{index}")
+    user_prompt = build_user_prompt(static_context, endpoint)
+    answer, metrics = call_ollama(
+        system_prompt,
+        user_prompt,
+        output_schema,
+        debug_prefix=f"{index:03d}",
+        endpoint_id=endpoint_id,
+    )
+    parsed_answer = json.loads(answer)
+    if (
+        not isinstance(parsed_answer, dict)
+        or not isinstance(parsed_answer.get("endpoint"), dict)
+    ):
+        raise ValueError(
+            f"Phản hồi cho {endpoint_id} phải có một object endpoint."
+        )
+
+    endpoint_result = parsed_answer["endpoint"]
+    if endpoint_result.get("endpoint_id") != endpoint_id:
+        raise ValueError(
+            f"Endpoint trả về không khớp với endpoint đầu vào: {endpoint_id}."
+        )
+
+    print(f"[{endpoint_id}] VALIDATION COMPLETED", flush=True)
+    return index, endpoint_id, endpoint_result, answer, metrics
 
 
 # ============================================================
@@ -250,53 +307,89 @@ def main():
         print("[ERROR] Không tìm thấy hoặc không đọc được file prompt .md.")
         return
     print("\n[STEP 2/4] Đọc dữ liệu OpenAPI IR...")
-    ir_data = read_openapi(IR_DIR)
+    ir_files = read_openapi(IR_DIR)
 
-    if not ir_data:
+    if not ir_files:
         print("[ERROR] Không tìm thấy hoặc không đọc được file .json/.yaml.")
         return
 
-    user_prompt = f"""
-Phân tích dữ liệu từ hai nguồn dưới đây để phát hiện dấu hiệu
-BOLA, BFLA và BOPLA.
+    system_prompt = assemble_data
+    endpoint_count = sum(len(ir_data["endpoints"]) for _, ir_data in ir_files)
 
-## ASSEMBLE
-{assemble_data}
-
-## OPENAPI IR
-{''.join(ir_data)}
-""".strip()
+    if endpoint_count == 0:
+        print("[ERROR] Không tìm thấy endpoint nào trong OpenAPI IR.")
+        return
 
     print("\n========== INPUT SUMMARY ==========")
-    print(f"[INFO] Độ dài system prompt: {len(SYSTEM_PROMPT):,} ký tự")
-    print(f"[INFO] Độ dài user prompt:   {len(user_prompt):,} ký tự")
-    print(f"[INFO] Số file OpenAPI IR:   {len(ir_data)}")
+    print(f"[INFO] Độ dài system prompt: {len(system_prompt):,} ký tự")
+    print(f"[INFO] Số file OpenAPI IR:   {len(ir_files)}")
+    print(f"[INFO] Số endpoint:          {endpoint_count}")
 
-    print("\n[STEP 3/4] Gửi dữ liệu cho Ollama và theo dõi phản hồi...")
+    print("\n[STEP 3/4] Gửi từng endpoint cho Ollama và theo dõi phản hồi...")
     try:
         with open(OUTPUT_SCHEMA_DIR, encoding="utf-8") as f:
             output_schema = json.load(f)
-        
-        answer, stats = call_ollama(user_prompt, output_schema)
+
+        endpoint_jobs = []
+        current_index = 0
+        for source, ir_data in ir_files:
+            static_context = build_static_context(source, ir_data)
+            for endpoint in ir_data["endpoints"]:
+                current_index += 1
+                endpoint_id = endpoint.get("endpoint_id", f"endpoint_{current_index}")
+                print(
+                    f"\n[QUEUE {current_index}/{endpoint_count}] "
+                    f"{endpoint_id} ({source.name})"
+                )
+                endpoint_jobs.append(
+                    (current_index, static_context, endpoint)
+                )
+
+        results_by_index = {}
+        metrics_by_index = {}
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+            futures = {
+                executor.submit(
+                    process_endpoint,
+                    index,
+                    static_context,
+                    endpoint,
+                    system_prompt,
+                    output_schema,
+                ): index
+                for index, static_context, endpoint in endpoint_jobs
+            }
+
+            for future in as_completed(futures):
+                index = futures[future]
+                _, endpoint_id, endpoint_result, _, metrics = future.result()
+                results_by_index[index] = {"endpoint": endpoint_result}
+                metrics_by_index[index] = {"endpoint_id": endpoint_id, **metrics}
+                print(f"\n[DONE {index}/{endpoint_count}] {endpoint_id}")
+                print(json.dumps(metrics, ensure_ascii=False, indent=2))
+
+        endpoint_results = [
+            results_by_index[index] for index in sorted(results_by_index)
+        ]
+        endpoint_metrics = [
+            metrics_by_index[index] for index in sorted(metrics_by_index)
+        ]
 
         print("\n[STEP 4/4] Lưu kết quả...")
-        Path("result.json").write_text(answer, encoding="utf-8")
+        Path("result.json").write_text(
+            json.dumps({"endpoints": endpoint_results}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         print("[SUCCESS] Đã lưu kết quả vào result.json")
 
         if SAVE_DEBUG_FILES:
             Path("debug_stats.json").write_text(
-                json.dumps(stats, ensure_ascii=False, indent=2),
+                json.dumps(endpoint_metrics, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
             print("[DEBUG] Đã lưu thống kê vào debug_stats.json")
 
-        # Kiểm tra phản hồi có phải JSON hợp lệ không.
-        try:
-            parsed = json.loads(answer)
-            print("[VALIDATION] Phản hồi là JSON hợp lệ.")
-            print(f"[VALIDATION] Kiểu dữ liệu JSON: {type(parsed).__name__}")
-        except json.JSONDecodeError as error:
-            print(f"[VALIDATION WARNING] Phản hồi chưa phải JSON hợp lệ: {error}")
+        print("[VALIDATION] Phản hồi JSON của tất cả endpoint hợp lệ.")
 
     except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")

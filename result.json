@@ -1,0 +1,1005 @@
+{
+  "endpoints": [
+    {
+      "endpoint": {
+        "endpoint_id": "GET /createdb",
+        "path": "/createdb",
+        "method": "GET",
+        "operation_id": "api_views.main.populate_db",
+        "summary": "Creates and populates the database with dummy data",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "UNKNOWN",
+          "action": "UNKNOWN",
+          "resource_type": "UNKNOWN",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /",
+        "path": "/",
+        "method": "GET",
+        "operation_id": "api_views.main.basic",
+        "summary": "VAmPI home",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "LIST",
+          "resource_type": "NAMESPACE",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /users/v1",
+        "path": "/users/v1",
+        "method": "GET",
+        "operation_id": "api_views.users.get_all_users",
+        "summary": "Retrieves all users",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1",
+                    "observed_value": "GET",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint GET /users/v1 có thể truy xuất danh sách user mà không cần xác thực.",
+                "missing_information": [],
+                "confidence": "high",
+                "title": "BOLA: Truy xuất danh sách user không cần xác thực",
+                "description": "Endpoint GET /users/v1 có thể truy xuất danh sách user mà không cần xác thực.",
+                "security_hypothesis": "Nếu backend không kiểm soát quyền truy cập danh sách user, có thể xảy ra lỗ hổng BOLA.",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [],
+                  "target_properties": [],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /users/v1/_debug",
+        "path": "/users/v1/_debug",
+        "method": "GET",
+        "operation_id": "api_views.users.debug",
+        "summary": "Retrieves all details for all users",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1/_debug",
+                    "observed_value": "GET",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể truy xuất dữ liệu của nhiều user",
+                "missing_information": [
+                  "Không có thông tin về quyền truy cập của người dùng"
+                ],
+                "confidence": "medium",
+                "title": "Endpoint có thể truy xuất dữ liệu của nhiều user",
+                "description": "Endpoint có thể truy xuất dữ liệu của nhiều user mà không cần xác thực",
+                "security_hypothesis": "Endpoint có thể truy xuất dữ liệu của nhiều user mà không cần xác thực",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "users[].username"
+                  ],
+                  "target_properties": [
+                    "admin",
+                    "email",
+                    "password",
+                    "username"
+                  ],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "collection",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "/users/v1/_debug"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "POST /users/v1/register",
+        "path": "/users/v1/register",
+        "method": "POST",
+        "operation_id": "api_views.users.register_user",
+        "summary": "Register new user",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "request_body.json_schema.properties.username",
+                    "observed_value": "name1",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "request_body.json_schema.properties.password",
+                    "observed_value": "pass1",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "request_body.json_schema.properties.email",
+                    "observed_value": "user@tempmail.com",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể tạo mới user với thông tin do client cung cấp.",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "BOLA: Tạo mới user với thông tin do client cung cấp",
+                "description": "Endpoint có thể tạo mới user với thông tin do client cung cấp.",
+                "security_hypothesis": "Endpoint có thể tạo mới user với thông tin do client cung cấp.",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "username",
+                    "password",
+                    "email"
+                  ],
+                  "target_properties": [
+                    "create_user"
+                  ],
+                  "authorized_actor": "client",
+                  "test_actor": "client",
+                  "expected_policy": "create_user",
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "register_user",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "POST /users/v1/login",
+        "path": "/users/v1/login",
+        "method": "POST",
+        "operation_id": "api_views.users.login_user",
+        "summary": "Login to VAmPI",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BFLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BFLA-1",
+                "evidence": [
+                  {
+                    "source_path": "endpoint.path",
+                    "observed_value": "users/v1/login",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint được thiết kế để xử lý yêu cầu đăng nhập mà không yêu cầu xác thực",
+                "missing_information": [
+                  "Thông tin về quyền truy cập và chính sách bảo mật"
+                ],
+                "confidence": "medium",
+                "title": "Endpoint không yêu cầu xác thực",
+                "description": "Endpoint được thiết kế để xử lý yêu cầu đăng nhập mà không yêu cầu xác thực",
+                "security_hypothesis": "Endpoint có thể được sử dụng để thực hiện hành vi trái phép nếu không có cơ chế kiểm soát quyền truy cập",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [],
+                  "target_properties": [],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "login",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /me",
+        "path": "/me",
+        "method": "GET",
+        "operation_id": "api_views.users.me",
+        "summary": "Retrieves currently logged in user",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "/me",
+                    "observed_value": "GET",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint GET /me có thể truy xuất thông tin của người dùng đang đăng nhập mà không cần xác thực",
+                "missing_information": [],
+                "confidence": "high",
+                "title": "BOLA: Truy xuất thông tin người dùng không cần xác thực",
+                "description": "Endpoint GET /me có thể truy xuất thông tin của người dùng đang đăng nhập mà không cần xác thực",
+                "security_hypothesis": "Endpoint GET /me có thể truy xuất thông tin của người dùng đang đăng nhập mà không cần xác thực",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [],
+                  "target_properties": [],
+                  "authorized_actor": "admin",
+                  "test_actor": "admin",
+                  "expected_policy": "READ",
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BFLA-1",
+                "evidence": [
+                  {
+                    "source_path": "/me",
+                    "observed_value": "GET",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint GET /me có thể truy xuất thông tin của người dùng đang đăng nhập mà không cần xác thực",
+                "missing_information": [],
+                "confidence": "high",
+                "title": "BFLA: Truy xuất thông tin người dùng không cần xác thực",
+                "description": "Endpoint GET /me có thể truy xuất thông tin của người dùng đang đăng nhập mà không cần xác thực",
+                "security_hypothesis": "Endpoint GET /me có thể truy xuất thông tin của người dùng đang đăng nhập mà không cần xác thực",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [],
+                  "target_properties": [],
+                  "authorized_actor": "admin",
+                  "test_actor": "admin",
+                  "expected_policy": "READ",
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "GET",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "GET",
+        "operation_id": "api_views.users.get_by_username",
+        "summary": "Retrieves user by username",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "path_params[0].name",
+                    "observed_value": "username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint nhận object identifier từ client",
+                "missing_information": [
+                  "Không có thông tin về quyền sở hữu đối tượng"
+                ],
+                "confidence": "medium",
+                "title": "Endpoint có thể truy xuất đối tượng dựa trên ID",
+                "description": "Endpoint có thể truy xuất đối tượng dựa trên ID, nhưng không có thông tin về quyền sở hữu đối tượng",
+                "security_hypothesis": "Endpoint có thể truy xuất đối tượng dựa trên ID, nhưng không có thông tin về quyền sở hữu đối tượng",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "email"
+                  ],
+                  "authorized_actor": "client",
+                  "test_actor": "client",
+                  "expected_policy": "read",
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "DELETE /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "DELETE",
+        "operation_id": "api_views.users.delete_user",
+        "summary": "Deletes user by username (Only Admins)",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1/{username}",
+                    "observed_value": "username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể truy xuất user dựa trên username",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể truy xuất user dựa trên username",
+                "description": "Endpoint có thể truy xuất user dựa trên username",
+                "security_hypothesis": "Endpoint có thể truy xuất user dựa trên username",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [],
+                  "authorized_actor": "admin",
+                  "test_actor": "user",
+                  "expected_policy": "delete_user",
+                  "policy_source": "inferred",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete_user",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "/users/v1/{username}"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "PUT /users/v1/{username}/email",
+        "path": "/users/v1/{username}/email",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_email",
+        "summary": "Update users email",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "path_params[].name",
+                    "observed_value": "username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "description": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "security_hypothesis": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "email"
+                  ],
+                  "authorized_actor": "admin",
+                  "test_actor": "user",
+                  "expected_policy": "READ",
+                  "policy_source": "documented",
+                  "policy_evidence": [
+                    {
+                      "source_path": "path_params[].name",
+                      "observed_value": "username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOPLA-1",
+                "evidence": [
+                  {
+                    "source_path": "request_body.json_schema.properties.email",
+                    "observed_value": "mail3@mail.com",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể cập nhật thông tin người dùng dựa trên email",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể cập nhật thông tin người dùng dựa trên email",
+                "description": "Endpoint có thể cập nhật thông tin người dùng dựa trên email",
+                "security_hypothesis": "Endpoint có thể cập nhật thông tin người dùng dựa trên email",
+                "testing_context": {
+                  "test_kind": "PROPERTY_WRITE",
+                  "target_identifiers": [
+                    "email"
+                  ],
+                  "target_properties": [
+                    "email"
+                  ],
+                  "authorized_actor": "admin",
+                  "test_actor": "user",
+                  "expected_policy": "WRITE",
+                  "policy_source": "documented",
+                  "policy_evidence": [
+                    {
+                      "source_path": "request_body.json_schema.properties.email",
+                      "observed_value": "mail3@mail.com",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[].name"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": [
+            {
+              "source_path": "path_params[].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "PUT /users/v1/{username}/password",
+        "path": "/users/v1/{username}/password",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_password",
+        "summary": "Update users password",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "path_params[].name",
+                    "observed_value": "username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể truy xuất thông tin người dùng",
+                "description": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "security_hypothesis": "Endpoint có thể truy xuất thông tin người dùng dựa trên username",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BFLA-1",
+                "evidence": [
+                  {
+                    "source_path": "request_body.json_schema.properties.password",
+                    "observed_value": "password",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể cập nhật thông tin người dùng dựa trên password",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể cập nhật thông tin người dùng",
+                "description": "Endpoint có thể cập nhật thông tin người dùng dựa trên password",
+                "security_hypothesis": "Endpoint có thể cập nhật thông tin người dùng dựa trên password",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "password"
+                  ],
+                  "target_properties": [],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOPLA-1",
+                "evidence": [
+                  {
+                    "source_path": "request_body.json_schema.properties.password",
+                    "observed_value": "password",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể cập nhật thông tin người dùng dựa trên password",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể cập nhật thông tin người dùng",
+                "description": "Endpoint có thể cập nhật thông tin người dùng dựa trên password",
+                "security_hypothesis": "Endpoint có thể cập nhật thông tin người dùng dựa trên password",
+                "testing_context": {
+                  "test_kind": "PROPERTY_WRITE",
+                  "target_identifiers": [
+                    "password"
+                  ],
+                  "target_properties": [],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[].name"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /books/v1",
+        "path": "/books/v1",
+        "method": "GET",
+        "operation_id": "api_views.books.get_all_books",
+        "summary": "Retrieves all books",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "resource_tree.root.children[1].children[0].operations[0].endpoint_id",
+                    "observed_value": "GET /books/v1",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint GET /books/v1 không yêu cầu xác thực, có thể cho phép truy cập trái phép đối với tài nguyên book.",
+                "missing_information": [
+                  "Không có thông tin về quyền sở hữu hoặc kiểm soát đối với tài nguyên book."
+                ],
+                "confidence": "medium",
+                "title": "BOLA: Truy cập trái phép đối với tài nguyên book",
+                "description": "Endpoint GET /books/v1 không yêu cầu xác thực, có thể cho phép truy cập trái phép đối với tài nguyên book.",
+                "security_hypothesis": "Nếu backend không kiểm soát quyền truy cập đối với tài nguyên book, thì có thể xảy ra lỗ hổng BOLA.",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "book_title"
+                  ],
+                  "target_properties": [
+                    "book_title",
+                    "user"
+                  ],
+                  "authorized_actor": "client",
+                  "test_actor": "client",
+                  "expected_policy": "read",
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "collection",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "resource_tree.root.children[1].children[0].operations[0].endpoint_id"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "resource_tree.root.children[1].children[0].operations[0].endpoint_id",
+              "observed_value": "GET /books/v1",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "POST /books/v1",
+        "path": "/books/v1",
+        "method": "POST",
+        "operation_id": "api_views.books.add_new_book",
+        "summary": "Add new book",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "request_body.json_schema.properties.book_title",
+                    "observed_value": "book99",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "request_body.json_schema.properties.secret",
+                    "observed_value": "pass1secret",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint POST /books/v1 có thể truy xuất dữ liệu từ client mà không có kiểm soát quyền truy cập đối với dữ liệu đó.",
+                "missing_information": [],
+                "confidence": "medium",
+                "title": "Endpoint có thể truy xuất dữ liệu từ client mà không có kiểm soát quyền truy cập đối với dữ liệu đó.",
+                "description": "Endpoint POST /books/v1 có thể truy xuất dữ liệu từ client mà không có kiểm soát quyền truy cập đối với dữ liệu đó.",
+                "security_hypothesis": "Endpoint POST /books/v1 có thể truy xuất dữ liệu từ client mà không có kiểm soát quyền truy cập đối với dữ liệu đó.",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "book_title",
+                    "secret"
+                  ],
+                  "target_properties": [
+                    "book_title",
+                    "secret"
+                  ],
+                  "authorized_actor": "client",
+                  "test_actor": "client",
+                  "expected_policy": "read",
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "add",
+          "resource_type": "book",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /books/v1/{book_title}",
+        "path": "/books/v1/{book_title}",
+        "method": "GET",
+        "operation_id": "api_views.books.get_by_title",
+        "summary": "Retrieves book by title along with secret",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "path_params[0].name",
+                    "observed_value": "book_title",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "Endpoint có thể truy xuất book_title từ client mà không có thông tin về quyền truy cập đối với book_title.",
+                "missing_information": [],
+                "confidence": "low",
+                "title": "Endpoint có thể truy xuất book_title từ client mà không có thông tin về quyền truy cập đối với book_title.",
+                "description": "Endpoint có thể truy xuất book_title từ client mà không có thông tin về quyền truy cập đối với book_title.",
+                "security_hypothesis": "Endpoint có thể truy xuất book_title từ client mà không có thông tin về quyền truy cập đối với book_title.",
+                "testing_context": {
+                  "test_kind": "OBJECT_ACCESS",
+                  "target_identifiers": [
+                    "book_title"
+                  ],
+                  "target_properties": [],
+                  "authorized_actor": null,
+                  "test_actor": null,
+                  "expected_policy": null,
+                  "policy_source": "unknown",
+                  "policy_evidence": []
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "RESOURCE_CREATED",
+          "evidence": []
+        }
+      }
+    }
+  ]
+}

@@ -58,9 +58,9 @@ ALL_CATEGORIES = [
 ]
 
 LAYER_FILES = {
-    "system_prompt": LAYERS_DIR / "01_system_prompt_revised.md",
+    "system_prompt": LAYERS_DIR / "01_system_prompt.md",
     "cot_template": LAYERS_DIR / "03_cot_template.md",
-    "output_schema": LAYERS_DIR / "04_output.schema.json",
+    # "output_schema": LAYERS_DIR / "04_output.schema.json",
 }
 
 
@@ -162,8 +162,8 @@ def load_cot_template() -> str:
     return read_text_file(LAYER_FILES["cot_template"])
 
 
-def load_output_schema() -> str:
-    return read_text_file(LAYER_FILES["output_schema"])
+# def load_output_schema() -> str:
+#     return read_text_file(LAYER_FILES["output_schema"])
 
 
 # ============================================================
@@ -214,12 +214,12 @@ def assemble_prompt(args: argparse.Namespace) -> str:
         )
 
     # Layer 4: Output Schema
-    if args.output_schema:
-        content = load_output_schema()
-        sections.append(
-            "# LAYER 4 — OUTPUT SCHEMA (JSON, BẮT BUỘC TUÂN THEO)\n\n"
-            f"```json\n{content}\n```"
-        )
+    # if args.output_schema:
+    #     content = load_output_schema()
+    #     sections.append(
+    #         "# LAYER 4 — OUTPUT SCHEMA (JSON, BẮT BUỘC TUÂN THEO)\n\n"
+    #         f"```json\n{content}\n```"
+    #     )
 
     if not sections:
         raise ValueError(
@@ -236,7 +236,7 @@ def assemble_prompt(args: argparse.Namespace) -> str:
             ("system_prompt", args.system_prompt),
             ("few_shot", args.few_shot),
             ("cot_template", args.cot_template),
-            ("output_schema", args.output_schema),
+            # ("output_schema", args.output_schema),
         ]
         if enabled
     ]

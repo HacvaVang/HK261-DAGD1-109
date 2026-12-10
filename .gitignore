@@ -66,4 +66,8 @@ prompt_architecture/assembled/*
 debug_prompt.txt
 debug_stats.json
 output.description
-result.json
+
+
+debug_payload.json
+debug_payload*.json
+debug_prompt*.txt
