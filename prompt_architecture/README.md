@@ -8,7 +8,7 @@ Luồng sử dụng chính:
 layers/ + prompt/ --> assemble.py --> assembled/*.md
                                         |
                                         v
-openapi_ir/*.json --> test_prompt.py --> Ollama --> result.json
+openapi_ir/*.json --> test_prompt.py --> Ollama --> output/result_<timestamp>.json
 ```
 
 ## Cấu trúc thư mục
@@ -197,26 +197,28 @@ Script:
 2. Đọc IR trong từng file `.json`/`.yaml` (các trường `dependency_stats`, `resource_tree`, `endpoints`; cần PyYAML nếu dùng YAML).
 3. Dùng nội dung prompt mới nhất trong `assembled/` làm system prompt.
 4. Gửi riêng từng endpoint cùng dependency stats và resource tree tới Ollama model `llama3.1:8b`.
-5. Yêu cầu Ollama tuân theo `layers/04_output.v3.schema.json` cho từng endpoint, rồi gộp kết quả theo cấu trúc `layers/04_output.v2.schema.json` vào `result.json`.
+5. Yêu cầu Ollama tuân theo `layers/04_output.v3.schema.json` cho từng endpoint, rồi gộp kết quả theo cấu trúc `layers/04_output.v2.schema.json` vào `output/result_<timestamp>.json`.
 6. Lưu dữ liệu debug riêng cho mỗi endpoint khi `SAVE_DEBUG_FILES = True`.
 
-Các file debug được ghi trong thư mục hiện tại, mặc định gồm:
+Các file kết quả được ghi trong `output/`:
 
-- `result.json`
+- `result_<timestamp>.json`
+- `debug_stat_<timestamp>.json`
+
+Hai file này dùng chung timestamp theo định dạng `YYYYMMDD_HHMMSS`. Các file debug được ghi trong thư mục làm việc hiện tại khi `SAVE_DEBUG_FILES = True`, mặc định gồm:
+
 - `debug_prompt_<index>.txt`
 - `debug_payload_<index>.json`
-- `debug_stats.json`
-
-Khi chạy từ thư mục `prompt_architecture`, các file kết quả nằm trong thư mục đó. Khi chạy từ thư mục gốc bằng `python prompt_architecture/test_prompt.py`, script vẫn xác định đường dẫn gốc theo vị trí file, nhưng `result.json` và các file debug được ghi theo thư mục làm việc hiện tại.
 
 ## 6. Kiểm tra kết quả
 
 ```powershell
-Get-Content result.json
-python -m json.tool result.json
+$result = Get-ChildItem output\result_*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+Get-Content $result.FullName
+python -m json.tool $result.FullName
 ```
 
-Mỗi phản hồi của Ollama theo `04_output.v3.schema.json` có một object `endpoint`. Sau khi gộp, `result.json` theo cấu trúc `04_output.v2.schema.json`, bao gồm:
+Mỗi phản hồi của Ollama theo `04_output.v3.schema.json` có một object `endpoint`. Sau khi gộp, `output/result_<timestamp>.json` theo cấu trúc `04_output.v2.schema.json`, bao gồm:
 
 - `endpoints`: danh sách endpoint được phân tích.
 - `endpoint`: thông tin `endpoint_id`, `path`, `method`, `operation_id` và `summary`.
@@ -273,7 +275,7 @@ Kết quả của mô hình là giả thuyết bảo mật dựa trên đặc t�
 | 02/12 | System prompt | Bổ sung bản system prompt sửa đổi theo OWASP API Security Top 10 (2023), làm rõ cách đánh giá BOLA, BFLA và BOPLA. |
 | 02/12 | Output schema và chạy prompt | Cập nhật JSON Schema đầu ra và `test_prompt.py` để hỗ trợ quy trình phân tích, kiểm tra và lưu phản hồi từ Ollama. |
 | 02/12 | Tài liệu sử dụng | Bổ sung README này, mô tả cấu trúc thư mục, yêu cầu cài đặt, cách ghép prompt, validation dữ liệu và chạy phân tích. |
-| 06/12 | Đánh giá độ bao và chất lượng đầu ra, sử dụng kết quả trung gian sinh ra từ vAmPI | Độ bao endpoint đạt **1/14**. Trong [`result.json`](../result.json), một số nhận định thiếu căn cứ rõ trong evidence, gồm mô tả thao tác đặc quyền và cập nhật thuộc tính ở endpoint `GET`; đây là dấu hiệu hallucination cần kiểm tra và cải thiện prompt/schema. |
+| 06/12 | Đánh giá độ bao và chất lượng đầu ra, sử dụng kết quả trung gian sinh ra từ vAmPI | Độ bao endpoint đạt **1/14**. Trong [`result.json`](output/result.json), một số nhận định thiếu căn cứ rõ trong evidence, gồm mô tả thao tác đặc quyền và cập nhật thuộc tính ở endpoint `GET`; đây là dấu hiệu hallucination cần kiểm tra và cải thiện prompt/schema. |
 | Đang thực hiện, chưa commit | Cấu trúc phản hồi | Điều chỉnh schema để đặt `security_assessment` bên trong từng endpoint và tinh giản các trường bắt buộc của finding; đồng thời cập nhật kiểm thử prompt/dữ liệu debug liên quan. |
 
 ### Tài liệu và thành phần liên quan
