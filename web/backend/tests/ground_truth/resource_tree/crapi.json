@@ -1,0 +1,404 @@
+{
+ "app": "crAPI",
+ "spec": "specs/crapi-openapi-spec.json",
+ "blind": false,
+ "convention": {
+  "actions": "list: GET trả nhiều thể hiện của tài nguyên; read: GET trả một thể hiện (theo id hoặc tài nguyên của chính người gọi như /me, /profile); create: tạo thể hiện mới (kể cả đăng ký tài khoản = tạo user); update: sửa thể hiện đã có; delete: xóa; action: thao tác khác (đăng nhập, OTP, kiểm tra, áp mã, healthcheck...).",
+  "resource": "Danh từ số ít, chữ thường, các từ nối bằng '_'. null = không gắn với tài nguyên cụ thể (luồng xác thực, healthcheck): không chấm tên tài nguyên.",
+  "ambiguous": "Khi đặc tả cho phép nhiều cách hiểu hợp lý, ghi mọi nhãn chấp nhận được; đúng nếu đầu ra nằm trong danh sách.",
+  "protocol": "Viết chỉ từ đặc tả (path, method, summary) và tài liệu của ứng dụng, KHÔNG nhìn đầu ra của resource_tree."
+ },
+ "operations": [
+  {
+   "endpoint": "POST /identity/api/auth/signup",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /identity/api/auth/login",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/auth/forget-password",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/auth/v3/check-otp",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/auth/v2/check-otp",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/auth/v4.0/user/login-with-token",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/auth/v2.7/user/login-with-token",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/v2/user/reset-password",
+   "accepted_actions": [
+    "update",
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /identity/api/v2/user/change-email",
+   "accepted_actions": [
+    "update",
+    "action"
+   ],
+   "accepted_resources": [
+    "user",
+    "email"
+   ]
+  },
+  {
+   "endpoint": "POST /identity/api/v2/user/verify-email-token",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /identity/api/v2/user/dashboard",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "user",
+    "dashboard"
+   ]
+  },
+  {
+   "endpoint": "POST /identity/api/v2/user/pictures",
+   "accepted_actions": [
+    "update",
+    "create"
+   ],
+   "accepted_resources": [
+    "picture",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /identity/api/v2/user/videos",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "video"
+   ]
+  },
+  {
+   "endpoint": "GET /identity/api/v2/user/videos/{video_id}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "video"
+   ]
+  },
+  {
+   "endpoint": "PUT /identity/api/v2/user/videos/{video_id}",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "video"
+   ]
+  },
+  {
+   "endpoint": "DELETE /identity/api/v2/user/videos/{video_id}",
+   "accepted_actions": [
+    "delete"
+   ],
+   "accepted_resources": [
+    "video"
+   ]
+  },
+  {
+   "endpoint": "GET /identity/api/v2/user/videos/convert_video",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": [
+    "video"
+   ]
+  },
+  {
+   "endpoint": "DELETE /identity/api/v2/admin/videos/{video_id}",
+   "accepted_actions": [
+    "delete"
+   ],
+   "accepted_resources": [
+    "video"
+   ]
+  },
+  {
+   "endpoint": "GET /identity/api/v2/vehicle/vehicles",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "vehicle"
+   ]
+  },
+  {
+   "endpoint": "POST /identity/api/v2/vehicle/add_vehicle",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "vehicle"
+   ]
+  },
+  {
+   "endpoint": "GET /identity/api/v2/vehicle/{vehicleId}/location",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "location",
+    "vehicle"
+   ]
+  },
+  {
+   "endpoint": "POST /identity/api/v2/vehicle/resend_email",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /community/api/v2/community/posts/{postId}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "post"
+   ]
+  },
+  {
+   "endpoint": "POST /community/api/v2/community/posts",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "post"
+   ]
+  },
+  {
+   "endpoint": "POST /community/api/v2/community/posts/{postId}/comment",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "comment"
+   ]
+  },
+  {
+   "endpoint": "GET /community/api/v2/community/posts/recent",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "post"
+   ]
+  },
+  {
+   "endpoint": "POST /community/api/v2/coupon/new-coupon",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "coupon"
+   ]
+  },
+  {
+   "endpoint": "POST /community/api/v2/coupon/validate-coupon",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": [
+    "coupon"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/shop/products",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "product"
+   ]
+  },
+  {
+   "endpoint": "POST /workshop/api/shop/products",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "product"
+   ]
+  },
+  {
+   "endpoint": "POST /workshop/api/shop/orders",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "PUT /workshop/api/shop/orders/{order_id}",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/shop/orders/{order_id}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/shop/orders/all",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "POST /workshop/api/shop/orders/return_order",
+   "accepted_actions": [
+    "action",
+    "update"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "POST /workshop/api/shop/apply_coupon",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": [
+    "coupon"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/shop/return_qr_code",
+   "accepted_actions": [
+    "read",
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /workshop/api/management/users/all",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/mechanic/",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "mechanic"
+   ]
+  },
+  {
+   "endpoint": "POST /workshop/api/merchant/contact_mechanic",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": [
+    "mechanic",
+    "merchant"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/mechanic/receive_report",
+   "accepted_actions": [
+    "create",
+    "action"
+   ],
+   "accepted_resources": [
+    "report",
+    "service_report"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/mechanic/mechanic_report",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "report",
+    "service_report",
+    "mechanic_report"
+   ]
+  },
+  {
+   "endpoint": "GET /workshop/api/mechanic/service_requests",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "service_request",
+    "request"
+   ]
+  },
+  {
+   "endpoint": "POST /workshop/api/mechanic/signup",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "mechanic"
+   ]
+  }
+ ]
+}

@@ -158,9 +158,10 @@ pet  [collection pet]  POST:create*, PUT:update*
 ```bash
 docker compose exec -w /app/backend api python -m pytest tests -v
 docker compose exec -w /app/backend api python tests/evaluate_dependencies.py      # thêm -v để in hết cạnh thừa
+docker compose exec -w /app/backend api python tests/evaluate_resource_tree.py
 ```
 
-Kết quả hiện tại: **34 test pass** (gồm 5 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
+Kết quả hiện tại: **35 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
 `test_dependency_rules.py` cho các quy tắc bên dưới). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
@@ -172,6 +173,23 @@ Kết quả hiện tại: **34 test pass** (gồm 5 test trong `test_pins.py` ki
 | RESTaurant (lab 3) | 9/9 | 13/15 = 87% |
 | PetClinic | 27/29 = 93% | 79/79 |
 | **Tổng 6 spec** | **82/84 = 98%** | **181/183 = 99%** |
+
+### Resource Tree
+
+Ground truth: `tests/ground_truth/resource_tree/*.json`, mỗi operation có nhãn thao tác (list, create, read, update, delete, action)
+và tên tài nguyên chấp nhận được; viết chỉ từ đặc tả, không nhìn đầu ra của cây. Conduit (RealWorld, `specs/conduit-openapi.yml`)
+là đặc tả mù: ground truth viết xong ngày 2026-12-15 trước khi chạy parser lần nào. Số liệu dưới đây là **lần chạy đầu, chưa sửa luật**:
+
+| Spec | Nhãn thao tác | Tên tài nguyên |
+|---|---|---|
+| vAmPI | 11/14 = 79% | 9/11 = 82% |
+| RESTaurant | 12/21 = 57% | 14/15 = 93% |
+| crAPI | 39/44 = 89% | 33/34 = 97% |
+| **Tổng 3 lab** | **62/79 = 78%** | **56/60 = 93%** |
+| **Conduit (mù)** | **18/19 = 95%** | **17/18 = 94%** |
+
+Lỗi chính: GET trên đường dẫn không có tham số nhưng trả về một đối tượng (`/me`, `/profile`, `/user`, `dashboard`)
+bị gán `list` thay vì `read` (8/18 lỗi nhãn); luồng xác thực bằng POST (`/token`, `/reset-password`) bị gán `create`/`update`.
 
 ### Các lần đo mù
 
@@ -288,7 +306,7 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
 | Đồ thị phụ thuộc (KPI > 85%) | Recall 98% / precision 99% trên 6 spec. Đo mù trên PetClinic: recall 93%, precision 61% trước sửa |
-| Resource Tree | Xong, chưa có ground truth để đo |
+| Resource Tree | Xong; đo lần đầu: nhãn thao tác 78% trên 3 lab, 95% trên đặc tả mù Conduit (chưa sửa luật) |
 | Lab vAmPI, crAPI, Juice Shop | Xong |
 | Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc, baseline ZAP; chưa có baseline RESTler |
 | Ánh xạ OWASP → MITRE ATT&CK, chuẩn đo TP/FP | Xong bản đề xuất ([`mapping/`](mapping/README.md)), chờ Thịnh và thầy xác nhận |
