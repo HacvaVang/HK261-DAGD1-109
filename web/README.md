@@ -45,6 +45,7 @@ web/
 │   └── tests/
 │       ├── test_endpoint_extractor.py   # pytest
 │       ├── test_pins.py                 # kiểm tra checksum spec đã ghim
+│       ├── test_resource_tree.py        # test hồi quy luật gán nhãn của cây
 │       ├── evaluate_dependencies.py     # đo recall/precision của đồ thị phụ thuộc
 │       ├── specs/                       # spec crAPI, vAmPI, Petstore v3
 │       └── ground_truth/                # quan hệ phụ thuộc viết tay cho từng app
@@ -161,8 +162,8 @@ docker compose exec -w /app/backend api python tests/evaluate_dependencies.py   
 docker compose exec -w /app/backend api python tests/evaluate_resource_tree.py
 ```
 
-Kết quả hiện tại: **35 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
-`test_dependency_rules.py` cho các quy tắc bên dưới). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
+Kết quả hiện tại: **39 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
+`test_dependency_rules.py` cho các quy tắc bên dưới, 4 test trong `test_resource_tree.py`). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
 |---|---|---|
@@ -190,6 +191,22 @@ là đặc tả mù: ground truth viết xong ngày 2026-12-15 trước khi ch�
 
 Lỗi chính: GET trên đường dẫn không có tham số nhưng trả về một đối tượng (`/me`, `/profile`, `/user`, `dashboard`)
 bị gán `list` thay vì `read` (8/18 lỗi nhãn); luồng xác thực bằng POST (`/token`, `/reset-password`) bị gán `create`/`update`.
+
+**Sửa luật (2026-12-15).** GET không có động từ trên collection/namespace giờ xét response 2xx: là đối tượng thì `read`;
+mảng, hoặc đối tượng bọc mảng ở tầng đầu (`{"articles": [...]}`), thì `list`; không có schema thì giữ `list`.
+Luật được khóa bằng `tests/test_resource_tree.py`. Đo lại:
+
+| Spec | Nhãn thao tác | Tên tài nguyên |
+|---|---|---|
+| vAmPI | 12/14 = 86% | 9/11 = 82% |
+| RESTaurant | 15/21 = 71% | 14/15 = 93% |
+| crAPI | 42/44 = 95% | 33/34 = 97% |
+| **Tổng 3 lab** | **69/79 = 87%** | **56/60 = 93%** |
+| Conduit (không còn mù) | 19/19 | 17/18 |
+
+Số đo mù của Conduit vẫn là 18/19 (lần đầu); 19/19 sau khi sửa không có giá trị kiểm chứng.
+Đồ thị phụ thuộc không đổi (recall 82/84, precision 181/183). Còn lại 10 lỗi nhãn: chủ yếu luồng xác thực/nghiệp vụ bằng POST
+(`/token`, `/reset-password`, `apply_coupon`) nên là `action`, và `GET /`, `/createdb`, `/healthcheck` (tiện ích, không phải tài nguyên).
 
 ### Các lần đo mù
 
@@ -306,7 +323,7 @@ So sánh đồ thị phụ thuộc: `python baseline/restler/evaluate_restler_de
 |---|---|
 | Parser Swagger 2.0 / OpenAPI 3.x, dữ liệu trung gian, ràng buộc, xác thực | Xong |
 | Đồ thị phụ thuộc (KPI > 85%) | Recall 98% / precision 99% trên 6 spec. Đo mù trên PetClinic: recall 93%, precision 61% trước sửa |
-| Resource Tree | Xong; đo lần đầu: nhãn thao tác 78% trên 3 lab, 95% trên đặc tả mù Conduit (chưa sửa luật) |
+| Resource Tree | Xong; nhãn thao tác 95% trên đặc tả mù Conduit (lần đầu); 3 lab: 78% lần đầu, 87% sau khi sửa luật GET đơn thể |
 | Lab vAmPI, crAPI, Juice Shop | Xong |
 | Lab 3 (RESTaurant) | Xong: build và chạy được, spec đã ghim, ground truth lỗ hổng (từ mã nguồn) và ground truth phụ thuộc, baseline ZAP; chưa có baseline RESTler |
 | Ánh xạ OWASP → MITRE ATT&CK, chuẩn đo TP/FP | Xong bản đề xuất ([`mapping/`](mapping/README.md)), chờ Thịnh và thầy xác nhận |

@@ -71,7 +71,27 @@ def _new_node(segment: str, path: str) -> Dict[str, Any]:
             "operations": [], "id_sources": [], "children": {}}
 
 
-def _op_action(kind: str, method: str, verb: Optional[str]) -> str:
+def _response_shape(ep: dict) -> Optional[str]:
+    """Hình dạng response 2xx đầu tiên có schema: 'array' | 'object' | None (không rõ).
+    Object bọc mảng ở tầng đầu ({"articles": [...], "count": n}) vẫn tính là 'array'."""
+    for r in ep.get("responses") or []:
+        if not str(r.get("status_code", "")).startswith("2"):
+            continue
+        sch = r.get("json_schema")
+        if not sch:
+            continue
+        if sch.get("type") == "array":
+            return "array"
+        if sch.get("type") == "object":
+            props = sch.get("properties") or {}
+            if any((v or {}).get("type") == "array" for v in props.values()):
+                return "array"
+            return "object"
+        return None
+    return None
+
+
+def _op_action(kind: str, method: str, verb: Optional[str], ep: Optional[dict] = None) -> str:
     if verb:
         if verb in CREATE_VERBS:
             return "create"
@@ -88,7 +108,11 @@ def _op_action(kind: str, method: str, verb: Optional[str]) -> str:
         return "update"
     if kind == "item":
         return "read" if method == "GET" else "update"
-    return "list" if method == "GET" else "create"   # collection / namespace
+    if method == "GET":
+        # GET đơn thể (/me, /profile, /user/dashboard): đường dẫn không kết thúc bằng {id}
+        # nhưng response là một đối tượng, không phải danh sách -> read (luật thêm 2026-12-15)
+        return "read" if ep is not None and _response_shape(ep) == "object" else "list"
+    return "create"   # collection / namespace
 
 
 # ------------------------------------------------------------------------ dựng cây
@@ -152,7 +176,7 @@ def _finalize(node: dict) -> dict:
         "resource": node["resource"] if node["kind"] != "namespace" else None,
         "id_param": node["id_param"],
         "operations": [{"endpoint_id": ep["endpoint_id"], "method": ep["method"],
-                        "action": _op_action(node["kind"], ep["method"], verb),
+                        "action": _op_action(node["kind"], ep["method"], verb, ep),
                         "auth_required": bool(ep.get("auth_required"))}
                        for ep in sorted(node["operations"], key=lambda e: e["method"])],
         "id_sources": _id_sources(node) if node["kind"] == "item" else [],
