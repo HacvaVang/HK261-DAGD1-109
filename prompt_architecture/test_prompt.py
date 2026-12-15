@@ -1,7 +1,7 @@
+from datetime import datetime
 import importlib
 import json
 # from jsonschema import Draft202012Validator
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -18,12 +18,13 @@ PROJECT_DIR = Path(__file__).resolve().parent
 OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.v3.schema.json"
 ASSEMBLE_DIR = PROJECT_DIR / "assembled"
 IR_DIR = PROJECT_DIR / "openapi_ir"
+RESULT_DIR = PROJECT_DIR / "output"
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MAX_WORKERS = 1
 
 # Bật/tắt việc lưu prompt và phản hồi thô để debug
-SAVE_DEBUG_FILES = True
+SAVE_DEBUG_FILES = False
+
 
 # ============================================================
 # ĐỌC DỮ LIỆU ĐẦU VÀO
@@ -347,26 +348,18 @@ def main():
 
         results_by_index = {}
         metrics_by_index = {}
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-            futures = {
-                executor.submit(
-                    process_endpoint,
-                    index,
-                    static_context,
-                    endpoint,
-                    system_prompt,
-                    output_schema,
-                ): index
-                for index, static_context, endpoint in endpoint_jobs
-            }
-
-            for future in as_completed(futures):
-                index = futures[future]
-                _, endpoint_id, endpoint_result, _, metrics = future.result()
-                results_by_index[index] = {"endpoint": endpoint_result}
-                metrics_by_index[index] = {"endpoint_id": endpoint_id, **metrics}
-                print(f"\n[DONE {index}/{endpoint_count}] {endpoint_id}")
-                print(json.dumps(metrics, ensure_ascii=False, indent=2))
+        for index, static_context, endpoint in endpoint_jobs:
+            _, endpoint_id, endpoint_result, _, metrics = process_endpoint(
+                index,
+                static_context,
+                endpoint,
+                system_prompt,
+                output_schema,
+            )
+            results_by_index[index] = {"endpoint": endpoint_result}
+            metrics_by_index[index] = {"endpoint_id": endpoint_id, **metrics}
+            print(f"\n[DONE {index}/{endpoint_count}] {endpoint_id}")
+            print(json.dumps(metrics, ensure_ascii=False, indent=2))
 
         endpoint_results = [
             results_by_index[index] for index in sorted(results_by_index)
@@ -376,18 +369,21 @@ def main():
         ]
 
         print("\n[STEP 4/4] Lưu kết quả...")
-        Path("result.json").write_text(
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        RESULT_DIR.mkdir(parents=True, exist_ok=True)
+        result_path = RESULT_DIR / f"result_{timestamp}.json"
+        debug_stat_path = RESULT_DIR / f"debug_stat_{timestamp}.json"
+        result_path.write_text(
             json.dumps({"endpoints": endpoint_results}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print("[SUCCESS] Đã lưu kết quả vào result.json")
+        print(f"[SUCCESS] Đã lưu kết quả vào {result_path}")
 
-        if SAVE_DEBUG_FILES:
-            Path("debug_stats.json").write_text(
-                json.dumps(endpoint_metrics, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
-            print("[DEBUG] Đã lưu thống kê vào debug_stats.json")
+        debug_stat_path.write_text(
+            json.dumps(endpoint_metrics, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"[DEBUG] Đã lưu thống kê vào {debug_stat_path}")
 
         print("[VALIDATION] Phản hồi JSON của tất cả endpoint hợp lệ.")
 
