@@ -58,8 +58,8 @@ ALL_CATEGORIES = [
 ]
 
 LAYER_FILES = {
-    "system_prompt": LAYERS_DIR / "01_system_prompt.md",
-    "cot_template": LAYERS_DIR / "03_cot_template.md",
+    "system_prompt": LAYERS_DIR / "01_system_prompt.v2.md",
+    "cot_template": LAYERS_DIR / "03_reasoning_template.md",
     # "output_schema": LAYERS_DIR / "04_output.schema.json",
 }
 

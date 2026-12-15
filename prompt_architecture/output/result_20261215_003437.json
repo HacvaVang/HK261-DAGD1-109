@@ -1,0 +1,1805 @@
+{
+  "endpoints": [
+    {
+      "endpoint": {
+        "endpoint_id": "GET /createdb",
+        "path": "/createdb",
+        "method": "GET",
+        "operation_id": "api_views.main.populate_db",
+        "summary": "Creates and populates the database with dummy data",
+        "security_assessment": {
+          "BOLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "createdb",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /",
+        "path": "/",
+        "method": "GET",
+        "operation_id": "api_views.main.basic",
+        "summary": "VAmPI home",
+        "security_assessment": {
+          "BOLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "no_indicator",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "UNKNOWN",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /users/v1",
+        "path": "/users/v1",
+        "method": "GET",
+        "operation_id": "api_views.users.get_all_users",
+        "summary": "Retrieves all users",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOL-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint returns a list of users with basic info (email and username). However, the response does not include the user's authentication status (e.g., admin or non-admin). This could lead to security risks if the client application assumes all users are regular users without admin privileges.",
+                "missing_information": [
+                  "admin_status"
+                ],
+                "confidence": "high",
+                "title": "Missing admin status in user list response",
+                "description": "The endpoint returns a list of users with basic info (email and username). However, the response does not include the user's authentication status (e.g., admin or non-admin). This could lead to security risks if the client application assumes all users are regular users without admin privileges.",
+                "security_hypothesis": "If the client application assumes all users are regular users without admin privileges, it could lead to unauthorized access to admin features.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "admin"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "user",
+                  "expected_policy": "admin users should not be able to access admin features without proper authorization",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "DELETE /users/v1/{username}",
+                      "observed_value": "Only Admins may delete users!",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFL-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint returns a list of users with basic info (email and username). However, the response does not include the user's authentication status (e.g., admin or non-admin). This could lead to security risks if the client application assumes all users are regular users without admin privileges.",
+                "missing_information": [
+                  "admin_status"
+                ],
+                "confidence": "high",
+                "title": "Missing admin status in user list response",
+                "description": "The endpoint returns a list of users with basic info (email and username). However, the response does not include the user's authentication status (e.g., admin or non-admin). This could lead to security risks if the client application assumes all users are regular users without admin privileges.",
+                "security_hypothesis": "If the client application assumes all users are regular users without admin privileges, it could lead to unauthorized access to admin features.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "admin"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "user",
+                  "expected_policy": "admin users should not be able to access admin features without proper authorization",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "DELETE /users/v1/{username}",
+                      "observed_value": "Only Admins may delete users!",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOP-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint returns a list of users with basic info (email and username). However, the response does not include the user's authentication status (e.g., admin or non-admin). This could lead to security risks if the client application assumes all users are regular users without admin privileges.",
+                "missing_information": [
+                  "admin_status"
+                ],
+                "confidence": "high",
+                "title": "Missing admin status in user list response",
+                "description": "The endpoint returns a list of users with basic info (email and username). However, the response does not include the user's authentication status (e.g., admin or non-admin). This could lead to security risks if the client application assumes all users are regular users without admin privileges.",
+                "security_hypothesis": "If the client application assumes all users are regular users without admin privileges, it could lead to unauthorized access to admin features.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "admin"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "user",
+                  "expected_policy": "admin users should not be able to access admin features without proper authorization",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "DELETE /users/v1/{username}",
+                      "observed_value": "Only Admins may delete users!",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1",
+              "observed_value": "users",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /users/v1/_debug",
+        "path": "/users/v1/_debug",
+        "method": "GET",
+        "operation_id": "api_views.users.debug",
+        "summary": "Retrieves all details for all users",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOL-001",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1/_debug",
+                    "observed_value": "users",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint returns a list of all users with their passwords, which is a critical security vulnerability as passwords should not be exposed in such a way. This endpoint is not intended for debugging purposes but for exposing sensitive user data.",
+                "missing_information": [
+                  "The endpoint should not return passwords for users in production environments."
+                ],
+                "confidence": "high",
+                "title": "Password Exposure in Debug Endpoint",
+                "description": "The debug endpoint returns all user details including passwords, which is a critical security vulnerability. Passwords should never be exposed in such a way, especially in production environments. This endpoint is likely intended for debugging but should not be exposed to external users without proper authorization and data masking.",
+                "security_hypothesis": "The debug endpoint is designed to return all user details for debugging purposes but is not properly secured or masked, leading to potential data breaches.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /users/v1/_debug"
+                  ],
+                  "target_properties": [
+                    "password"
+                  ],
+                  "authorized_actor": "any_user",
+                  "test_actor": "any_user",
+                  "expected_policy": "no_access",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "/users/v1/_debug",
+                      "observed_value": "password",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "debug",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "/users/v1/{username}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/users/v1/_debug",
+              "observed_value": "users",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "POST /users/v1/register",
+        "path": "/users/v1/register",
+        "method": "POST",
+        "operation_id": "api_views.users.register_user",
+        "summary": "Register new user",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "POST /users/v1/register",
+                    "observed_value": "username",
+                    "evidence_type": "missing_declaration"
+                  },
+                  {
+                    "source_path": "POST /users/v1/register",
+                    "observed_value": "password",
+                    "evidence_type": "missing_declaration"
+                  },
+                  {
+                    "source_path": "POST /users/v1/register",
+                    "observed_value": "email",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint requires a JSON body with username, password, and email fields, but there's no explicit declaration of these fields in the security assessment. This is a critical vulnerability as it allows for potential information leakage or misuse of the fields.",
+                "missing_information": [
+                  "field declarations for username, password, and email"
+                ],
+                "confidence": "high",
+                "title": "Missing field declarations for user registration fields",
+                "description": "The registration endpoint requires username, password, and email fields, but there's no explicit declaration of these fields in the security assessment. This could lead to information leakage or misuse of the fields by unauthorized parties.",
+                "security_hypothesis": "The security assessment should include explicit declarations of all required fields to prevent information leakage and ensure proper validation.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "POST /users/v1/register"
+                  ],
+                  "target_properties": [
+                    "username",
+                    "password",
+                    "email"
+                  ],
+                  "authorized_actor": "any",
+                  "test_actor": "any",
+                  "expected_policy": "no_information_leakage",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "POST /users/v1/register",
+                      "observed_value": "username",
+                      "evidence_type": "missing_declaration"
+                    },
+                    {
+                      "source_path": "POST /users/v1/register",
+                      "observed_value": "password",
+                      "evidence_type": "missing_declaration"
+                    },
+                    {
+                      "source_path": "POST /users/v1/register",
+                      "observed_value": "email",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFLA-1",
+                "evidence": [
+                  {
+                    "source_path": "POST /users/v1/register",
+                    "observed_value": "password",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The password field is not explicitly declared in the security assessment, which could lead to potential security vulnerabilities such as password leakage or unauthorized access.",
+                "missing_information": [
+                  "field declarations for password"
+                ],
+                "confidence": "high",
+                "title": "Missing field declaration for password",
+                "description": "The password field is not explicitly declared in the security assessment, which could lead to potential security vulnerabilities such as password leakage or unauthorized access.",
+                "security_hypothesis": "The security assessment should include explicit declarations of all required fields to prevent security vulnerabilities.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "POST /users/v1/register"
+                  ],
+                  "target_properties": [
+                    "password"
+                  ],
+                  "authorized_actor": "any",
+                  "test_actor": "any",
+                  "expected_policy": "no_password_leakage",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "POST /users/v1/register",
+                      "observed_value": "password",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOPL-1",
+                "evidence": [
+                  {
+                    "source_path": "POST /users/v1/register",
+                    "observed_value": "password",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The password field is not explicitly declared in the security assessment, which could lead to potential security vulnerabilities such as password leakage or unauthorized access.",
+                "missing_information": [
+                  "field declarations for password"
+                ],
+                "confidence": "high",
+                "title": "Missing field declaration for password",
+                "description": "The password field is not explicitly declared in the security assessment, which could lead to potential security vulnerabilities such as password leakage or unauthorized access.",
+                "security_hypothesis": "The security assessment should include explicit declarations of all required fields to prevent security vulnerabilities.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "POST /users/v1/register"
+                  ],
+                  "target_properties": [
+                    "password"
+                  ],
+                  "authorized_actor": "any",
+                  "test_actor": "any",
+                  "expected_policy": "no_password_leakage",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "POST /users/v1/register",
+                      "observed_value": "password",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "register_user",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "body",
+              "source_path": "POST /users/v1/register"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "POST /users/v1/register",
+              "observed_value": "username",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /users/v1/register",
+              "observed_value": "password",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /users/v1/register",
+              "observed_value": "email",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "POST /users/v1/login",
+        "path": "/users/v1/login",
+        "method": "POST",
+        "operation_id": "api_views.users.login_user",
+        "summary": "Login to VAmPI",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOL-001",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1/login",
+                    "observed_value": "POST",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint does not declare any security requirements, which is a critical issue for authentication endpoints.",
+                "missing_information": [
+                  "security_requirements",
+                  "authentication_mechanism"
+                ],
+                "confidence": "high",
+                "title": "Missing security requirements declaration for authentication endpoint",
+                "description": "The login endpoint does not declare any security requirements, which is a critical issue for authentication endpoints. This could lead to unauthorized access and potential security breaches.",
+                "security_hypothesis": "The endpoint is vulnerable to unauthorized access due to lack of security requirements declaration.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "POST /users/v1/login"
+                  ],
+                  "target_properties": [
+                    "security_requirements"
+                  ],
+                  "authorized_actor": "unauthorized_user",
+                  "test_actor": "unauthorized_user",
+                  "expected_policy": "denied",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "/users/v1/login",
+                      "observed_value": "POST",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFL-001",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1/login",
+                    "observed_value": "POST",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint does not declare any security requirements, which is a critical issue for authentication endpoints.",
+                "missing_information": [
+                  "security_requirements",
+                  "authentication_mechanism"
+                ],
+                "confidence": "high",
+                "title": "Missing security requirements declaration for authentication endpoint",
+                "description": "The login endpoint does not declare any security requirements, which is a critical issue for authentication endpoints. This could lead to unauthorized access and potential security breaches.",
+                "security_hypothesis": "The endpoint is vulnerable to unauthorized access due to lack of security requirements declaration.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "POST /users/v1/login"
+                  ],
+                  "target_properties": [
+                    "security_requirements"
+                  ],
+                  "authorized_actor": "unauthorized_user",
+                  "test_actor": "unauthorized_user",
+                  "expected_policy": "denied",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "/users/v1/login",
+                      "observed_value": "POST",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOP-001",
+                "evidence": [
+                  {
+                    "source_path": "/users/v1/login",
+                    "observed_value": "POST",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint does not declare any security requirements, which is a critical issue for authentication endpoints.",
+                "missing_information": [
+                  "security_requirements",
+                  "authentication_mechanism"
+                ],
+                "confidence": "high",
+                "title": "Missing security requirements declaration for authentication endpoint",
+                "description": "The login endpoint does not declare any security requirements, which is a critical issue for authentication endpoints. This could lead to unauthorized access and potential security breaches.",
+                "security_hypothesis": "The endpoint is vulnerable to unauthorized access due to lack of security requirements declaration.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "POST /users/v1/login"
+                  ],
+                  "target_properties": [
+                    "security_requirements"
+                  ],
+                  "authorized_actor": "unauthorized_user",
+                  "test_actor": "unauthorized_user",
+                  "expected_policy": "denied",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "/users/v1/login",
+                      "observed_value": "POST",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "login",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "body",
+              "source_path": "/users/v1/login"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/users/v1/login",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /me",
+        "path": "/me",
+        "method": "GET",
+        "operation_id": "api_views.users.me",
+        "summary": "Retrieves currently logged in user",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /me",
+                    "observed_value": "data.username",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint GET /me returns user information including username, email, and admin status. However, the username field is not declared as a required field in the response schema. This could lead to potential security issues if the username is not properly validated or if it's used in other parts of the application without proper checks.",
+                "missing_information": [
+                  "required_field"
+                ],
+                "confidence": "high",
+                "title": "Missing required field declaration for username in response schema",
+                "description": "The response schema for GET /me does not explicitly declare the username field as a required field. This could lead to potential security issues if the username is not properly validated or if it's used in other parts of the application without proper checks. The username field should be marked as required to ensure it's always present in the response when the user is authenticated.",
+                "security_hypothesis": "If the username field is not required, an attacker could potentially manipulate the response to include a username that doesn't exist or is not authorized, leading to unauthorized access or information leakage.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /me"
+                  ],
+                  "target_properties": [
+                    "username"
+                  ],
+                  "authorized_actor": "authenticated_user",
+                  "test_actor": "attacker",
+                  "expected_policy": "username must be present in response",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /me",
+                      "observed_value": "data.username",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /me",
+                    "observed_value": "data.email",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint GET /me returns user information including email, username, and admin status. However, the email field is not declared as a required field in the response schema. This could lead to potential security issues if the email field is not properly validated or if it's used in other parts of the application without proper checks.",
+                "missing_information": [
+                  "required_field"
+                ],
+                "confidence": "high",
+                "title": "Missing required field declaration for email in response schema",
+                "description": "The response schema for GET /me does not explicitly declare the email field as a required field. This could lead to potential security issues if the email field is not properly validated or if it's used in other parts of the application without proper checks. The email field should be marked as required to ensure it's always present in the response when the user is authenticated.",
+                "security_hypothesis": "If the email field is not required, an attacker could potentially manipulate the response to include an email that doesn't exist or is not authorized, leading to unauthorized access or information leakage.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /me"
+                  ],
+                  "target_properties": [
+                    "email"
+                  ],
+                  "authorized_actor": "authenticated_user",
+                  "test_actor": "attacker",
+                  "expected_policy": "email must be present in response",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /me",
+                      "observed_value": "data.email",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOPLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /me",
+                    "observed_value": "data.admin",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint GET /me returns user information including admin status. However, the admin field is not declared as a required field in the response schema. This could lead to potential security issues if the admin field is not properly validated or if it's used in other parts of the application without proper checks.",
+                "missing_information": [
+                  "required_field"
+                ],
+                "confidence": "high",
+                "title": "Missing required field declaration for admin in response schema",
+                "description": "The response schema for GET /me does not explicitly declare the admin field as a required field. This could lead to potential security issues if the admin field is not properly validated or if it's used in other parts of the application without proper checks. The admin field should be marked as required to ensure it's always present in the response when the user is authenticated.",
+                "security_hypothesis": "If the admin field is not required, an attacker could potentially manipulate the response to include an admin status that doesn't exist, leading to unauthorized access or information leakage.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /me"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "authenticated_user",
+                  "test_actor": "attacker",
+                  "expected_policy": "admin must be present in response",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /me",
+                      "observed_value": "data.admin",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get_current_user",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /me"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /me",
+              "observed_value": "data.username",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "GET",
+        "operation_id": "api_views.users.get_by_username",
+        "summary": "Retrieves user by username",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOL-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1/{username}",
+                    "observed_value": "username",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint uses a path parameter `username` but does not declare it as a required field in the `path_params` section. This could lead to missing parameter errors or security issues if the parameter is not properly validated.",
+                "missing_information": [
+                  "required_field"
+                ],
+                "confidence": "high",
+                "title": "Missing required field declaration for path parameter",
+                "description": "The `username` path parameter is required but not explicitly declared as a required field in the `path_params` section. This could lead to missing parameter errors or security issues if the parameter is not properly validated.",
+                "security_hypothesis": "If the parameter is not validated, an attacker could send a request without the `username` parameter, leading to a 404 error or other unexpected behavior.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /users/v1/{username}"
+                  ],
+                  "target_properties": [
+                    "path_params"
+                  ],
+                  "authorized_actor": "attacker",
+                  "test_actor": "attacker",
+                  "expected_policy": "404",
+                  "policy_source": "unknown",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1/{username}",
+                      "observed_value": "username",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFL-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1/{username}",
+                    "observed_value": "username",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint does not have any security requirements defined for the `username` path parameter. This could lead to security issues if the parameter is not properly validated.",
+                "missing_information": [
+                  "security_requirements"
+                ],
+                "confidence": "medium",
+                "title": "Missing security requirements for path parameter",
+                "description": "The `username` path parameter does not have any security requirements defined. This could lead to security issues if the parameter is not properly validated.",
+                "security_hypothesis": "If the parameter is not validated, an attacker could send a request with an invalid `username` value, leading to a security vulnerability.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /users/v1/{username}"
+                  ],
+                  "target_properties": [
+                    "path_params"
+                  ],
+                  "authorized_actor": "attacker",
+                  "test_actor": "attacker",
+                  "expected_policy": "404",
+                  "policy_source": "unknown",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1/{username}",
+                      "observed_value": "username",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOP-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1/{username}",
+                    "observed_value": "username",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint does not have any security requirements defined for the `username` path parameter. This could lead to security issues if the parameter is not properly validated.",
+                "missing_information": [
+                  "security_requirements"
+                ],
+                "confidence": "medium",
+                "title": "Missing security requirements for path parameter",
+                "description": "The `username` path parameter does not have any security requirements defined. This could lead to security issues if the parameter is not properly validated.",
+                "security_hypothesis": "If the parameter is not validated, an attacker could send a request with an invalid `username` value, leading to a security vulnerability.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "GET /users/v1/{username}"
+                  ],
+                  "target_properties": [
+                    "path_params"
+                  ],
+                  "authorized_actor": "attacker",
+                  "test_actor": "attacker",
+                  "expected_policy": "404",
+                  "policy_source": "unknown",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1/{username}",
+                      "observed_value": "username",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get_by_username",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/{username}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1/{username}",
+              "observed_value": "username",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "DELETE /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "DELETE",
+        "operation_id": "api_views.users.delete_user",
+        "summary": "Deletes user by username (Only Admins)",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint uses a path parameter `username` that is derived from the `users[].username` field in the GET /users/v1 response. This suggests that the endpoint might be using the same user data as the GET /users/v1 endpoint, which could lead to security issues if the user data is not properly validated or if the endpoint is not properly secured against unauthorized access.",
+                "missing_information": [
+                  "The endpoint does not have a proper authorization check for admin privileges. It only checks for a valid token but does not verify if the user has admin privileges."
+                ],
+                "confidence": "medium",
+                "title": "Insufficient Authorization Check for Admins",
+                "description": "The endpoint requires a valid token but does not explicitly check if the user has admin privileges. This could allow non-admin users to delete users if they have a valid token (e.g., if the token is not properly scoped).",
+                "security_hypothesis": "Non-admin users with valid tokens could delete users, leading to unauthorized data deletion.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "user",
+                  "expected_policy": "admin",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint uses a path parameter `username` that is derived from the `users[].username` field in the GET /users/v1 response. This suggests that the endpoint might be using the same user data as the GET /users/v1 endpoint, which could lead to security issues if the user data is not properly validated or if the endpoint is not properly secured against unauthorized access.",
+                "missing_information": [
+                  "The endpoint does not have a proper authorization check for admin privileges. It only checks for a valid token but does not verify if the user has admin privileges."
+                ],
+                "confidence": "medium",
+                "title": "Insufficient Authorization Check for Admins",
+                "description": "The endpoint requires a valid token but does not explicitly check if the user has admin privileges. This could allow non-admin users to delete users if they have a valid token (e.g., if the token is not properly scoped).",
+                "security_hypothesis": "Non-admin users with valid tokens could delete users, leading to unauthorized data deletion.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "user",
+                  "expected_policy": "admin",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOPLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint uses a path parameter `username` that is derived from the `users[].username` field in the GET /users/v1 response. This suggests that the endpoint might be using the same user data as the GET /users/v1 endpoint, which could lead to security issues if the user data is not properly validated or if the endpoint is not properly secured against unauthorized access.",
+                "missing_information": [
+                  "The endpoint does not have a proper authorization check for admin privileges. It only checks for a valid token but does not verify if the user has admin privileges."
+                ],
+                "confidence": "medium",
+                "title": "Insufficient Authorization Check for Admins",
+                "description": "The endpoint requires a valid token but does not explicitly check if the user has admin privileges. This could allow non-admin users to delete users if they have a valid token (e.g., if the token is not properly scoped).",
+                "security_hypothesis": "Non-admin users with valid tokens could delete users, leading to unauthorized data deletion.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "admin"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "user",
+                  "expected_policy": "admin",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1",
+              "observed_value": "users[].username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "PUT /users/v1/{username}/email",
+        "path": "/users/v1/{username}/email",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_email",
+        "summary": "Update users email",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOLA-01",
+                "evidence": [
+                  {
+                    "source_path": "GET /me",
+                    "observed_value": "data.username",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "GET /users/v1/_debug",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint uses the username parameter which is derived from multiple sources (GET /me, GET /users/v1, GET /users/v1/_debug). This suggests that the username is not directly provided by the client but is inferred from other endpoints. This could lead to security vulnerabilities if the username is not properly validated or if the inference process is not secure.",
+                "missing_information": [
+                  "How the username is validated before being used in the endpoint",
+                  "What security measures are in place to prevent unauthorized access to the username sources"
+                ],
+                "confidence": "medium",
+                "title": "Username Inference Vulnerability",
+                "description": "The username parameter for the endpoint is inferred from multiple sources (GET /me, GET /users/v1, GET /users/v1/_debug). This could lead to security vulnerabilities if the username is not properly validated or if the inference process is not secure. The endpoint does not specify how the username is validated before being used, which could allow attackers to infer valid usernames from other endpoints and then use them to update emails without proper authorization.",
+                "security_hypothesis": "Attackers could infer valid usernames from other endpoints and then use them to update emails without proper authorization.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "username"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "attacker",
+                  "expected_policy": "deny",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /me",
+                      "observed_value": "data.username",
+                      "evidence_type": "specification_value"
+                    },
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    },
+                    {
+                      "source_path": "GET /users/v1/_debug",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFLA-01",
+                "evidence": [
+                  {
+                    "source_path": "POST /users/v1/login",
+                    "observed_value": "auth_token",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint requires an Authorization header with a token that is generated by the login endpoint. However, the token generation process is not detailed, which could lead to token leakage or token misuse.",
+                "missing_information": [
+                  "How the token is generated and secured",
+                  "What happens if the token is leaked or misused"
+                ],
+                "confidence": "medium",
+                "title": "Token Security Vulnerability",
+                "description": "The endpoint requires an Authorization header with a token that is generated by the login endpoint. However, the token generation process is not detailed, which could lead to token leakage or token misuse. The endpoint does not specify how the token is validated or refreshed, which could lead to unauthorized access.",
+                "security_hypothesis": "Attackers could obtain the token from a leak and use it to update emails without proper authorization.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "Authorization"
+                  ],
+                  "target_properties": [
+                    "Authorization"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "attacker",
+                  "expected_policy": "deny",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "POST /users/v1/login",
+                      "observed_value": "auth_token",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOPL-01",
+                "evidence": [
+                  {
+                    "source_path": "GET /me",
+                    "observed_value": "data.username",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "GET /users/v1/_debug",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The username parameter is inferred from multiple sources, which could lead to the same vulnerability as in BOLA. However, this is a more specific case where the username is used in the context of updating an email, which could have implications for email security.",
+                "missing_information": [
+                  "How the username is validated before being used in the endpoint",
+                  "What security measures are in place to prevent unauthorized access to the username sources"
+                ],
+                "confidence": "medium",
+                "title": "Username Inference Vulnerability (Specific to Email Update)",
+                "description": "The username parameter for the email update endpoint is inferred from multiple sources (GET /me, GET /users/v1, GET /users/v1/_debug). This could lead to security vulnerabilities if the username is not properly validated or if the inference process is not secure. The endpoint does not specify how the username is validated before being used, which could allow attackers to infer valid usernames from other endpoints and then use them to update emails without proper authorization.",
+                "security_hypothesis": "Attackers could infer valid usernames from other endpoints and then use them to update emails without proper authorization.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "username"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "attacker",
+                  "expected_policy": "deny",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /me",
+                      "observed_value": "data.username",
+                      "evidence_type": "specification_value"
+                    },
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    },
+                    {
+                      "source_path": "GET /users/v1/_debug",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "email",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /me"
+            },
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1"
+            },
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/_debug"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /me",
+              "observed_value": "data.username",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "GET /users/v1",
+              "observed_value": "users[].username",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "GET /users/v1/_debug",
+              "observed_value": "users[].username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "PUT /users/v1/{username}/password",
+        "path": "/users/v1/{username}/password",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_password",
+        "summary": "Update users password",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOLA-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /me",
+                    "observed_value": "data.username",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "GET /users/v1/_debug",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint requires a username parameter in the path. The username is derived from multiple sources (GET /me, GET /users/v1, GET /users/v1/_debug) which are all read-only endpoints that return user information. This suggests that the username is not securely validated and could be manipulated by an attacker to access other users' passwords.",
+                "missing_information": [
+                  "The endpoint does not validate the username against the current user's identity (e.g., checking if the username belongs to the authenticated user).",
+                  "The endpoint does not have a mechanism to prevent unauthorized users from modifying another user's password."
+                ],
+                "confidence": "medium",
+                "title": "Insufficient username validation for password update",
+                "description": "The endpoint allows updating a user's password using a username parameter that is not validated against the current user's identity. This could allow an attacker to update another user's password if they can manipulate the username parameter. The username is sourced from multiple endpoints that do not enforce authentication, which means it could be any user's username, not necessarily the authenticated user's username.",
+                "security_hypothesis": "An attacker could use this endpoint to update another user's password by providing a username that belongs to another user, bypassing the authentication mechanism.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "username"
+                  ],
+                  "authorized_actor": "attacker",
+                  "test_actor": "attacker",
+                  "expected_policy": "The endpoint should only allow updating the password of the authenticated user.",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /me",
+                      "observed_value": "data.username",
+                      "evidence_type": "specification_value"
+                    },
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BFLA-001",
+                "evidence": [
+                  {
+                    "source_path": "POST /users/v1/login",
+                    "observed_value": "auth_token",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint requires an Authorization header with a token that is generated by the login endpoint. However, the token is not validated against the user's identity in this endpoint, which could allow an attacker to use a token from another user to update their password.",
+                "missing_information": [
+                  "The endpoint does not validate the token against the user's identity (e.g., checking if the token belongs to the user whose password is being updated).",
+                  "The endpoint does not have a mechanism to prevent unauthorized users from updating their password using a token they don't own."
+                ],
+                "confidence": "medium",
+                "title": "Insufficient token validation for password update",
+                "description": "The endpoint allows updating a user's password using a token that is not validated against the user's identity. This could allow an attacker to update their own password using a token they don",
+                "security_hypothesis": "An attacker could use this endpoint to update their password using a token they don't own, or to update another user's password using a token they own.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "Authorization"
+                  ],
+                  "target_properties": [
+                    "Authorization"
+                  ],
+                  "authorized_actor": "attacker",
+                  "test_actor": "attacker",
+                  "expected_policy": "The endpoint should only allow updating the password of the user whose token is in the Authorization header.",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "POST /users/v1/login",
+                      "observed_value": "auth_token",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": [
+              {
+                "finding_id": "BOPL-001",
+                "evidence": [
+                  {
+                    "source_path": "GET /users/v1",
+                    "observed_value": "users[].username",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint does not have a mechanism to prevent the username from being manipulated to access other users' passwords. The username is sourced from endpoints that do not enforce authentication, which means it could be any user's username.",
+                "missing_information": [
+                  "The endpoint does not validate the username against the current user's identity (e.g., checking if the username belongs to the authenticated user).",
+                  "The endpoint does not have a mechanism to prevent unauthorized users from updating another user's password."
+                ],
+                "confidence": "medium",
+                "title": "Insufficient username validation for password update",
+                "description": "The endpoint allows updating a user's password using a username parameter that is not validated against the current user's identity. This could allow an attacker to update another user's password if they can manipulate the username parameter.",
+                "security_hypothesis": "An attacker could use this endpoint to update another user's password by providing a username that belongs to another user.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "username"
+                  ],
+                  "target_properties": [
+                    "username"
+                  ],
+                  "authorized_actor": "attacker",
+                  "test_actor": "attacker",
+                  "expected_policy": "The endpoint should only allow updating the password of the authenticated user.",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /users/v1",
+                      "observed_value": "users[].username",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update_password",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /me"
+            },
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1"
+            },
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/_debug"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /me",
+              "observed_value": "data.username",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "GET /users/v1",
+              "observed_value": "users[].username",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "GET /users/v1/_debug",
+              "observed_value": "users[].username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /books/v1",
+        "path": "/books/v1",
+        "method": "GET",
+        "operation_id": "api_views.books.get_all_books",
+        "summary": "Retrieves all books",
+        "security_assessment": {
+          "BOLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "GET /books/v1/{book_title}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /books/v1",
+              "observed_value": "list",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "POST /books/v1",
+        "path": "/books/v1",
+        "method": "POST",
+        "operation_id": "api_views.books.add_new_book",
+        "summary": "Add new book",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "POST /users/v1/login",
+                    "observed_value": "auth_token",
+                    "evidence_type": "specification_value"
+                  }
+                ],
+                "reasoning": "The endpoint requires authentication (auth_required: true) and the auth token is produced by the login endpoint. However, the 'secret' field in the request body is not validated against the user's identity, which could allow an attacker to create a book with a secret that is not tied to a specific user.",
+                "missing_information": [
+                  "The exact validation mechanism for the 'secret' field"
+                ],
+                "confidence": "medium",
+                "title": "Unvalidated secret field in book creation",
+                "description": "The 'secret' field in the request body is not validated against the user's identity, which could allow an attacker to create a book with a secret that is not tied to a specific user.",
+                "security_hypothesis": "The 'secret' field is not properly validated against the user's identity, allowing unauthorized users to create books with secrets that could be used for malicious purposes.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "book_title",
+                    "secret"
+                  ],
+                  "target_properties": [
+                    "secret"
+                  ],
+                  "authorized_actor": "Authenticated user",
+                  "test_actor": "Attacker",
+                  "expected_policy": "The secret must be validated against the user's identity",
+                  "policy_source": "inferred",
+                  "policy_evidence": [
+                    {
+                      "source_path": "POST /users/v1/login",
+                      "observed_value": "auth_token",
+                      "evidence_type": "specification_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "insufficient_information",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "insufficient_information",
+            "findings": []
+          }
+        },
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "add_new_book",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "body",
+              "source_path": "POST /books/v1"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "POST /users/v1/login",
+              "observed_value": "auth_token",
+              "evidence_type": "specification_value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": {
+        "endpoint_id": "GET /books/v1/{book_title}",
+        "path": "/books/v1/{book_title}",
+        "method": "GET",
+        "operation_id": "api_views.books.get_by_title",
+        "summary": "Retrieves book by title along with secret",
+        "security_assessment": {
+          "BOLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOLA-1",
+                "evidence": [
+                  {
+                    "source_path": "GET /books/v1",
+                    "observed_value": "Books[].book_title",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint GET /books/v1 returns a list of books with a field 'book_title' that is used as the path parameter in GET /books/v1/{book_title}. However, the resource tree shows that the 'book_title' field is not declared as a required field in the resource model for the book resource, which could lead to missing validation of the path parameter.",
+                "missing_information": [
+                  "The resource model for the book resource does not specify 'book_title' as a required field"
+                ],
+                "confidence": "medium",
+                "title": "Missing field declaration for book_title in book resource model",
+                "description": "The book resource model does not declare 'book_title' as a required field, which could allow invalid book titles to be used in the path parameter.",
+                "security_hypothesis": "The path parameter 'book_title' is not properly validated against the resource model, leading to potential injection of invalid book titles.",
+                "testing_context": {
+                  "test_kind": "FUNCTION_ACCESS",
+                  "target_identifiers": [
+                    "book_title"
+                  ],
+                  "target_properties": [
+                    "book_title"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "attacker",
+                  "expected_policy": "book_title must be a valid book title",
+                  "policy_source": "documented",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /books/v1",
+                      "observed_value": "Books[].book_title",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "BFLA": {
+            "status": "no_indicator",
+            "findings": []
+          },
+          "BOPLA": {
+            "status": "potential",
+            "findings": [
+              {
+                "finding_id": "BOPLA-1",
+                "evidence": [
+                  {
+                    "source_path": "GET /books/v1",
+                    "observed_value": "Books[].book_title",
+                    "evidence_type": "missing_declaration"
+                  }
+                ],
+                "reasoning": "The endpoint GET /books/v1 returns a list of books with a field 'book_title' that is used as the path parameter in GET /books/v1/{book_title}. However, the resource tree shows that the 'book_title' field is not declared as a required field in the resource model for the book resource, which could lead to missing validation of the path parameter.",
+                "missing_information": [
+                  "The resource model for the book resource does not specify 'book_title' as a required field"
+                ],
+                "confidence": "medium",
+                "title": "Missing field declaration for book_title in book resource model",
+                "description": "The book resource model does not declare 'book_title' as a required field, which could allow invalid book titles to be used in the path parameter.",
+                "security_hypothesis": "The path parameter 'book_title' is not properly validated against the resource model, leading to potential injection of invalid book titles.",
+                "testing_context": {
+                  "test_kind": "PROPERTY_READ",
+                  "target_identifiers": [
+                    "book_title"
+                  ],
+                  "target_properties": [
+                    "book_title"
+                  ],
+                  "authorized_actor": "user",
+                  "test_actor": "attacker",
+                  "expected_policy": "book_title must be a valid book title",
+                  "policy_source": "documented",
+                  "policy_evidence": [
+                    {
+                      "source_path": "GET /books/v1",
+                      "observed_value": "Books[].book_title",
+                      "evidence_type": "missing_declaration"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "GET /books/v1"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /books/v1",
+              "observed_value": "Books[].book_title",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

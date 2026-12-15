@@ -1,0 +1,38 @@
+template_id: T01
+name: BOLA Read
+category: BOLA
+
+description: >
+  Test whether an actor can read a restricted
+  object belonging to another actor.
+
+applicability:
+  crud: READ
+  requires_object_reference: true
+
+actors: [A, B]
+
+actor_constraints:
+  - SAME_ROLE(A, B)
+  - DISTINCT_IDENTITY(A, B)
+
+resources: [o]
+
+resource_constraints:
+  - OWNS(A, o)
+
+sequence:
+  - C(A, o)
+  - R(A, o)
+  - R(B, o)
+
+precondition:
+  - EXISTS(o)
+  - OWNS(A, o)
+  - READ_SUCCEEDED(A, o)
+
+security_policy:
+  - NOT PERMITTED(B, READ, o)
+
+postcondition:
+  - NOT DISCLOSED_TO(B, o)

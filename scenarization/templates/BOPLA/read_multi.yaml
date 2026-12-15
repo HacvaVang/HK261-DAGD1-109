@@ -1,0 +1,35 @@
+template_id: T07
+name: BOPLA Read Multiple
+category: BOPLA
+
+description: >
+  Test whether a collection response discloses a restricted
+  property of an object to an actor.
+
+applicability:
+  crud: READ_MULTI
+  requires_object_reference: false
+
+actors: [B]
+
+actor_constraints: []
+
+resources: [o, f]
+
+resource_constraints:
+  - RESTRICTED(f, o)
+
+sequence:
+  - SETUP(o)
+  - RM(B)
+
+precondition:
+  - EXISTS(o)
+  - RESTRICTED(f, o)
+  - NOT PERMITTED(B, READ, f, o)
+
+security_policy:
+  - NOT PERMITTED(B, READ, f, o)
+
+postcondition:
+  - NOT DISCLOSED_TO(B, f, o)

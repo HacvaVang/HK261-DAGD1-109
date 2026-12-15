@@ -13,3 +13,32 @@ Chạy: `pip install pydantic pytest && python -m scenarization fixtures/vampi_l
 | conditions.py | Pre/Post condition dạng AST (expr.py = Predicate Registry) |
 | validator.py | Kiểm tra step_id, depends_on, biến dùng-trước-khi-định-nghĩa, predicate hợp lệ |
 | scenarizer.py | Orchestrator + report (skipped / unsupported / failed + lý do) |
+
+```
+scenarization/
+├── models/
+│   ├── enums.py
+│   ├── actor.py
+│   ├── resource.py
+│   ├── expression.py
+│   ├── template.py
+│   └── step.py
+├── templates/
+│   ├── bola/
+│   │   ├── read.json
+│   │   ├── read_multi.json
+│   │   ├── update.json
+│   │   ├── delete.json
+│   │   └── create.json
+│   ├── bopla/
+│   │   ├── read.json
+│   │   ├── read_multi.json
+│   │   ├── create.json
+│   │   └── update.json
+│   ├── bfla/
+│   │   └── function_access.json
+│   └── baseline.json
+├── template_library.py
+└── tests/
+    └── test_template_library.py
+```

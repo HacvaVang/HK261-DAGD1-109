@@ -5,7 +5,10 @@ import json
 import urllib.request
 import urllib.error
 from pathlib import Path
-
+from api_context_selector import (
+    APIContextSelector,
+    api_context_selector,
+)
 
 # ============================================================
 # CẤU HÌNH
@@ -15,15 +18,16 @@ from pathlib import Path
 # vì vậy đi lên một cấp để tới thư mục gốc của project.
 PROJECT_DIR = Path(__file__).resolve().parent
 
-OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.v3.schema.json"
+OUTPUT_SCHEMA_DIR = PROJECT_DIR / "layers" / "04_output.v4.schema.json"
 ASSEMBLE_DIR = PROJECT_DIR / "assembled"
 IR_DIR = PROJECT_DIR / "openapi_ir"
 RESULT_DIR = PROJECT_DIR / "output"
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
+MODEL = ["qwen3:4b", "llama3.1:8b"]
 
 # Bật/tắt việc lưu prompt và phản hồi thô để debug
-SAVE_DEBUG_FILES = False
+SAVE_DEBUG_FILES = True
 
 
 # ============================================================
@@ -90,22 +94,10 @@ def read_openapi(folder: Path) -> list[tuple[Path, dict]]:
 
 
 def build_static_context(source: Path, ir_data: dict) -> str:
-    openapi_ir = {
-        key: value
-        for key, value in ir_data.items()
-        if key not in {"dependency_stats", "resource_tree", "endpoints"}
-    }
-    ir_json = json.dumps(openapi_ir, ensure_ascii=False, indent=2)
-    odg_json = json.dumps(
-        ir_data["dependency_stats"],
-        ensure_ascii=False,
-        indent=2,
-    )
-    resource_tree_json = json.dumps(
-        ir_data["resource_tree"],
-        ensure_ascii=False,
-        indent=2,
-    )
+
+    ir_json = json.dumps(ir_data["endpoints"], ensure_ascii=False, indent=2)
+    odg_json = json.dumps(ir_data["dependency_stats"], ensure_ascii=False, indent=2)
+    resource_tree_json = json.dumps(ir_data["resource_tree"], ensure_ascii=False, indent=2)
 
     return f"""
 Phân tích TARGET OPERATION để nhận diện các lỗ hổng tiềm năng thuộc BOLA, BOPLA và BFLA.
@@ -169,7 +161,7 @@ def read_prompt(folder: Path) -> str:
 def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug_prefix: str, endpoint_id: str) -> tuple[str, dict]:
 
     payload = {
-        "model": "llama3.1:8b",
+        "model": MODEL[1],
         "keep_alive": "60m",
         "messages": [
             {
@@ -182,16 +174,17 @@ def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug
             },
         ],
         "stream": False,
-        
         # Structured Output
         "format": output_schema,
 
+        "think": False,
         "options": {
             "temperature": 0.1,
             "num_ctx": 24576,
-            "num_predict": 2048,
-            "num_thread": 4,
-        },
+            "num_predict": 4096,
+            "num_batch": 512,
+            "num_gpu": 99
+        }
     }
 
     if SAVE_DEBUG_FILES:
@@ -238,31 +231,64 @@ def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug
         )
 
     metrics = {
+        "model": result.get("model"),
+        "total_seconds": result.get("total_duration", 0) / 1e9,
+        "load_seconds": result.get("load_duration", 0) / 1e9,
         "prompt_tokens": result.get("prompt_eval_count", 0),
         "prompt_eval_seconds": result.get("prompt_eval_duration", 0) / 1e9,
         "output_tokens": result.get("eval_count", 0),
         "eval_seconds": result.get("eval_duration", 0) / 1e9,
-        "generation_tps": (
-            result.get("eval_count", 0) * 1e9
-            / max(result.get("eval_duration", 0), 1)
-        ),
+        "done_reason": result.get("done_reason")
     }
 
-    if result.get("done_reason") == "length":
-        raise RuntimeError(
-            "LLM output reached the generation limit."
-        )
+    metrics["generation_tps"] = (
+    metrics["output_tokens"] / metrics["eval_seconds"]
+    if metrics["eval_seconds"] > 0 else 0
+)
+    print(repr(answer[-500:]))
+    # if result.get("done_reason") == "length":
+    #     raise RuntimeError(
+    #         "LLM output reached the generation limit."
+    #     )
 
     return answer, metrics
 
 
-def process_endpoint(
-    index: int,
-    static_context: str,
-    endpoint: dict,
-    system_prompt: str,
-    output_schema: dict,
-) -> tuple[int, str, dict, str, dict]:
+def _normalize_endpoint_result(
+    parsed_answer: dict, endpoint: dict, endpoint_id: str
+) -> dict:
+    if not isinstance(parsed_answer, dict):
+        raise ValueError(
+            f"Phản hồi cho {endpoint_id} phải là một object JSON."
+        )
+
+    if "endpoint" in parsed_answer:
+        endpoint_result = parsed_answer["endpoint"]
+        if not isinstance(endpoint_result, dict):
+            raise ValueError(
+                f"Phản hồi cho {endpoint_id} phải có một object endpoint."
+            )
+    else:
+        endpoint_result = parsed_answer
+
+    if (
+        "endpoint_id" in endpoint_result
+        and endpoint_result["endpoint_id"] != endpoint_id
+    ):
+        raise ValueError(
+            f"Endpoint trả về không khớp với endpoint đầu vào: {endpoint_id}."
+        )
+
+    endpoint_result = dict(endpoint_result)
+    endpoint_result["endpoint_id"] = endpoint_id
+    for field in ("path", "method", "operation_id", "summary"):
+        if field in endpoint:
+            endpoint_result[field] = endpoint[field]
+
+    return endpoint_result
+
+
+def process_endpoint(index: int, static_context: str, endpoint: dict, system_prompt: str, output_schema: dict) -> tuple[int, str, dict, str, dict]:
     endpoint_id = endpoint.get("endpoint_id", f"endpoint_{index}")
     user_prompt = build_user_prompt(static_context, endpoint)
     answer, metrics = call_ollama(
@@ -273,19 +299,9 @@ def process_endpoint(
         endpoint_id=endpoint_id,
     )
     parsed_answer = json.loads(answer)
-    if (
-        not isinstance(parsed_answer, dict)
-        or not isinstance(parsed_answer.get("endpoint"), dict)
-    ):
-        raise ValueError(
-            f"Phản hồi cho {endpoint_id} phải có một object endpoint."
-        )
-
-    endpoint_result = parsed_answer["endpoint"]
-    if endpoint_result.get("endpoint_id") != endpoint_id:
-        raise ValueError(
-            f"Endpoint trả về không khớp với endpoint đầu vào: {endpoint_id}."
-        )
+    endpoint_result = _normalize_endpoint_result(
+        parsed_answer, endpoint, endpoint_id
+    )
 
     print(f"[{endpoint_id}] VALIDATION COMPLETED", flush=True)
     return index, endpoint_id, endpoint_result, answer, metrics
@@ -334,7 +350,7 @@ def main():
         endpoint_jobs = []
         current_index = 0
         for source, ir_data in ir_files:
-            static_context = build_static_context(source, ir_data)
+            selector = APIContextSelector(ir_data)
             for endpoint in ir_data["endpoints"]:
                 current_index += 1
                 endpoint_id = endpoint.get("endpoint_id", f"endpoint_{current_index}")
@@ -343,12 +359,22 @@ def main():
                     f"{endpoint_id} ({source.name})"
                 )
                 endpoint_jobs.append(
-                    (current_index, static_context, endpoint)
+                    (current_index, source, selector, endpoint)
                 )
 
-        results_by_index = {}
-        metrics_by_index = {}
-        for index, static_context, endpoint in endpoint_jobs:
+        # results_by_index = {}
+        # metrics_by_index = {}
+        endpoint_results = list()
+        endpoint_metrics = list()
+        for index, source, selector, endpoint in endpoint_jobs:
+            selected_context, debug = api_context_selector(
+                selector,
+                endpoint,
+                top_k=5,
+                hops=1,
+            )
+            # print(json.dumps(debug, ensure_ascii=False, indent=2))
+            static_context = build_static_context(source, selected_context)
             _, endpoint_id, endpoint_result, _, metrics = process_endpoint(
                 index,
                 static_context,
@@ -356,17 +382,20 @@ def main():
                 system_prompt,
                 output_schema,
             )
-            results_by_index[index] = {"endpoint": endpoint_result}
-            metrics_by_index[index] = {"endpoint_id": endpoint_id, **metrics}
+            # results_by_index[index] = {"endpoint": endpoint_result}
+            # metrics_by_index[index] = {"endpoint_id": endpoint_id, **metrics}
+            endpoint_results.append({"endpoint": endpoint_result})
+            endpoint_metrics.append({"endpoint_id": endpoint_id, **metrics})
+            
             print(f"\n[DONE {index}/{endpoint_count}] {endpoint_id}")
             print(json.dumps(metrics, ensure_ascii=False, indent=2))
 
-        endpoint_results = [
-            results_by_index[index] for index in sorted(results_by_index)
-        ]
-        endpoint_metrics = [
-            metrics_by_index[index] for index in sorted(metrics_by_index)
-        ]
+        # endpoint_results = [
+        #     results_by_index[index] for index in sorted(results_by_index)
+        # ]
+        # endpoint_metrics = [
+        #     metrics_by_index[index] for index in sorted(metrics_by_index)
+        # ]
 
         print("\n[STEP 4/4] Lưu kết quả...")
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")

@@ -1,0 +1,34 @@
+template_id: T11
+name: Baseline
+category: BASELINE
+
+description: >
+  Confirm that a permitted operation works under ordinary
+  conditions without asserting a security violation.
+
+applicability:
+  crud: ANY
+  requires_object_reference: false
+
+actors: [A]
+
+actor_constraints:
+  - PERMITTED(A, X)
+
+resources: [X]
+
+resource_constraints:
+  - FUNCTION(X)
+
+sequence:
+  - SETUP(X)
+  - X(A)
+  - VERIFY(X)
+
+precondition:
+  - PERMITTED(A, X)
+
+security_policy: []
+
+postcondition:
+  - SUCCEEDED(A, X)

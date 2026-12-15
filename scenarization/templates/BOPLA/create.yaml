@@ -1,0 +1,37 @@
+template_id: T08
+name: BOPLA Create
+category: BOPLA
+
+description: >
+  Test whether a restricted property is accepted when an actor
+  creates an object with an injected property value.
+
+applicability:
+  crud: CREATE
+  requires_object_reference: false
+
+actors: [B]
+
+actor_constraints: []
+
+resources: [o1, o2, f]
+
+resource_constraints:
+  - EQUIVALENT_CONTEXT(o1, o2)
+  - RESTRICTED(f, o2)
+
+sequence:
+  - C(B, o1)
+  - R(B, o1)
+  - C(B, o2, +f)
+  - R(B, o2)
+
+precondition:
+  - EQUIVALENT_CONTEXT(o1, o2)
+  - NOT PERMITTED(B, WRITE, f)
+
+security_policy:
+  - NOT PERMITTED(B, WRITE, f)
+
+postcondition:
+  - NOT ACCEPTED_VALUE(o2, f)

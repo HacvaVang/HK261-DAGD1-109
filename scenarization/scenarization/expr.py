@@ -5,10 +5,18 @@ import re
 from typing import Any, Iterator
 
 PREDICATES = {  # name -> số tham số
-    "EQ": 2, "NEQ": 2, "IN": 2,
-    "STATUS_IN": 2, "FIELD_EXISTS": 2, "FIELD_EQUALS": 3, "CONTAINS_VALUE": 2,
-    "SAME_RESOURCE": 2, "EXISTS": 1, "OWNS": 2,
-    "VALUE_UNCHANGED": 2, "VALUE_CHANGED": 2,
+    "EQ": 2,
+    "NEQ": 2,
+    "IN": 2,
+    "STATUS_IN": 2,
+    "FIELD_EXISTS": 2,
+    "FIELD_EQUALS": 3,
+    "CONTAINS_VALUE": 2,
+    "SAME_RESOURCE": 2,
+    "EXISTS": 1,
+    "OWNS": 2,
+    "VALUE_UNCHANGED": 2,
+    "VALUE_CHANGED": 2,
 }
 Expr = dict[str, Any]
 

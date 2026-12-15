@@ -46,7 +46,10 @@ def select_template(category: str, crud: str, test_kind: str | None):
     if test_kind and f"{category}_{test_kind}" in LIBRARY:
         return LIBRARY[f"{category}_{test_kind}"]
     table = {
-        "BOLA": {"R": "OBJECT_READ", "RM": "OBJECT_READ_MULTI", "U": "OBJECT_UPDATE", "D": "OBJECT_DELETE"},
+        "BOLA": {"R": "OBJECT_READ",
+                 "RM": "OBJECT_READ_MULTI",
+                 "U": "OBJECT_UPDATE",
+                 "D": "OBJECT_DELETE"},
         "BOPLA": {"R": "PROPERTY_READ", "RM": "PROPERTY_READ", "C": "CREATE_INJECTION", "U": "UPDATE_INJECTION"},
         "BFLA": {k: "FUNCTION_ACCESS" for k in ("C", "R", "RM", "U", "D", "NONE", "UNKNOWN")},
     }

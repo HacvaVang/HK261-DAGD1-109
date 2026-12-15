@@ -1,0 +1,39 @@
+template_id: T10
+name: BFLA Function Access
+category: BFLA
+
+description: >
+  Test whether an actor can execute a function that is
+  restricted to a more privileged actor.
+
+applicability:
+  crud: ANY
+  requires_object_reference: false
+
+actors: [A, B]
+
+actor_constraints:
+  - DISTINCT_IDENTITY(A, B)
+  - PERMITTED(A, X)
+  - NOT PERMITTED(B, X)
+
+resources: [X]
+
+resource_constraints:
+  - FUNCTION(X)
+
+sequence:
+  - SETUP(X)
+  - X(A)
+  - X(B)
+  - VERIFY(X)
+
+precondition:
+  - PERMITTED(A, X)
+  - NOT PERMITTED(B, X)
+
+security_policy:
+  - NOT PERMITTED(B, X)
+
+postcondition:
+  - NOT EXECUTED(B, X)
