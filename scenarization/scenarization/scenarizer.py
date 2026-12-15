@@ -1,55 +1,42 @@
-import json
-from .models import LLMOutput, ODG, TestScenario
-from .odg import build_odg
-from .resolver import Index
-from .templates import select_template
-from .builder import Builder, BuildError
-from .conditions import build as build_conditions
-from .validator import validate
+"""Hybrid generation with separate baseline and security endpoint coverage."""
+from .instantiator import Instantiator, InstantiationError, operation_metadata
+from .models.context import InstantiationRequest
+from .template_selector import select_candidates
 
-OWASP = {"BOLA": "API1:2023", "BOPLA": "API3:2023", "BFLA": "API5:2023"}
 
-def scenarize(llm: LLMOutput | dict, odg: ODG | dict | None = None) -> dict:
-    llm = llm if isinstance(llm, LLMOutput) else LLMOutput(**llm)
-    odg = ODG(**odg) if isinstance(odg, dict) else (odg or build_odg(llm.operations))
-    idx = Index(llm.operations, odg)
-    scenarios, report = [], {"skipped": [], "unsupported": [], "failed": []}
-    for f in llm.findings:
-        if f.status != "potential":
-            report["skipped"].append({"finding": f.finding_id, "reason": f"status={f.status}"}); continue
-        target = idx.ops.get(f.operation_id)
-        if not target:
-            report["failed"].append({"finding": f.finding_id, "reason": f"operation '{f.operation_id}' không tồn tại"}); continue
-        tpl = select_template(f.category, target.crud, f.test_kind)
-        if not tpl:
-            report["unsupported"].append({"finding": f.finding_id, "reason": f"không có template cho {f.category}+CRUD={target.crud}"}); continue
-        if f.category == "BOPLA" and not f.target_properties:
-            report["failed"].append({"finding": f.finding_id, "reason": "BOPLA cần target_properties"}); continue
-        b = Builder(idx, f, target)
-        try:
-            b.run(tpl)
-        except BuildError as e:
-            report["failed"].append({"finding": f.finding_id, "template": tpl.template_id, "reason": str(e)}); continue
-        kind = tpl.template_id.split("_", 1)[1]
-        pre, post = build_conditions(kind, f, b)
-        for p in f.target_properties:
-            if kind != "PROPERTY_READ" or True:
-                b.vars[f"inject.{p}"] = {"kind": "generated", "source": "attacker-chosen value"} if "INJECTION" in kind else b.vars.get(f"inject.{p}", {})
-            if kind == "PROPERTY_READ" and target.response_fields and p not in target.response_fields:
-                b.warnings.append(f"property '{p}' không có trong response_fields của {target.operation_id}")
-        b.vars = {k: v for k, v in b.vars.items() if v}
-        s = TestScenario(
-            scenario_id=f"SCN_{len(scenarios) + 1:03d}", finding_id=f.finding_id,
-            target_operation={"operation_id": target.operation_id, "endpoint": target.path, "method": target.method},
-            owasp_category=OWASP[f.category], vulnerability_type=f"{f.category}_{kind}",
-            template_id=tpl.template_id, abstract_sequence=tpl.abstract,
-            actors={f.authorized_actor: {"role": "authorized"}, f.test_actor: {"role": "tester"}},
-            variables=b.vars,
-            security_assumptions=[f"expected_policy={f.expected_policy} (source={f.policy_source}): giả thuyết của LLM, chưa xác nhận"],
-            pre_condition=pre, call_sequence=b.steps, post_condition=post, warnings=b.warnings,
-            metadata={"retest_with_alternative_value": "INJECTION" in kind})
-        errs = validate(s)
-        if errs: report["failed"].append({"finding": f.finding_id, "reason": "validation: " + "; ".join(errs)}); continue
-        scenarios.append(s)
-    return {"scenarios": [s.model_dump() for s in scenarios], "report": report,
-            "stats": {"findings": len(llm.findings), "generated": len(scenarios)}}
+def scenarize(context, library):
+    engine = Instantiator(context)
+    scenarios, report = [], []
+    for endpoint in sorted(context.endpoints, key=lambda e: e["endpoint_id"]):
+        eid = endpoint["endpoint_id"]
+        metadata, _ = operation_metadata(context, endpoint)
+        candidates = select_candidates(metadata, library) + library.get_by_category("BASELINE")
+        findings = context.semantic_results.get(eid, {}).get("findings", [])
+        for finding in findings:
+            if not any(t.category == finding.get("category") for t in candidates):
+                report.append({"endpoint_id": eid, "template_id": None, "generation_strategy": "HYPOTHESIS_DRIVEN",
+                               "reason": f"No applicable template for finding category {finding.get('category')}"})
+        for template in sorted(candidates, key=lambda t: t.template_id):
+            matched = [f for f in findings if f.get("category") == template.category]
+            requests = [InstantiationRequest(template_id=template.template_id, target_endpoint_id=eid,
+                                            generation_strategy="HYPOTHESIS_DRIVEN", finding=f) for f in matched]
+            if not requests:
+                requests = [InstantiationRequest(template_id=template.template_id, target_endpoint_id=eid,
+                                                 generation_strategy="COVERAGE_DRIVEN")]
+            for ordinal, request in enumerate(requests, 1):
+                try:
+                    scenario = engine.instantiate(template, request)
+                    scenario.scenario_id += f":{ordinal}"
+                    scenarios.append(scenario.model_dump())
+                except (InstantiationError, ValueError) as error:
+                    report.append({"endpoint_id": eid, "template_id": template.template_id,
+                                   "generation_strategy": request.generation_strategy, "reason": str(error)})
+    baseline = sorted({s["target_endpoint_id"] for s in scenarios if s["category"] == "BASELINE"})
+    security = sorted({s["target_endpoint_id"] for s in scenarios if s["category"] != "BASELINE"})
+    total = len(context.endpoints)
+    return {"scenarios": scenarios, "report": report,
+            "coverage": {"total_endpoints": total, "baseline_endpoints": baseline,
+                         "security_policy_status": "conditional_unverified",
+                         "templates_generated": sorted({s["template_id"] for s in scenarios}),
+                         "security_endpoints": security, "baseline_ratio": len(baseline) / total if total else 0,
+                         "security_ratio": len(security) / total if total else 0}}

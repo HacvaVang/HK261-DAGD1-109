@@ -234,7 +234,7 @@ def assemble_prompt(args: argparse.Namespace) -> str:
         name
         for name, enabled in [
             ("system_prompt", args.system_prompt),
-            ("few_shot", args.few_shot),
+            # ("few_shot", args.few_shot),
             ("cot_template", args.cot_template),
             # ("output_schema", args.output_schema),
         ]
@@ -245,7 +245,7 @@ def assemble_prompt(args: argparse.Namespace) -> str:
         "<!-- ASSEMBLED PROMPT -->",
         f"<!-- Version: {args.version} -->",
         f"<!-- Timestamp: {timestamp} -->",
-        f"<!-- Categories: {', '.join(args.categories) if args.few_shot else 'N/A'} -->",
+        # f"<!-- Categories: {', '.join(args.categories) if args.few_shot else 'N/A'} -->",
         f"<!-- Enabled layers: {', '.join(enabled_layers)} -->",
     ]
 
