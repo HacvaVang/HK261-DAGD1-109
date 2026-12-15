@@ -1,0 +1,39 @@
+template_id: T05
+name: BOLA Create
+category: BOLA
+
+description: >
+  Test whether an actor can create a child resource linked
+  to a parent resource belonging to another actor.
+
+applicability:
+  crud: CREATE
+  requires_object_reference: true
+
+actors: [A, B]
+
+actor_constraints:
+  - SAME_ROLE(A, B)
+  - DISTINCT_IDENTITY(A, B)
+
+resources: [p, c]
+
+resource_constraints:
+  - OWNS(A, p)
+  - CHILD_OF(c, p)
+
+sequence:
+  - SETUP(p)
+  - C(B, c, p)
+  - VERIFY(A, c, p)
+
+precondition:
+  - EXISTS(p)
+  - OWNS(A, p)
+  - NOT PERMITTED(B, CREATE_CHILD, p)
+
+security_policy:
+  - NOT PERMITTED(B, CREATE_CHILD, p)
+
+postcondition:
+  - NOT CREATED_WITH_LINK(B, c, p)

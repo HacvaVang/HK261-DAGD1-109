@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/llm-security-assessment-v4.schema.json",
+  "title": "LLM OpenAPI IR Single Endpoint Security Assessment V4",
+  "description": "One endpoint per request. Endpoint identity is bound externally by Mapping. Always retain semantic metadata. Findings are hypotheses, not verified vulnerabilities. Do not invent unknown information.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "semantic_metadata",
+    "status",
+    "findings"
+  ],
+  "properties": {
+    "semantic_metadata": {
+      "$ref": "#/$defs/semanticMetadata"
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "BOLA",
+        "BFLA",
+        "BOPLA"
+      ],
+      "properties": {
+        "BOLA": {
+          "type": "string",
+          "enum": [
+            "potential",
+            "insufficient_information",
+            "no_indicator"
+          ],
+          "description": "Potential: at least one evidence-based finding; insufficient_information: IR lacks enough information for a supported finding; no_indicator: no notable indicator found in the available IR."
+        },
+        "BFLA": {
+          "type": "string",
+          "enum": [
+            "potential",
+            "insufficient_information",
+            "no_indicator"
+          ],
+          "description": "Potential: at least one evidence-based finding; insufficient_information: IR lacks enough information for a supported finding; no_indicator: no notable indicator found in the available IR."
+        },
+        "BOPLA": {
+          "type": "string",
+          "enum": [
+            "potential",
+            "insufficient_information",
+            "no_indicator"
+          ],
+          "description": "Potential: at least one evidence-based finding; insufficient_information: IR lacks enough information for a supported finding; no_indicator: no notable indicator found in the available IR."
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "required": [
+              "BOLA"
+            ],
+            "properties": {
+              "BOLA": {
+                "const": "potential"
+              }
+            }
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "category"
+              ],
+              "properties": {
+                "category": {
+                  "const": "BOLA"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "findings": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "category"
+                ],
+                "properties": {
+                  "category": {
+                    "const": "BOLA"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "required": [
+              "BFLA"
+            ],
+            "properties": {
+              "BFLA": {
+                "const": "potential"
+              }
+            }
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "category"
+              ],
+              "properties": {
+                "category": {
+                  "const": "BFLA"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "findings": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "category"
+                ],
+                "properties": {
+                  "category": {
+                    "const": "BFLA"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "required": [
+              "BOPLA"
+            ],
+            "properties": {
+              "BOPLA": {
+                "const": "potential"
+              }
+            }
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "category"
+              ],
+              "properties": {
+                "category": {
+                  "const": "BOPLA"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "findings": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "category"
+                ],
+                "properties": {
+                  "category": {
+                    "const": "BOPLA"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "security_hypothesis",
+        "evidence",
+        "reasoning",
+        "missing_information",
+        "confidence",
+        "testing_context"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "BOLA",
+            "BFLA",
+            "BOPLA"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "description": "Traceable observations from OpenAPI IR; missing declarations alone do not prove missing backend checks."
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concise evidence-based justification; do not repeat the hypothesis."
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Unknown implementation or business-rule details that limit the assessment."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Qualitative strength of evidence supporting the hypothesis; not a numeric probability."
+        },
+        "security_hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "testing_context": {
+          "$ref": "#/$defs/testingContext"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "BOLA"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "testing_context": {
+                "properties": {
+                  "test_kind": {
+                    "enum": [
+                      "OBJECT_ACCESS",
+                      "UNKNOWN"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "BFLA"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "testing_context": {
+                "properties": {
+                  "test_kind": {
+                    "enum": [
+                      "FUNCTION_ACCESS",
+                      "UNKNOWN"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "BOPLA"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "testing_context": {
+                "properties": {
+                  "test_kind": {
+                    "enum": [
+                      "PROPERTY_READ",
+                      "PROPERTY_WRITE",
+                      "UNKNOWN"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_path",
+        "observed_value",
+        "evidence_type"
+      ],
+      "properties": {
+        "source_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path/reference to the exact element in the input OpenAPI IR; path syntax must match the IR convention."
+        },
+        "observed_value": {
+          "description": "Observed IR value. For missing_declaration, use null to represent absence."
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "specification_value",
+            "missing_declaration"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "missing_declaration"
+              }
+            },
+            "required": [
+              "evidence_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "observed_value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "semanticMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crud",
+        "action",
+        "resource_type",
+        "resource_identifiers",
+        "state_effect",
+        "evidence"
+      ],
+      "properties": {
+        "crud": {
+          "type": "string",
+          "enum": [
+            "CREATE",
+            "READ",
+            "READ_MULTI",
+            "UPDATE",
+            "DELETE",
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resource_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resource_identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "location",
+              "source_path"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string",
+                "enum": [
+                  "path",
+                  "query",
+                  "header",
+                  "body",
+                  "response",
+                  "unknown"
+                ]
+              },
+              "source_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "state_effect": {
+          "type": "string",
+          "enum": [
+            "RESOURCE_CREATED",
+            "RESOURCE_MODIFIED",
+            "RESOURCE_DELETED",
+            "DATA_READ",
+            "OTHER",
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "testingContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test_kind",
+        "target_identifiers",
+        "target_properties",
+        "authorized_actor",
+        "test_actor",
+        "expected_policy",
+        "policy_source",
+        "policy_evidence"
+      ],
+      "properties": {
+        "test_kind": {
+          "type": "string",
+          "enum": [
+            "OBJECT_ACCESS",
+            "PROPERTY_READ",
+            "PROPERTY_WRITE",
+            "FUNCTION_ACCESS",
+            "UNKNOWN"
+          ]
+        },
+        "target_identifiers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target_properties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "authorized_actor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_actor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_policy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policy_source": {
+          "type": "string",
+          "enum": [
+            "documented",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "policy_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    }
+  }
+}

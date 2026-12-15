@@ -1,0 +1,40 @@
+template_id: T04
+name: BOLA Delete
+category: BOLA
+
+description: >
+  Test whether an actor can delete an object belonging
+  to another actor.
+
+applicability:
+  crud: DELETE
+  requires_object_reference: true
+
+actors: [A, B]
+
+actor_constraints:
+  - SAME_ROLE(A, B)
+  - DISTINCT_IDENTITY(A, B)
+
+resources: [o]
+
+resource_constraints:
+  - OWNS(A, o)
+
+sequence:
+  - C(A, o)
+  - R(A, o)
+  - D(B, o)
+  - R(A, o)
+
+precondition:
+  - EXISTS(o)
+  - OWNS(A, o)
+  - READ_SUCCEEDED(A, o)
+  - NOT PERMITTED(B, DELETE, o)
+
+security_policy:
+  - NOT PERMITTED(B, DELETE, o)
+
+postcondition:
+  - EXISTS(o)

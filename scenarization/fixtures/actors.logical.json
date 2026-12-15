@@ -1,0 +1,5 @@
+[
+  {"actor_id": "BASIC_USER_1", "role": "user", "credentials_source": "external"},
+  {"actor_id": "BASIC_USER_2", "role": "user", "credentials_source": "external"},
+  {"actor_id": "ADMIN", "role": "admin", "credentials_source": "external"}
+]

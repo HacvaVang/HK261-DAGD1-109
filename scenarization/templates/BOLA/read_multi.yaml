@@ -1,0 +1,38 @@
+template_id: T02
+name: BOLA Read Multiple
+category: BOLA
+
+description: >
+  Test whether an actor can read restricted objects
+  belonging to another actor through a collection response.
+
+applicability:
+  crud: READ_MULTI
+  requires_object_reference: false
+
+actors: [A, B]
+
+actor_constraints:
+  - SAME_ROLE(A, B)
+  - DISTINCT_IDENTITY(A, B)
+
+resources: [o]
+
+resource_constraints:
+  - OWNS(A, o)
+
+sequence:
+  - C(A, o)
+  - RM(A)
+  - RM(B)
+
+precondition:
+  - EXISTS(o)
+  - OWNS(A, o)
+  - READ_MULTI_SUCCEEDED(A)
+
+security_policy:
+  - NOT PERMITTED(B, READ_MULTI, o)
+
+postcondition:
+  - NOT DISCLOSED_TO(B, o)

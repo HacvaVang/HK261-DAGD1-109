@@ -1,0 +1,296 @@
+{
+  "$defs": {
+    "CallStep": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "title": "Step Id",
+          "type": "string"
+        },
+        "endpoint_id": {
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "actor": {
+          "title": "Actor",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "SETUP",
+            "AUTHENTICATION",
+            "BASELINE",
+            "SECURITY_TEST",
+            "VERIFICATION"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "request": {
+          "additionalProperties": true,
+          "title": "Request",
+          "type": "object"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "extract": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Extract",
+          "type": "object"
+        }
+      },
+      "required": [
+        "step_id",
+        "endpoint_id",
+        "actor",
+        "purpose"
+      ],
+      "title": "CallStep",
+      "type": "object"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "negated": {
+          "default": false,
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "arguments": {
+          "items": {
+            "$ref": "#/$defs/Term"
+          },
+          "title": "Arguments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "actor",
+            "resource",
+            "property",
+            "operation",
+            "step",
+            "variable",
+            "literal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "Term",
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "generated",
+            "external",
+            "extracted"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "schema_definition": {
+          "additionalProperties": true,
+          "title": "Schema Definition",
+          "type": "object"
+        },
+        "produced_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Produced By"
+        },
+        "extraction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extraction"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Id"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Variable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "template_id": {
+      "title": "Template Id",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "BOLA",
+        "BOPLA",
+        "BFLA",
+        "BASELINE"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "target_endpoint_id": {
+      "title": "Target Endpoint Id",
+      "type": "string"
+    },
+    "generation_strategy": {
+      "enum": [
+        "HYPOTHESIS_DRIVEN",
+        "COVERAGE_DRIVEN"
+      ],
+      "title": "Generation Strategy",
+      "type": "string"
+    },
+    "actors": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Actors",
+      "type": "object"
+    },
+    "variables": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Variable"
+      },
+      "title": "Variables",
+      "type": "object"
+    },
+    "bindings": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Bindings",
+      "type": "object"
+    },
+    "call_sequence": {
+      "items": {
+        "$ref": "#/$defs/CallStep"
+      },
+      "title": "Call Sequence",
+      "type": "array"
+    },
+    "precondition": {
+      "items": {
+        "$ref": "#/$defs/Predicate"
+      },
+      "title": "Precondition",
+      "type": "array"
+    },
+    "security_policy": {
+      "items": {
+        "$ref": "#/$defs/Predicate"
+      },
+      "title": "Security Policy",
+      "type": "array"
+    },
+    "postcondition": {
+      "items": {
+        "$ref": "#/$defs/Predicate"
+      },
+      "title": "Postcondition",
+      "type": "array"
+    },
+    "precondition_before": {
+      "title": "Precondition Before",
+      "type": "string"
+    },
+    "policy_source": {
+      "default": "inferred",
+      "title": "Policy Source",
+      "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": true,
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "template_id",
+    "category",
+    "target_endpoint_id",
+    "generation_strategy",
+    "actors",
+    "variables",
+    "bindings",
+    "call_sequence",
+    "precondition",
+    "security_policy",
+    "postcondition",
+    "precondition_before"
+  ],
+  "title": "AbstractTestScenario",
+  "type": "object"
+}

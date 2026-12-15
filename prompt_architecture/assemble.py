@@ -58,8 +58,8 @@ ALL_CATEGORIES = [
 ]
 
 LAYER_FILES = {
-    "system_prompt": LAYERS_DIR / "01_system_prompt.md",
-    "cot_template": LAYERS_DIR / "03_cot_template.md",
+    "system_prompt": LAYERS_DIR / "01_system_prompt.v2.md",
+    "cot_template": LAYERS_DIR / "03_reasoning_template.md",
     # "output_schema": LAYERS_DIR / "04_output.schema.json",
 }
 
@@ -234,7 +234,7 @@ def assemble_prompt(args: argparse.Namespace) -> str:
         name
         for name, enabled in [
             ("system_prompt", args.system_prompt),
-            ("few_shot", args.few_shot),
+            # ("few_shot", args.few_shot),
             ("cot_template", args.cot_template),
             # ("output_schema", args.output_schema),
         ]
@@ -245,7 +245,7 @@ def assemble_prompt(args: argparse.Namespace) -> str:
         "<!-- ASSEMBLED PROMPT -->",
         f"<!-- Version: {args.version} -->",
         f"<!-- Timestamp: {timestamp} -->",
-        f"<!-- Categories: {', '.join(args.categories) if args.few_shot else 'N/A'} -->",
+        # f"<!-- Categories: {', '.join(args.categories) if args.few_shot else 'N/A'} -->",
         f"<!-- Enabled layers: {', '.join(enabled_layers)} -->",
     ]
 

@@ -1,0 +1,40 @@
+template_id: T03
+name: BOLA Update
+category: BOLA
+
+description: >
+  Test whether an actor can update an object belonging
+  to another actor.
+
+applicability:
+  crud: UPDATE
+  requires_object_reference: true
+
+actors: [A, B]
+
+actor_constraints:
+  - SAME_ROLE(A, B)
+  - DISTINCT_IDENTITY(A, B)
+
+resources: [o]
+
+resource_constraints:
+  - OWNS(A, o)
+
+sequence:
+  - C(A, o)
+  - R(A, o)
+  - U(B, o)
+  - R(A, o)
+
+precondition:
+  - EXISTS(o)
+  - OWNS(A, o)
+  - READ_SUCCEEDED(A, o)
+  - NOT PERMITTED(B, UPDATE, o)
+
+security_policy:
+  - NOT PERMITTED(B, UPDATE, o)
+
+postcondition:
+  - VALUE_UNCHANGED(o)

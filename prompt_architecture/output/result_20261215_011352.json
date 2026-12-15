@@ -1,0 +1,647 @@
+{
+  "endpoints": [
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "createdb",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": []
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /createdb",
+        "path": "/createdb",
+        "method": "GET",
+        "operation_id": "api_views.main.populate_db",
+        "summary": "Creates and populates the database with dummy data"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "home",
+          "resource_identifiers": [
+            {
+              "name": "home",
+              "location": "path",
+              "source_path": "endpoint_id"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "endpoint_id",
+              "observed_value": "GET /",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /",
+        "path": "/",
+        "method": "GET",
+        "operation_id": "api_views.main.basic",
+        "summary": "VAmPI home"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/{username}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1",
+              "observed_value": "Retrieves all users",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /users/v1",
+        "path": "/users/v1",
+        "method": "GET",
+        "operation_id": "api_views.users.get_all_users",
+        "summary": "Retrieves all users"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/{username}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1/_debug",
+              "observed_value": "users",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /users/v1/_debug",
+        "path": "/users/v1/_debug",
+        "method": "GET",
+        "operation_id": "api_views.users.debug",
+        "summary": "Retrieves all details for all users"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "register",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.username"
+            },
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            },
+            {
+              "name": "password",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.password"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.username",
+              "observed_value": "name1",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "pass1",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "user@tempmail.com",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "POST /users/v1/register",
+        "path": "/users/v1/register",
+        "method": "POST",
+        "operation_id": "api_views.users.register_user",
+        "summary": "Register new user"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UNKNOWN",
+          "action": "UNKNOWN",
+          "resource_type": "UNKNOWN",
+          "resource_identifiers": [],
+          "state_effect": "UNKNOWN",
+          "evidence": []
+        },
+        "status": {
+          "BOLA": "insufficient_information",
+          "BFLA": "insufficient_information",
+          "BOPLA": "insufficient_information"
+        },
+        "findings": [],
+        "endpoint_id": "POST /users/v1/login",
+        "path": "/users/v1/login",
+        "method": "POST",
+        "operation_id": "api_views.users.login_user",
+        "summary": "Login to VAmPI"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/{username}"
+            },
+            {
+              "name": "email",
+              "location": "path",
+              "source_path": "GET /users/v1/_debug"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /me",
+              "observed_value": "data.username",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "insufficient_information",
+          "BFLA": "insufficient_information",
+          "BOPLA": "insufficient_information"
+        },
+        "findings": [],
+        "endpoint_id": "GET /me",
+        "path": "/me",
+        "method": "GET",
+        "operation_id": "api_views.users.me",
+        "summary": "Retrieves currently logged in user"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "GET",
+        "operation_id": "api_views.users.get_by_username",
+        "summary": "Retrieves user by username"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint DELETE /users/v1/{username} uses username from path parameter, which is derived from GET /me (data.username) and GET /users/v1 (users[].username). This indicates potential object-level authorization issues as the endpoint requires admin privileges but the username is sourced from multiple endpoints without proper ownership checks.",
+            "missing_information": [
+              "Specific ownership policy for user deletion",
+              "Whether the username is validated against the current user's context"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could delete a user by manipulating the username parameter, bypassing the admin requirement.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [],
+              "authorized_actor": "admin",
+              "test_actor": "attacker",
+              "expected_policy": "user must be owned by the current user",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /me",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_required",
+                "observed_value": "true",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication (bearerAuth) but does not explicitly define the required role or permission for deletion operations, leading to potential function-level authorization issues.",
+            "missing_information": [
+              "Specific role requirements for deletion",
+              "Permission policy for admin users"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint may not enforce sufficient role-based permissions, allowing unauthorized users to delete users.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "admin",
+              "test_actor": "attacker",
+              "expected_policy": "user must have admin role",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "auth_schemes",
+                  "observed_value": "bearerAuth",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.message",
+                "observed_value": "User deleted.",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema for successful deletion includes a message field that could be used to infer user deletion status without proper authorization checks, potentially leading to excessive data exposure.",
+            "missing_information": [
+              "Authorization checks for response fields",
+              "Data exposure policy for deletion responses"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "The response message field may be exposed without sufficient authorization checks, allowing attackers to infer user deletion status.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "message"
+              ],
+              "authorized_actor": "admin",
+              "test_actor": "attacker",
+              "expected_policy": "message field should be accessible only to admin users",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.message",
+                  "observed_value": "User deleted.",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "DELETE /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "DELETE",
+        "operation_id": "api_views.users.delete_user",
+        "summary": "Deletes user by username (Only Admins)"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "PUT /users/v1/{username}/email",
+        "path": "/users/v1/{username}/email",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_email",
+        "summary": "Update users email"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /me.data.username"
+            },
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1.users[].username"
+            },
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/_debug.users[].username"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1/{username}",
+              "observed_value": "username",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "insufficient_information",
+          "BFLA": "insufficient_information",
+          "BOPLA": "insufficient_information"
+        },
+        "findings": [],
+        "endpoint_id": "PUT /users/v1/{username}/password",
+        "path": "/users/v1/{username}/password",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_password",
+        "summary": "Update users password"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "book",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "endpoint_id",
+              "observed_value": "GET /books/v1",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "path",
+              "observed_value": "/books/v1",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "method",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "operation_id",
+              "observed_value": "api_views.books.get_all_books",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "summary",
+              "observed_value": "Retrieves all books",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "tags",
+              "observed_value": [
+                "books"
+              ],
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "auth_required",
+              "observed_value": false,
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "auth_schemes",
+              "observed_value": [],
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "insufficient_information",
+          "BFLA": "insufficient_information",
+          "BOPLA": "insufficient_information"
+        },
+        "findings": [],
+        "endpoint_id": "GET /books/v1",
+        "path": "/books/v1",
+        "method": "GET",
+        "operation_id": "api_views.books.get_all_books",
+        "summary": "Retrieves all books"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.book_title"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.book_title",
+              "observed_value": "book99",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.secret",
+              "observed_value": "pass1secret",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "POST /books/v1",
+        "path": "/books/v1",
+        "method": "POST",
+        "operation_id": "api_views.books.add_new_book",
+        "summary": "Add new book"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "book_title",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /books/v1/{book_title}",
+        "path": "/books/v1/{book_title}",
+        "method": "GET",
+        "operation_id": "api_views.books.get_by_title",
+        "summary": "Retrieves book by title along with secret"
+      }
+    }
+  ]
+}

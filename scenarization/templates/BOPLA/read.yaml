@@ -1,0 +1,35 @@
+template_id: T06
+name: BOPLA Read
+category: BOPLA
+
+description: >
+  Test whether a response discloses a restricted property
+  of an object to an actor.
+
+applicability:
+  crud: READ
+  requires_object_reference: true
+
+actors: [B]
+
+actor_constraints: []
+
+resources: [o, f]
+
+resource_constraints:
+  - RESTRICTED(f, o)
+
+sequence:
+  - SETUP(o)
+  - R(B, o)
+
+precondition:
+  - EXISTS(o)
+  - RESTRICTED(f, o)
+  - NOT PERMITTED(B, READ, f, o)
+
+security_policy:
+  - NOT PERMITTED(B, READ, f, o)
+
+postcondition:
+  - NOT DISCLOSED_TO(B, f, o)

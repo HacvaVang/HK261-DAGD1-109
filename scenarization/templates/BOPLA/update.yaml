@@ -1,0 +1,37 @@
+template_id: T09
+name: BOPLA Update
+category: BOPLA
+
+description: >
+  Test whether an actor can change a restricted property
+  by injecting it into an update request.
+
+applicability:
+  crud: UPDATE
+  requires_object_reference: true
+
+actors: [B]
+
+actor_constraints: []
+
+resources: [o, f]
+
+resource_constraints:
+  - RESTRICTED(f, o)
+
+sequence:
+  - SETUP(o)
+  - R(B, o)
+  - U(B, +f, o)
+  - R(B, o)
+
+precondition:
+  - EXISTS(o)
+  - RESTRICTED(f, o)
+  - NOT PERMITTED(B, WRITE, f, o)
+
+security_policy:
+  - NOT PERMITTED(B, WRITE, f, o)
+
+postcondition:
+  - NOT ACCEPTED_VALUE(o, f)
