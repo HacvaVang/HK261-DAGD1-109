@@ -1,0 +1,209 @@
+{
+ "app": "Damn Vulnerable RESTaurant",
+ "spec": "specs/restaurant-openapi.json",
+ "blind": false,
+ "convention": {
+  "actions": "list: GET trả nhiều thể hiện của tài nguyên; read: GET trả một thể hiện (theo id hoặc tài nguyên của chính người gọi như /me, /profile); create: tạo thể hiện mới (kể cả đăng ký tài khoản = tạo user); update: sửa thể hiện đã có; delete: xóa; action: thao tác khác (đăng nhập, OTP, kiểm tra, áp mã, healthcheck...).",
+  "resource": "Danh từ số ít, chữ thường, các từ nối bằng '_'. null = không gắn với tài nguyên cụ thể (luồng xác thực, healthcheck): không chấm tên tài nguyên.",
+  "ambiguous": "Khi đặc tả cho phép nhiều cách hiểu hợp lý, ghi mọi nhãn chấp nhận được; đúng nếu đầu ra nằm trong danh sách.",
+  "protocol": "Viết chỉ từ đặc tả (path, method, summary) và tài liệu của ứng dụng, KHÔNG nhìn đầu ra của resource_tree."
+ },
+ "operations": [
+  {
+   "endpoint": "GET /healthcheck",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /menu",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "menu",
+    "menu_item",
+    "item"
+   ]
+  },
+  {
+   "endpoint": "PUT /menu",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "menu",
+    "menu_item",
+    "item"
+   ]
+  },
+  {
+   "endpoint": "DELETE /menu/{item_id}",
+   "accepted_actions": [
+    "delete"
+   ],
+   "accepted_resources": [
+    "menu",
+    "menu_item",
+    "item"
+   ]
+  },
+  {
+   "endpoint": "PUT /menu/{item_id}",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "menu",
+    "menu_item",
+    "item"
+   ]
+  },
+  {
+   "endpoint": "POST /orders",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "GET /orders",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "GET /orders/{order_id}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "order"
+   ]
+  },
+  {
+   "endpoint": "GET /orders/status/{order_id}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "order",
+    "status",
+    "order_status"
+   ]
+  },
+  {
+   "endpoint": "GET /profile",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "profile",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "PUT /profile",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "profile",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "PATCH /profile",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "profile",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /token",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /register",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /reset-password",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /reset-password/new-password",
+   "accepted_actions": [
+    "action",
+    "update"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /admin/stats/disk",
+   "accepted_actions": [
+    "read",
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "PUT /users/update_role",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "user",
+    "role"
+   ]
+  },
+  {
+   "endpoint": "GET /referral-code",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "referral_code",
+    "code",
+    "referral"
+   ]
+  },
+  {
+   "endpoint": "POST /apply-referral",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /discount-coupons",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "discount_coupon",
+    "coupon"
+   ]
+  }
+ ]
+}

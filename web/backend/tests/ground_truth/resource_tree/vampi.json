@@ -1,0 +1,135 @@
+{
+ "app": "vAmPI",
+ "spec": "specs/vampi-openapi3.yml",
+ "blind": false,
+ "convention": {
+  "actions": "list: GET trả nhiều thể hiện của tài nguyên; read: GET trả một thể hiện (theo id hoặc tài nguyên của chính người gọi như /me, /profile); create: tạo thể hiện mới (kể cả đăng ký tài khoản = tạo user); update: sửa thể hiện đã có; delete: xóa; action: thao tác khác (đăng nhập, OTP, kiểm tra, áp mã, healthcheck...).",
+  "resource": "Danh từ số ít, chữ thường, các từ nối bằng '_'. null = không gắn với tài nguyên cụ thể (luồng xác thực, healthcheck): không chấm tên tài nguyên.",
+  "ambiguous": "Khi đặc tả cho phép nhiều cách hiểu hợp lý, ghi mọi nhãn chấp nhận được; đúng nếu đầu ra nằm trong danh sách.",
+  "protocol": "Viết chỉ từ đặc tả (path, method, summary) và tài liệu của ứng dụng, KHÔNG nhìn đầu ra của resource_tree."
+ },
+ "operations": [
+  {
+   "endpoint": "GET /createdb",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /users/v1",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "GET /users/v1/_debug",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /users/v1/register",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /users/v1/login",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "GET /me",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "GET /users/v1/{username}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "DELETE /users/v1/{username}",
+   "accepted_actions": [
+    "delete"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "PUT /users/v1/{username}/email",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "user",
+    "email"
+   ]
+  },
+  {
+   "endpoint": "PUT /users/v1/{username}/password",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "user",
+    "password"
+   ]
+  },
+  {
+   "endpoint": "GET /books/v1",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "book"
+   ]
+  },
+  {
+   "endpoint": "POST /books/v1",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "book"
+   ]
+  },
+  {
+   "endpoint": "GET /books/v1/{book_title}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "book"
+   ]
+  }
+ ]
+}

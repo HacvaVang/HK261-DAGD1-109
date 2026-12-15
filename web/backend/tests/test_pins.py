@@ -16,6 +16,7 @@ PINNED = {
     "petstore3.yaml": "57a3cdd1218cca97ccb10e9a2b294764a327af60d75e877fd14dcac8757664d9",
     "restaurant-openapi.json": "97ad8622bae2a589c0384617ccd19ed46bd996fa06ff4ceb4af096637909442b",
     "petclinic-openapi.yml": "a1a8ee2f853ebd8af89cd5a958158ac16550b5627da1cf59dca9736e95a597f4",
+    "conduit-openapi.yml": "c5d1cfc6fad0d4c93d3294248e6521849255e17c084e5673204228154e80939b",
 }
 
 
