@@ -1,0 +1,196 @@
+{
+ "app": "RealWorld Conduit",
+ "spec": "specs/conduit-openapi.yml",
+ "blind": true,
+ "note": "Đặc tả lấy từ gothinkster/realworld (specs/api/openapi.yml), sha256 c5d1cfc6fad0d4c93d3294248e6521849255e17c084e5673204228154e80939b. Ground truth viết xong ngày 2026-12-15 TRƯỚC khi chạy parser lần nào.",
+ "convention": {
+  "actions": "list: GET trả nhiều thể hiện của tài nguyên; read: GET trả một thể hiện (theo id hoặc tài nguyên của chính người gọi như /me, /profile); create: tạo thể hiện mới (kể cả đăng ký tài khoản = tạo user); update: sửa thể hiện đã có; delete: xóa; action: thao tác khác (đăng nhập, OTP, kiểm tra, áp mã, healthcheck...).",
+  "resource": "Danh từ số ít, chữ thường, các từ nối bằng '_'. null = không gắn với tài nguyên cụ thể (luồng xác thực, healthcheck): không chấm tên tài nguyên.",
+  "ambiguous": "Khi đặc tả cho phép nhiều cách hiểu hợp lý, ghi mọi nhãn chấp nhận được; đúng nếu đầu ra nằm trong danh sách.",
+  "protocol": "Viết chỉ từ đặc tả (path, method, summary) và tài liệu của ứng dụng, KHÔNG nhìn đầu ra của resource_tree."
+ },
+ "operations": [
+  {
+   "endpoint": "POST /users/login",
+   "accepted_actions": [
+    "action"
+   ],
+   "accepted_resources": null
+  },
+  {
+   "endpoint": "POST /users",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "GET /user",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "PUT /user",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "user"
+   ]
+  },
+  {
+   "endpoint": "GET /profiles/{username}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "profile",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "POST /profiles/{username}/follow",
+   "accepted_actions": [
+    "action",
+    "create"
+   ],
+   "accepted_resources": [
+    "profile",
+    "follow",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "DELETE /profiles/{username}/follow",
+   "accepted_actions": [
+    "action",
+    "delete"
+   ],
+   "accepted_resources": [
+    "profile",
+    "follow",
+    "user"
+   ]
+  },
+  {
+   "endpoint": "GET /articles/feed",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "article"
+   ]
+  },
+  {
+   "endpoint": "GET /articles",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "article"
+   ]
+  },
+  {
+   "endpoint": "POST /articles",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "article"
+   ]
+  },
+  {
+   "endpoint": "GET /articles/{slug}",
+   "accepted_actions": [
+    "read"
+   ],
+   "accepted_resources": [
+    "article"
+   ]
+  },
+  {
+   "endpoint": "PUT /articles/{slug}",
+   "accepted_actions": [
+    "update"
+   ],
+   "accepted_resources": [
+    "article"
+   ]
+  },
+  {
+   "endpoint": "DELETE /articles/{slug}",
+   "accepted_actions": [
+    "delete"
+   ],
+   "accepted_resources": [
+    "article"
+   ]
+  },
+  {
+   "endpoint": "GET /articles/{slug}/comments",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "comment"
+   ]
+  },
+  {
+   "endpoint": "POST /articles/{slug}/comments",
+   "accepted_actions": [
+    "create"
+   ],
+   "accepted_resources": [
+    "comment"
+   ]
+  },
+  {
+   "endpoint": "DELETE /articles/{slug}/comments/{id}",
+   "accepted_actions": [
+    "delete"
+   ],
+   "accepted_resources": [
+    "comment"
+   ]
+  },
+  {
+   "endpoint": "POST /articles/{slug}/favorite",
+   "accepted_actions": [
+    "action",
+    "create",
+    "update"
+   ],
+   "accepted_resources": [
+    "article",
+    "favorite"
+   ]
+  },
+  {
+   "endpoint": "DELETE /articles/{slug}/favorite",
+   "accepted_actions": [
+    "action",
+    "delete",
+    "update"
+   ],
+   "accepted_resources": [
+    "article",
+    "favorite"
+   ]
+  },
+  {
+   "endpoint": "GET /tags",
+   "accepted_actions": [
+    "list"
+   ],
+   "accepted_resources": [
+    "tag"
+   ]
+  }
+ ]
+}
