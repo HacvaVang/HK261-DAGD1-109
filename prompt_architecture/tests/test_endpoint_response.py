@@ -1,10 +1,13 @@
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import test_prompt
 from test_prompt import _normalize_endpoint_result
+from api_context_selector import APIContextSelector, api_context_selector
 
 
 class NormalizeEndpointResultTests(unittest.TestCase):
@@ -60,6 +63,62 @@ class NormalizeEndpointResultTests(unittest.TestCase):
             _normalize_endpoint_result(
                 parsed_answer, self.endpoint, self.endpoint["endpoint_id"]
             )
+
+
+class OutputDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        self.original_result_dir = test_prompt.RESULT_DIR
+
+    def tearDown(self):
+        test_prompt.RESULT_DIR = self.original_result_dir
+
+    def test_creates_folder_from_model_and_ir_title(self):
+        with TemporaryDirectory() as temp_dir:
+            test_prompt.RESULT_DIR = Path(temp_dir)
+            output_directory = test_prompt.create_output_directory(
+                "llama3.1:8b",
+                "VAmPI",
+            )
+
+            self.assertEqual(
+                output_directory,
+                Path(temp_dir) / "llama3.1_8b_VAmPI",
+            )
+            self.assertTrue(output_directory.is_dir())
+
+
+class APIContextSelectorTests(unittest.TestCase):
+    def setUp(self):
+        self.ir_data = {
+            "endpoints": [
+                {"endpoint_id": "GET /users", "path": "/users", "method": "GET"},
+            ],
+            "dependency_stats": {
+                "edges": [],
+                "stats": {"login_endpoint": None},
+            },
+            "resource_tree": {
+                "root": {
+                    "kind": "root",
+                    "path": "/",
+                    "children": [],
+                    "operations": [],
+                    "id_sources": [],
+                },
+            },
+        }
+
+    def test_selector_has_no_similarity_output(self):
+        selector = APIContextSelector(self.ir_data)
+        context, debug = api_context_selector(
+            selector,
+            {"endpoint_id": "GET /users"},
+            hops=1,
+        )
+
+        self.assertNotIn("similarity", debug)
+        self.assertNotIn("top_k", debug)
+        self.assertEqual(context["endpoint_count"], 1)
 
 
 if __name__ == "__main__":

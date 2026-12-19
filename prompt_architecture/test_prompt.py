@@ -1,4 +1,3 @@
-from datetime import datetime
 import importlib
 import json
 # from jsonschema import Draft202012Validator
@@ -24,10 +23,26 @@ IR_DIR = PROJECT_DIR / "openapi_ir"
 RESULT_DIR = PROJECT_DIR / "output"
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = ["qwen3:4b", "llama3.1:8b"]
-
+MODEL_LIST = ["qwen3:4b", "llama3.1:8b"]
+MODEL = MODEL_LIST[1]
 # Bật/tắt việc lưu prompt và phản hồi thô để debug
 SAVE_DEBUG_FILES = True
+
+
+def sanitize_folder_name(value: str) -> str:
+    """Convert a model or IR title to a safe Windows folder name."""
+    return "".join(
+        "_" if character in '<>:"/\\|?*' or character.isspace() else character
+        for character in value
+    ).strip("._")
+
+
+def create_output_directory(model: str, title: str) -> Path:
+    """Create the output folder using model and OpenAPI IR title."""
+    folder_name = f"{sanitize_folder_name(model)}_{sanitize_folder_name(title)}"
+    output_directory = RESULT_DIR / folder_name
+    output_directory.mkdir(parents=True, exist_ok=True)
+    return output_directory
 
 
 # ============================================================
@@ -161,7 +176,7 @@ def read_prompt(folder: Path) -> str:
 def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug_prefix: str, endpoint_id: str) -> tuple[str, dict]:
 
     payload = {
-        "model": MODEL[1],
+        "model": MODEL,
         "keep_alive": "60m",
         "messages": [
             {
@@ -370,7 +385,6 @@ def main():
             selected_context, debug = api_context_selector(
                 selector,
                 endpoint,
-                top_k=5,
                 hops=1,
             )
             # print(json.dumps(debug, ensure_ascii=False, indent=2))
@@ -398,10 +412,15 @@ def main():
         # ]
 
         print("\n[STEP 4/4] Lưu kết quả...")
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        RESULT_DIR.mkdir(parents=True, exist_ok=True)
-        result_path = RESULT_DIR / f"result_{timestamp}.json"
-        debug_stat_path = RESULT_DIR / f"debug_stat_{timestamp}.json"
+        titles = sorted({
+            ir_data["title"]
+            for _, ir_data in ir_files
+            if isinstance(ir_data.get("title"), str) and ir_data["title"].strip()
+        })
+        ir_title = "_".join(titles) if titles else "untitled"
+        output_directory = create_output_directory(model, ir_title)
+        result_path = output_directory / "result.json"
+        debug_stat_path = output_directory / "debug.json"
         result_path.write_text(
             json.dumps({"endpoints": endpoint_results}, ensure_ascii=False, indent=2),
             encoding="utf-8",

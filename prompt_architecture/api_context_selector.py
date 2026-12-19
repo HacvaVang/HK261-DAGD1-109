@@ -1,56 +1,15 @@
-"""Operation-level context selection for the VAmPI-style API IR.
-Install: pip install scikit-learn
-Run: python api_context_selector.py (edit constants below).
-"""
+"""Operation-level context selection for the VAmPI-style API IR."""
 import json
-import re
 from collections import Counter, defaultdict
 from copy import deepcopy
 from pathlib import Path
-
-import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 
 # Experiment configuration: edit here, no command-line arguments.
 IR_FILE = Path(__file__).with_name('response_1796387236965.json')
 OUTPUT_FILE = Path(__file__).with_name('selected_context.json')
 TARGET_ENDPOINT = 'GET /books/v1/{book_title}'
-TOP_K = 5  # Maximum additional operations from lexical similarity.
 DEPENDENCY_HOPS = 1  # Maximum graph distance in each direction.
-PATH_WEIGHT = 1 / 3
-DESCRIPTION_WEIGHT = 1 / 3
-SCHEMA_WEIGHT = 1 / 3
-
-
-def tokens(text):
-    text = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', str(text))
-    return re.findall(r'[a-z0-9]+', text.lower())
-
-
-def schema_fields(value):
-    """Extract property names, including nested objects and array items."""
-    if isinstance(value, dict):
-        for key, child in value.items():
-            if key == 'properties' and isinstance(child, dict):
-                for name, schema in child.items():
-                    yield name
-                    yield from schema_fields(schema)
-            elif isinstance(child, (dict, list)):
-                yield from schema_fields(child)
-    elif isinstance(value, list):
-        for child in value:
-            yield from schema_fields(child)
-
-
-def features(op):
-    segments = [s for s in op['path'].split('/') if s and not s.startswith('{')
-                and s.lower() != 'api' and not re.fullmatch(r'v\d+', s.lower())]
-    description = ' '.join(str(op.get(k) or '') for k in ('summary', 'description'))
-    fields = list(schema_fields(op.get('request_body'))) + list(schema_fields(op.get('responses', [])))
-    return [' '.join(tokens(' '.join(segments))), ' '.join(tokens(description)),
-            ' '.join(tokens(' '.join(fields)))]
 
 
 class APIContextSelector:
@@ -60,15 +19,6 @@ class APIContextSelector:
         if len(self.operations_by_id) != len(self.ir['endpoints']) or not self.operations_by_id:
             raise ValueError('Expected nonempty endpoints with unique endpoint_id')
         self.operation_ids = list(self.operations_by_id)
-        self.operation_index = {key: i for i, key in enumerate(self.operation_ids)}
-        weights = np.asarray([PATH_WEIGHT, DESCRIPTION_WEIGHT, SCHEMA_WEIGHT], dtype=float)
-        if weights.shape != (3,) or not np.isfinite(weights).all() or (weights < 0).any() or weights.sum() <= 0:
-            raise ValueError('Expected three nonnegative weights with positive sum')
-        self.similarity_matrix = np.zeros((len(self.operation_ids), len(self.operation_ids)))
-        for weight, docs in zip(weights / weights.sum(), zip(*(features(o) for o in self.operations_by_id.values()))):
-            if any(docs):
-                vectors = TfidfVectorizer(token_pattern=r'(?u)\b\w+\b').fit_transform(docs)
-                self.similarity_matrix += weight * cosine_similarity(vectors)
         self.edges = self.ir['dependency_stats']['edges']
         self.producers_by_consumer = defaultdict(set)
         self.consumers_by_producer = defaultdict(set)
@@ -100,20 +50,14 @@ class APIContextSelector:
                 return (members & self.operations_by_id.keys()) - {target}
         return {o['endpoint_id'] for o in self.resource_root.get('operations', [])} & self.operations_by_id.keys() - {target}
 
-    def similarity_selection(self, target, top_k=TOP_K):
-        row = self.similarity_matrix[self.operation_index[target]]
-        ranked = sorted(((key, float(row[i])) for i, key in enumerate(self.operation_ids) if key != target), key=lambda x: (-x[1], x[0]))
-        return [(key, score) for key, score in ranked if score > 0][:top_k]
-
-    def select(self, target, top_k=TOP_K, hops=DEPENDENCY_HOPS):
+    def select(self, target, hops=DEPENDENCY_HOPS):
         if target not in self.operations_by_id:
             raise KeyError(target)
-        if top_k < 0 or hops < 0:
-            raise ValueError('top_k and hops must be nonnegative')
+        if hops < 0:
+            raise ValueError('hops must be nonnegative')
         dependency_ids = self.dependency_selection(target, hops)
         resource_ids = self.resource_selection(target)
-        similarity_results = self.similarity_selection(target, top_k)
-        selected_ids = {target} | dependency_ids | resource_ids | {key for key, _ in similarity_results}
+        selected_ids = {target} | dependency_ids | resource_ids
         edges = [deepcopy(e) for e in self.edges if e['producer'] in selected_ids and e['consumer'] in selected_ids]
         endpoints = [deepcopy(self.operations_by_id[key]) for key in self.operation_ids if key in selected_ids]
         for op in endpoints:
@@ -138,14 +82,14 @@ class APIContextSelector:
         context.update(endpoint_count=len(endpoints), endpoints=endpoints,
                        dependency_stats={'edges': edges, 'stats': {'endpoints': len(endpoints), 'edges': len(edges), 'by_kind': dict(Counter(e['kind'] for e in edges)), 'login_endpoint': login if login in selected_ids else None}},
                        resource_tree={'root': root, 'stats': {'nodes_by_kind': dict(kinds), 'items_without_id_source': missing}})
-        debug = {'target': target, 'dependency': sorted(dependency_ids), 'resource': sorted(resource_ids), 'similarity': similarity_results, 'selected': sorted(selected_ids), 'original_count': len(self.operation_ids), 'selected_count': len(selected_ids)}
+        debug = {'target': target, 'dependency': sorted(dependency_ids), 'resource': sorted(resource_ids), 'selected': sorted(selected_ids), 'original_count': len(self.operation_ids), 'selected_count': len(selected_ids)}
         return context, debug
 
 
-def api_context_selector(selector, endpoint, top_k=TOP_K, hops=DEPENDENCY_HOPS):
+def api_context_selector(selector, endpoint, hops=DEPENDENCY_HOPS):
     """Reuse an initialized selector across operations. Return (filtered IR, debug)."""
     target = endpoint['endpoint_id'] if isinstance(endpoint, dict) else endpoint
-    return selector.select(target, top_k=top_k, hops=hops)
+    return selector.select(target, hops=hops)
 
 
 if __name__ == '__main__':

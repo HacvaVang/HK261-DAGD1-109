@@ -8,7 +8,7 @@ Luồng sử dụng chính:
 layers/ + prompt/ --> assemble.py --> assembled/*.md
                                         |
                                         v
-openapi_ir/*.json --> test_prompt.py --> Ollama --> output/result_<timestamp>.json
+openapi_ir/*.json --> test_prompt.py --> Ollama --> output/<MODEL>_<openapi_ir.title>/result.json
 ```
 
 ## Cấu trúc thư mục
@@ -197,15 +197,15 @@ Script:
 2. Đọc IR trong từng file `.json`/`.yaml` (các trường `dependency_stats`, `resource_tree`, `endpoints`; cần PyYAML nếu dùng YAML).
 3. Dùng nội dung prompt mới nhất trong `assembled/` làm system prompt.
 4. Gửi riêng từng endpoint cùng dependency stats và resource tree tới Ollama model `llama3.1:8b`.
-5. Yêu cầu Ollama tuân theo `layers/04_output.v3.schema.json` cho từng endpoint, rồi gộp kết quả theo cấu trúc `layers/04_output.v2.schema.json` vào `output/result_<timestamp>.json`.
+5. Yêu cầu Ollama tuân theo `layers/04_output.v3.schema.json` cho từng endpoint, rồi gộp kết quả theo cấu trúc `layers/04_output.v2.schema.json` vào `output/<MODEL>_<openapi_ir.title>/result.json`.
 6. Lưu dữ liệu debug riêng cho mỗi endpoint khi `SAVE_DEBUG_FILES = True`.
 
-Các file kết quả được ghi trong `output/`:
+Các file kết quả được ghi trong một folder theo model và title của OpenAPI IR, ví dụ `output/llama3.1_8b_VAmPI/`:
 
-- `result_<timestamp>.json`
-- `debug_stat_<timestamp>.json`
+- `result.json`
+- `debug.json`
 
-Hai file này dùng chung timestamp theo định dạng `YYYYMMDD_HHMMSS`. Các file debug được ghi trong thư mục làm việc hiện tại khi `SAVE_DEBUG_FILES = True`, mặc định gồm:
+Tên folder dùng định dạng `<MODEL>_<openapi_ir.title>`. Tên model và title được chuẩn hóa an toàn cho Windows bằng cách thay các ký tự không hợp lệ hoặc khoảng trắng bằng `_`. Hai file này được ghi đè khi chạy lại cùng model và IR. Các file debug endpoint được ghi trong thư mục làm việc hiện tại khi `SAVE_DEBUG_FILES = True`, mặc định gồm:
 
 - `debug_prompt_<index>.txt`
 - `debug_payload_<index>.json`
@@ -213,12 +213,12 @@ Hai file này dùng chung timestamp theo định dạng `YYYYMMDD_HHMMSS`. Các 
 ## 6. Kiểm tra kết quả
 
 ```powershell
-$result = Get-ChildItem output\result_*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$result = Get-ChildItem output\*\result.json | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 Get-Content $result.FullName
 python -m json.tool $result.FullName
 ```
 
-Mỗi phản hồi của Ollama theo `04_output.v3.schema.json` có một object `endpoint`. Sau khi gộp, `output/result_<timestamp>.json` theo cấu trúc `04_output.v2.schema.json`, bao gồm:
+Mỗi phản hồi của Ollama theo `04_output.v3.schema.json` có một object `endpoint`. Sau khi gộp, `output/<MODEL>_<openapi_ir.title>/result.json` theo cấu trúc `04_output.v2.schema.json`, bao gồm:
 
 - `endpoints`: danh sách endpoint được phân tích.
 - `endpoint`: thông tin `endpoint_id`, `path`, `method`, `operation_id` và `summary`.
