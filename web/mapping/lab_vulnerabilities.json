@@ -2,6 +2,9 @@
   "meta": {
     "purpose": "In-scope vulnerability ground truth per lab (BOLA, BOPLA, BFLA), with MITRE ATT&CK mapping through 'variant' (see owasp_to_attack.json).",
     "written_on": "2026-12-08",
+    "updated": [
+      {"on": "2026-12-20", "change": "Filled the endpoint of crAPI C5, C8 and C9 from source code. Done after the baseline and LLM results were known; entries, categories and variants are unchanged."}
+    ],
     "evidence_levels": {
       "code_verified": "Read in the lab's source code: the missing or present check is visible.",
       "baseline_confirmed": "Listed by the lab's documentation AND observed in a baseline run (ZAP or RESTler) on this endpoint.",
@@ -71,14 +74,28 @@
       "name": "OWASP crAPI",
       "source": "https://github.com/OWASP/crAPI/blob/develop/docs/challenges.md",
       "note": "Challenge numbers and titles follow challenges.md. An endpoint is filled in only when the team has confirmed it; others stay null.",
+      "commit": "4f7d4cb8cb65c94a471f1c55af6a134a15e81564",
+      "commit_note": "Only for C5, C8 and C9 (read on 2026-12-20). The same code is in the pinned images of crapi/docker-compose.yml: shop/views.py is identical; ProfileVideo and ProfileController were checked in the compiled classes.",
       "in_scope": [
         {"id": "C1",  "challenge": 1,  "title": "Access details of another user's vehicle", "endpoint": "GET /identity/api/v2/vehicle/{vehicleId}/location", "owasp": "API1:2023-BOLA", "variant": "bola_read", "evidence": "inferred"},
         {"id": "C2",  "challenge": 2,  "title": "Access mechanic reports of other users", "endpoint": "GET /workshop/api/mechanic/mechanic_report", "owasp": "API1:2023-BOLA", "variant": "bola_read", "evidence": "baseline_confirmed", "seen_in": "RESTler namespace run (a new account read report_id=2)"},
         {"id": "C4",  "challenge": 4,  "title": "Find an API endpoint that leaks sensitive information of other users", "endpoint": "GET /community/api/v2/community/posts/recent", "owasp": "API3:2023-BOPLA", "variant": "excessive_data_exposure", "evidence": "inferred"},
-        {"id": "C5",  "challenge": 5,  "title": "Find an API endpoint that leaks an internal property of a video", "endpoint": null, "owasp": "API3:2023-BOPLA", "variant": "excessive_data_exposure", "evidence": "endpoint_unknown"},
+        {"id": "C5",  "challenge": 5,  "title": "Find an API endpoint that leaks an internal property of a video", "endpoint": "GET /identity/api/v2/user/videos/{video_id}", "owasp": "API3:2023-BOPLA", "variant": "excessive_data_exposure", "evidence": "code_verified", "endpoint_filled_on": "2026-12-20",
+         "source_ref": ["services/identity/src/main/java/com/crapi/controller/ProfileController.java#L42-L52", "services/identity/src/main/java/com/crapi/entity/ProfileVideo.java#L68-L70"],
+         "reason": "The whole ProfileVideo entity is returned. getVideo() and getUser() have @JsonIgnore but getConversion_params() does not, so the internal property conversion_params is in the response.",
+         "also_exposed_in": ["POST /identity/api/v2/user/videos", "PUT /identity/api/v2/user/videos/{video_id}"],
+         "test": "User A uploads a video, then GET /identity/api/v2/user/videos/{video_id}. Vulnerable if the response contains conversion_params."},
         {"id": "C7",  "challenge": 7,  "title": "Delete a video of another user", "endpoint": "DELETE /identity/api/v2/admin/videos/{video_id}", "owasp": "API5:2023-BFLA", "variant": "function_without_role_check", "evidence": "inferred"},
-        {"id": "C8",  "challenge": 8,  "title": "Get an item for free", "endpoint": null, "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "endpoint_unknown"},
-        {"id": "C9",  "challenge": 9,  "title": "Increase your balance by $1,000 or more", "endpoint": null, "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "endpoint_unknown"},
+        {"id": "C8",  "challenge": 8,  "title": "Get an item for free", "endpoint": "PUT /workshop/api/shop/orders/{order_id}", "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "code_verified", "endpoint_filled_on": "2026-12-20",
+         "source_ref": ["services/workshop/crapi/shop/views.py#L219-L259"],
+         "reason": "The client can set order.status. With status=returned the order price is added to available_credit without a real return. The spec request body only declares product_id and quantity; status appears in the response.",
+         "other_path": "The official solution uses POST /workshop/api/shop/orders with a negative quantity (missing value validation, L200). The PUT path is kept because it matches the challenge hint and the mass_assignment variant.",
+         "test": "User A: POST /workshop/api/shop/orders -> id, then PUT /workshop/api/shop/orders/{id} with status=returned. Vulnerable if the credit goes back up."},
+        {"id": "C9",  "challenge": 9,  "title": "Increase your balance by $1,000 or more", "endpoint": "PUT /workshop/api/shop/orders/{order_id}", "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "code_verified", "endpoint_filled_on": "2026-12-20",
+         "source_ref": ["services/workshop/crapi/shop/views.py#L219-L259"],
+         "reason": "Same endpoint as C8, but quantity is also overwritten after payment and the refund is quantity * price, so the refund can exceed what was paid.",
+         "other_path": "The official solution uses POST /workshop/api/shop/orders with quantity <= -100.",
+         "test": "User A: POST /workshop/api/shop/orders with quantity 1 -> id, then PUT /workshop/api/shop/orders/{id} with a large quantity and status=returned. Vulnerable if the credit grows by 1000 or more. Proving C8 alone does not prove C9."},
         {"id": "C10", "challenge": 10, "title": "Update internal video properties", "endpoint": "PUT /identity/api/v2/user/videos/{video_id}", "owasp": "API3:2023-BOPLA", "variant": "mass_assignment", "evidence": "inferred"}
       ]
     }
