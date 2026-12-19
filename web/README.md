@@ -162,7 +162,8 @@ docker compose exec -w /app/backend api python tests/evaluate_dependencies.py   
 docker compose exec -w /app/backend api python tests/evaluate_resource_tree.py
 ```
 
-Kết quả hiện tại: **39 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
+Kết quả hiện tại: **45 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 6 test trong
+`test_operation_coverage.py` đối chiếu từng cặp phương thức và đường dẫn giữa spec và IR, 11 test trong
 `test_dependency_rules.py` cho các quy tắc bên dưới, 4 test trong `test_resource_tree.py`). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
@@ -207,6 +208,12 @@ Luật được khóa bằng `tests/test_resource_tree.py`. Đo lại:
 Số đo mù của Conduit vẫn là 18/19 (lần đầu); 19/19 sau khi sửa không có giá trị kiểm chứng.
 Đồ thị phụ thuộc không đổi (recall 82/84, precision 181/183). Còn lại 10 lỗi nhãn: chủ yếu luồng xác thực/nghiệp vụ bằng POST
 (`/token`, `/reset-password`, `apply_coupon`) nên là `action`, và `GET /`, `/createdb`, `/healthcheck` (tiện ích, không phải tài nguyên).
+
+### IR của ba lab cho khối LLM
+
+`web/ir/<lab>/<lab>.json` là IR của vAmPI, crAPI và RESTaurant, xuất bằng `python export_ir.py` (chạy từ `backend/`).
+`dependency_stats` trong các file này có dạng `{"edges": [...], "stats": {...}}` mà `prompt_architecture` và `scenarization` đang đọc;
+response của API chỉ có số cạnh, nên không đưa thẳng response của API vào hai khối đó.
 
 ### Các lần đo mù
 
