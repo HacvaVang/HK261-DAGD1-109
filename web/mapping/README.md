@@ -43,7 +43,7 @@ giả mạo token nằm ngoài phạm vi, tài khoản kiểm thử dùng token 
 | Lab | Trong phạm vi | Cách xác định |
 |---|---|---|
 | vAmPI | 4 (V1–V4) | Mục "List of Vulnerabilities" của README. V1, V4 đã thấy trong lần chạy baseline; V2, V3 là endpoint nhóm suy ra từ spec |
-| crAPI | 8 (C1, C2, C4, C5, C7, C8, C9, C10) | `docs/challenges.md`. Chỉ **C2 đã thấy trong lần chạy baseline**; C1, C4, C7, C10 là endpoint nhóm suy ra từ spec, chưa chạy thử; C5, C8, C9 chưa biết endpoint (`null`) |
+| crAPI | 8 (C1, C2, C4, C5, C7, C8, C9, C10) | `docs/challenges.md`. Chỉ **C2 đã thấy trong lần chạy baseline**; C1, C4, C7, C10 là endpoint nhóm suy ra từ spec, chưa chạy thử; C5, C8, C9 **đọc từ mã nguồn** (commit `4f7d4cb`, điền ngày 2026-12-20, sau khi đã có kết quả baseline và LLM); C8 và C9 cùng endpoint nhưng cần bằng chứng riêng |
 | RESTaurant | 5 (R1–R5), 7 endpoint "an toàn", 5 ngoài phạm vi | **Đọc mã nguồn** ở commit `d32d099…`: thấy trực tiếp chỗ thiếu/có kiểm tra |
 
 RESTaurant không có danh sách lỗ hổng chính thức gắn endpoint, nên ground truth được dựng từ code. Chưa chạy khai thác thật; mỗi mục có
