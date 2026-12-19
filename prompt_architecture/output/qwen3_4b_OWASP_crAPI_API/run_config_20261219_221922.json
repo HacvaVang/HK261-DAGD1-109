@@ -1,0 +1,16 @@
+{
+  "ir": "D:\\DACN\\HK261-DAGD1-109\\prompt_architecture\\openapi_ir\\crapi.json",
+  "model": "qwen3:4b",
+  "num_ctx": 32768,
+  "num_predict": 4096,
+  "context_selection": {
+    "hops": 1
+  },
+  "resumed_from": null,
+  "ollama": {},
+  "total_operations": 44,
+  "completed": 0,
+  "failed": {
+    "POST /identity/api/auth/signup": "Mất kết nối: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  }
+}

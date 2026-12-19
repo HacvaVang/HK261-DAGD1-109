@@ -265,6 +265,14 @@ def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug
     print(f"[{endpoint_id}] STREAM COMPLETED", flush=True)
     result = json.loads(response_body)
 
+    if SAVE_DEBUG_FILES:
+        response_path = Path(f"debug_response_{debug_prefix}.json")
+        response_path.write_text(
+            json.dumps({"endpoint_id": endpoint_id, "response": result}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"[{endpoint_id}] DEBUG RESPONSE: {response_path.resolve()}", flush=True)
+
     if result.get("error"):
         raise RuntimeError(result["error"])
 
@@ -275,6 +283,13 @@ def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug
 
     message = result.get("message", {})
     answer = message.get("content", "") if isinstance(message, dict) else ""
+    if SAVE_DEBUG_FILES:
+        answer_path = Path(f"debug_answer_{debug_prefix}.txt")
+        answer_path.write_text(
+            f"===== ENDPOINT: {endpoint_id} =====\n{answer}",
+            encoding="utf-8",
+        )
+        print(f"[{endpoint_id}] DEBUG ANSWER: {answer_path.resolve()}", flush=True)
     if not answer.strip():
         raise RuntimeError(
             "Ollama returned an empty response."
@@ -296,7 +311,7 @@ def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug
     metrics["output_tokens"] / metrics["eval_seconds"]
     if metrics["eval_seconds"] > 0 else 0
 )
-    print(repr(answer[-500:]))
+    print(f"[{endpoint_id}] GENERATED ANSWER:\n{answer}", flush=True)
     if metrics["prompt_tokens"] + metrics["output_tokens"] >= num_ctx:
         raise PromptTooLongError(
             f"Đã dùng hết num_ctx={num_ctx} (prompt {metrics['prompt_tokens']}, đầu ra {metrics['output_tokens']}); "
