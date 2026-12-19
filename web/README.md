@@ -162,7 +162,8 @@ docker compose exec -w /app/backend api python tests/evaluate_dependencies.py   
 docker compose exec -w /app/backend api python tests/evaluate_resource_tree.py
 ```
 
-Kết quả hiện tại: **39 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 11 test trong
+Kết quả hiện tại: **45 test pass** (gồm 6 test trong `test_pins.py` kiểm tra checksum spec, 6 test trong
+`test_operation_coverage.py` đối chiếu từng cặp phương thức và đường dẫn giữa spec và IR, 11 test trong
 `test_dependency_rules.py` cho các quy tắc bên dưới, 4 test trong `test_resource_tree.py`). Đồ thị phụ thuộc so với ground truth viết tay (không tính auth):
 
 | App | Recall | Precision |
