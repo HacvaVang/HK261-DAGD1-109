@@ -50,6 +50,15 @@ python -B -m scenarization --ir ../prompt_architecture/response_1796387236965.js
 
 Có thể thay các tham số `--ir`, `--semantic` và `--out` bằng tệp của thí nghiệm khác.
 
+### Tạo kịch bản cho crAPI và RESTaurant
+
+```powershell
+python -B -m scenarization --ir ../web/ir/restaurant/restaurant.json --semantic ../prompt_architecture/output/qwen3_4b_Damn_Vulnerable_RESTaurant/result.json --actors fixtures/actors.restaurant.json --out fixtures/restaurant.generated.json
+python -B -m scenarization --ir ../web/ir/crapi/crapi.json --semantic ../prompt_architecture/output/qwen3_4b_OWASP_crAPI_API/result.json --actors fixtures/actors.crapi.json --out fixtures/crapi.generated.json
+```
+
+Độ phủ 100% khi `baseline_ratio` in ra bằng 1.0. Vai trò trong `actors.crapi.json` là giả định, cần xác nhận trước khi thực thi.
+
 ### Tùy chọn dòng lệnh
 
 | Tham số | Bắt buộc | Ý nghĩa |
