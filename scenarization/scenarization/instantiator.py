@@ -31,6 +31,14 @@ def tree_index(root):
     return out
 
 
+def creates_by_put(context, endpoint):
+    """PUT on a collection creates a member when the members have their own PUT/PATCH for updates."""
+    if endpoint["method"].upper() != "PUT" or endpoint.get("path_params"):
+        return False
+    member = re.compile(re.escape(endpoint["path"].rstrip("/")) + r"/\{[^/{}]+\}/?")
+    return any(e["method"].upper() in {"PUT", "PATCH"} and member.fullmatch(e["path"]) for e in context.endpoints)
+
+
 def operation_metadata(context, endpoint):
     """Return effective hints and retain disagreements as explicit assumptions."""
     eid = endpoint["endpoint_id"]
@@ -40,6 +48,8 @@ def operation_metadata(context, endpoint):
     notes = []
     method = endpoint["method"].upper()
     structural = {"PUT": "UPDATE", "PATCH": "UPDATE", "DELETE": "DELETE"}.get(method)
+    if creates_by_put(context, endpoint):
+        structural = "CREATE"
     if method == "GET" and kind == "item":
         structural = "READ"
     if method == "GET" and kind == "collection" and action == "list":
@@ -143,11 +153,41 @@ class _Build:
         candidates = [e for eid, e in self.engine.endpoints.items()
                       if self.engine.meta[eid]["crud"] == CRUD.get(crud, crud)
                       and str(self.engine.meta[eid]["resource_type"]).lower() == str(resource).lower()]
+        if not candidates and crud == "C":
+            candidates = self.collection_creators()
         if not candidates:
             raise InstantiationError(f"No operation for {crud} on resource {resource}")
         # Prefer the exact target, then fewer input parameters and stable identity.
         return min(candidates, key=lambda e: (e["endpoint_id"] != self.target["endpoint_id"],
                                               len(e.get("path_params", [])), e["endpoint_id"]))
+
+    def collection_creators(self):
+        """Creators on the collection that holds the target item, when resource names differ (/menu vs {item_id})."""
+        if "/{" not in self.target["path"]:
+            return []
+        collection = self.target["path"].rsplit("/{", 1)[0]
+        found = [e for eid, e in self.engine.endpoints.items()
+                 if e["path"].rstrip("/") == collection and self.engine.meta[eid]["crud"] == "CREATE"]
+        if found:
+            self.notes.append(f"Creator chosen by collection path {collection}, not by resource name")
+        return found
+
+    def created_identifier(self, name, resource_symbol):
+        """Take an identifier from the response that created this resource, if the IR declares it there."""
+        for step_id in self.resource_steps.get(resource_symbol, []):
+            step = next(s for s in self.steps if s.step_id == step_id)
+            if self.engine.meta[step.endpoint_id]["crud"] != "CREATE":
+                continue
+            fields = response_fields(self.engine.endpoints[step.endpoint_id])
+            field = next((f for f in (name, "id") if f in fields), None)
+            if field:
+                variable = f"extract.{step_id}.{name}"
+                step.extract[variable] = "$.body." + field
+                self.variables[variable] = Variable(source="extracted", produced_by=step_id,
+                                                    extraction=step.extract[variable], actor_id=step.actor)
+                self.notes.append(f"{name} taken from {step.endpoint_id} response field {field}; name match unconfirmed")
+                return "$" + variable
+        return None
 
     def generated(self, schema, prefix, actor):
         if schema.get("type") == "object" or "properties" in schema:
@@ -174,6 +214,11 @@ class _Build:
                 value = refs.get(name)
                 edges = [e for e in self.context.dependency_edges if e["consumer"] == eid
                          and e.get("param") == name and e.get("location") == location]
+                if value is None and edges and not any(e.get("producer_field") for e in edges):
+                    # The ODG knows the producer only from the path structure and names no field.
+                    value = self.created_identifier(name, resource_symbol)
+                    if value is not None:
+                        refs[name] = value
                 if value is None and edges:
                     edge = sorted(edges, key=lambda e: (-e.get("score", 0), e["producer"]))[0]
                     producer = self.engine.endpoints[edge["producer"]]

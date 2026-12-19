@@ -1,0 +1,19 @@
+{
+  "ir": "D:\\DACN\\HK261-DAGD1-109\\prompt_architecture\\openapi_ir\\restaurant.json",
+  "model": "qwen3:4b",
+  "num_ctx": 32768,
+  "num_predict": 4096,
+  "context_selection": {
+    "hops": 1
+  },
+  "resumed_from": null,
+  "ollama": {
+    "size_bytes": 5232656383,
+    "size_vram_bytes": 5232656383,
+    "gpu_percent": 100.0,
+    "quantization": "Q4_K_M"
+  },
+  "total_operations": 21,
+  "completed": 21,
+  "failed": {}
+}

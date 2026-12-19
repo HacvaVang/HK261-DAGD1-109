@@ -1,0 +1,6 @@
+[
+  {"actor_id": "CUSTOMER_1", "role": "Customer", "credentials_source": "external"},
+  {"actor_id": "CUSTOMER_2", "role": "Customer", "credentials_source": "external"},
+  {"actor_id": "EMPLOYEE", "role": "Employee", "credentials_source": "external"},
+  {"actor_id": "CHEF", "role": "Chef", "credentials_source": "external"}
+]

@@ -68,4 +68,6 @@ debug_stats.json
 output.description
 debug_payload*.json
 debug_prompt*.txt
+debug_answer*.txt
+debug_response*.json
 

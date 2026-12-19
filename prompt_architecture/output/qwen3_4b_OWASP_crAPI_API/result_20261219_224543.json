@@ -1,0 +1,2985 @@
+{
+  "endpoints": [
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "signup",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            },
+            {
+              "name": "number",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.number"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "Cristobal.Weissnat@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.name",
+              "observed_value": "Cristobal.Weissnat",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.number",
+              "observed_value": "6915656974",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "5hmb0gvyC__hVQg",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.email",
+                "observed_value": "Cristobal.Weissnat@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint accepts email as a user identifier in the request body, but no ownership check is specified in the resource tree or dependency graph. This could allow unauthorized access to create user accounts.",
+            "missing_information": [
+              "Resource tree node for user ownership",
+              "Dependency graph for email validation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized user creation via email identifier without ownership validation",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "email must be validated against existing user accounts",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/signup",
+        "path": "/identity/api/auth/signup",
+        "method": "POST",
+        "operation_id": "signup",
+        "summary": "Sign up"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "login",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "test@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "Test!123",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.email",
+                "observed_value": "test@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint accepts email as identifier in request body. No explicit ownership check or authorization policy for email in resource tree. Potential for object-level authorization bypass.",
+            "missing_information": [
+              "Ownership policy for email identifier",
+              "Authorization check for email in resource tree"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized access to user account via email identifier without proper ownership validation.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "documented",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/login",
+        "path": "/identity/api/auth/login",
+        "method": "POST",
+        "operation_id": "login",
+        "summary": "Login"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "action",
+          "resource_type": "password",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "adam007@example.com",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.email",
+                "observed_value": "adam007@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires email as input to reset password, but no object-level authorization is defined in IR. Email is used as identifier for user account, but IR does not specify ownership or authorization policy for this resource.",
+            "missing_information": [
+              "Authorization policy for user accounts",
+              "Ownership check mechanism for email addresses"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could reset password for any email address without proper authorization checks.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "email must be registered user",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/forget-password",
+        "path": "/identity/api/auth/forget-password",
+        "method": "POST",
+        "operation_id": "forgot_password",
+        "summary": "Forgot Password"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "action",
+          "resource_type": "otp",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            },
+            {
+              "name": "otp",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.otp"
+            },
+            {
+              "name": "password",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.password"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "Cristobal.Weissnat@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.otp",
+              "observed_value": "9969",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "5hmb0gvyC__hVQg",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "POST /identity/api/auth/v3/check-otp",
+        "path": "/identity/api/auth/v3/check-otp",
+        "method": "POST",
+        "operation_id": "check_otp_v3",
+        "summary": "Check OTP - Version 3"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "action",
+          "resource_type": "otp",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            },
+            {
+              "name": "otp",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.otp"
+            },
+            {
+              "name": "password",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.password"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "Cristobal.Weissnat@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.otp",
+              "observed_value": "9969",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "5hmb0gvyC__hVQg",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "POST /identity/api/auth/v2/check-otp",
+        "path": "/identity/api/auth/v2/check-otp",
+        "method": "POST",
+        "operation_id": "check_otp_v2",
+        "summary": "Check OTP - Version 2"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "action",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            },
+            {
+              "name": "token",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.token"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "string",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.token",
+              "observed_value": "string",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "POST /identity/api/auth/v4.0/user/login-with-token",
+        "path": "/identity/api/auth/v4.0/user/login-with-token",
+        "method": "POST",
+        "operation_id": "login_with_token",
+        "summary": "Login with email token"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "action",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "string",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.token",
+              "observed_value": "string",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.role",
+              "observed_value": "enum",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.email",
+                "observed_value": "string",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint accepts email as input but does not validate or enforce role-based access control on the user object. The response includes a role field with enum values, indicating potential object-level authorization issues.",
+            "missing_information": [
+              "Role-based access control policy for user objects",
+              "How role is determined and enforced in backend"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could manipulate the email parameter to access user objects with unauthorized roles.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "role-based access control",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/v2.7/user/login-with-token",
+        "path": "/identity/api/auth/v2.7/user/login-with-token",
+        "method": "POST",
+        "operation_id": "login_with_token_v2_7",
+        "summary": "Login with email token - v2.7"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.email"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.email",
+              "observed_value": "string",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "string",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.email",
+                "observed_value": "string",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires email as input for password reset, but no object-level authorization check on email. Email is used as identifier for user, but backend does not verify ownership of email.",
+            "missing_information": [
+              "How email is used to identify user in backend",
+              "Ownership check mechanism for email"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized user can reset password for any email address by providing email and new password.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must own email to reset password",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [
+                  "bearerAuth"
+                ],
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires bearer token for authentication, but no function-level authorization check for password reset operation. Password reset is a privileged function that should be restricted to specific roles.",
+            "missing_information": [
+              "Role requirements for password reset",
+              "Authorization policy for password reset"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized users can reset password if they have valid token but do not have role permissions for password reset.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have role permission to reset password",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.password",
+                "observed_value": "string",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Password field is present in request body but no property-level authorization check for password. Password is sensitive property that should be protected from unauthorized modification.",
+            "missing_information": [
+              "How password is validated in backend",
+              "Password policy enforcement"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "Unauthorized users can modify password without proper validation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [],
+              "target_properties": [
+                "password"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "Password must be validated against user's email",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/reset-password",
+        "path": "/identity/api/v2/user/reset-password",
+        "method": "POST",
+        "operation_id": "reset_password",
+        "summary": "Reset Password"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "old_email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.old_email"
+            },
+            {
+              "name": "new_email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.new_email"
+            }
+          ],
+          "state_effect": "RESOURCE_MODIFIED",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.old_email",
+              "observed_value": "Cristobal.Weissnat@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.new_email",
+              "observed_value": "Sofia.Predovic@example.com",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.old_email",
+                "observed_value": "Cristobal.Weissnat@example.com",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.new_email",
+                "observed_value": "Sofia.Predovic@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires user email to be updated, but no ownership check on the email field. The endpoint accepts both old and new email as input without verifying if the user owns the email.",
+            "missing_information": [
+              "Ownership policy for email addresses",
+              "How email ownership is verified"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could change their email without verifying ownership of the email address.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "old_email",
+                "new_email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "email ownership verification",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "request_body.json_schema.properties.old_email",
+                  "observed_value": "Cristobal.Weissnat@example.com",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "request_body.json_schema.properties.new_email",
+                  "observed_value": "Sofia.Predovic@example.com",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "endpoint_id",
+                "observed_value": "POST /identity/api/v2/user/change-email",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint is designed for updating user email, but the authorization policy is not explicitly defined for email updates. This could allow unauthorized users to perform email updates.",
+            "missing_information": [
+              "Explicit authorization policy for email updates",
+              "Role-based access control for email updates"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could update user email without proper authorization.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "email update authorization",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "endpoint_id",
+                  "observed_value": "POST /identity/api/v2/user/change-email",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.old_email",
+                "observed_value": "Cristobal.Weissnat@example.com",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.new_email",
+                "observed_value": "Sofia.Predovic@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint allows updating email fields without proper validation of the email fields. This could lead to unauthorized email updates.",
+            "missing_information": [
+              "Validation rules for email fields",
+              "Email field ownership checks"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could update email fields without proper validation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "old_email",
+                "new_email"
+              ],
+              "target_properties": [
+                "email"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "email field validation",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "request_body.json_schema.properties.old_email",
+                  "observed_value": "Cristobal.Weissnat@example.com",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "request_body.json_schema.properties.new_email",
+                  "observed_value": "Sofia.Predovic@example.com",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/change-email",
+        "path": "/identity/api/v2/user/change-email",
+        "method": "POST",
+        "operation_id": "change_email",
+        "summary": "Change user email"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UNKNOWN",
+          "action": "UNKNOWN",
+          "resource_type": "UNKNOWN",
+          "resource_identifiers": [
+            {
+              "name": "old_email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.old_email"
+            },
+            {
+              "name": "new_email",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.new_email"
+            },
+            {
+              "name": "token",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.token"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.old_email",
+              "observed_value": "Einar.Swaniawski@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.new_email",
+              "observed_value": "Danielle.Ankunding@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.token",
+              "observed_value": "T9O2s6i3C7o2E8l7X5Y4",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.old_email",
+                "observed_value": "Einar.Swaniawski@example.com",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.new_email",
+                "observed_value": "Danielle.Ankunding@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires email identifiers from client to verify email change. However, no ownership check is specified in the resource tree or dependency graph for these email fields. The resource tree shows that email identifiers are handled at the user level, but there is no explicit ownership check for the email change operation.",
+            "missing_information": [
+              "Resource tree does not specify ownership policy for email change operation",
+              "Dependency graph does not show explicit ownership check for email fields"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Client can change email without proper ownership validation, potentially using a token from a different user's account.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "old_email",
+                "new_email"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "ownership_check",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [
+                  "bearerAuth"
+                ],
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication via bearer token, but the resource tree does not specify a function-level authorization policy for email verification. The operation is part of a user management workflow, but there is no explicit function-level authorization check for token verification.",
+            "missing_information": [
+              "Resource tree does not specify function-level authorization policy for token verification",
+              "Dependency graph does not show explicit function-level authorization for email token verification"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Client can verify email token without proper function-level authorization, potentially bypassing user ownership checks.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "function_level_authorization",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.token",
+                "observed_value": "T9O2s6i3C7o2E8l7X5Y4",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint accepts a token in the request body, but there is no specification of token validation or ownership check in the resource tree. The token is used for email verification, but the resource tree does not specify token ownership or validation policies.",
+            "missing_information": [
+              "Resource tree does not specify token validation policy",
+              "Dependency graph does not show explicit token ownership check"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Client can submit a token without proper validation, potentially using a token from a different user's account.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "token"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "token_validation",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/verify-email-token",
+        "path": "/identity/api/v2/user/verify-email-token",
+        "method": "POST",
+        "operation_id": "verify_email_token",
+        "summary": "Verify Email Token"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "user_dashboard",
+          "resource_identifiers": [
+            {
+              "name": "id",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.id"
+            },
+            {
+              "name": "email",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.email"
+            },
+            {
+              "name": "role",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.role"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "responses[0].json_schema.properties.role",
+              "observed_value": "ROLE_USER",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.available_credit",
+              "observed_value": 155,
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.video_id",
+                "observed_value": 0,
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint returns a video_id (0) which is used as a resource identifier in other endpoints (e.g., GET /identity/api/v2/user/videos/{video_id}). The resource tree shows that video_id is sourced from this endpoint, indicating potential object-level authorization issues where the user might access videos they don't own.",
+            "missing_information": [
+              "The ownership policy for video_id",
+              "The authorization mechanism for video_id"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "A user could access videos they don't own by manipulating the video_id from their dashboard response.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should only access their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /identity/api/v2/user/dashboard",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.video_name",
+                "observed_value": null,
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes video_name and video_url as 'any' type with inferred types, which could be sensitive data. The endpoint returns these fields without proper authorization checks, potentially exposing user data.",
+            "missing_information": [
+              "The sensitivity of video_name and video_url",
+              "The authorization policy for video_name and video_url"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "The video_name and video_url fields in the dashboard response might be exposed without proper authorization.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "video_name",
+                "video_url"
+              ],
+              "target_properties": [
+                "video_name",
+                "video_url"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should only see their own video details",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.video_name",
+                  "observed_value": "any",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/user/dashboard",
+        "path": "/identity/api/v2/user/dashboard",
+        "method": "GET",
+        "operation_id": "get_dashboard",
+        "summary": "Get user dashboard data"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "update_profile_pic",
+          "resource_type": "picture",
+          "resource_identifiers": [
+            {
+              "name": "user",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.user"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "endpoint_id",
+              "observed_value": "POST /identity/api/v2/user/pictures",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "auth_required",
+              "observed_value": "true",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "auth_schemes",
+              "observed_value": [
+                "bearerAuth"
+              ],
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.file",
+              "observed_value": {
+                "type": "string",
+                "format": "binary"
+              },
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.user",
+              "observed_value": {
+                "type": "any",
+                "type_inferred": true
+              },
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "Authorization",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].location",
+                "observed_value": "header",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer_field",
+                "observed_value": "token",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication token from login endpoint, but does not validate user ownership of the picture resource. The response includes a 'user' object with 'any' type, which may contain user-specific data without proper authorization checks.",
+            "missing_information": [
+              "User ownership validation mechanism",
+              "How user identity is linked to picture resource"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with a valid token could update the profile picture of any user by manipulating the 'user' object in the response.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "user"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "user ownership validation",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.user",
+                  "observed_value": {
+                    "type": "any",
+                    "type_inferred": true
+                  },
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/pictures",
+        "path": "/identity/api/v2/user/pictures",
+        "method": "POST",
+        "operation_id": "update_profile_pic",
+        "summary": "Update user profile picture"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "upload_profile_video",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "id",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.id"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "responses[0].json_schema.properties.user.email",
+              "observed_value": "email",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.user.number",
+              "observed_value": "number",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.user.email",
+                "observed_value": "email",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint creates a video profile with user information, but the resource tree shows that the user's email is part of the video resource. This suggests potential object-level authorization issues where the video resource might be accessible without proper ownership checks.",
+            "missing_information": [
+              "The specific ownership policy for video resources",
+              "Whether the user email is used to identify the video owner"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could upload a video profile with another user's email, potentially accessing their video without proper authorization.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "user.email"
+              ],
+              "target_properties": [
+                "user.email"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "user.email must match the current user's email",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.user.email",
+                  "observed_value": "email",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/videos",
+        "path": "/identity/api/v2/user/videos",
+        "method": "POST",
+        "operation_id": "upload_profile_video",
+        "summary": "Upload User profile video"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "video_id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "video_id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint GET /identity/api/v2/user/videos/{video_id} uses video_id from path parameter, which is derived from GET /identity/api/v2/user/dashboard (producer) and POST /identity/api/v2/user/videos (producer). This suggests potential object-level authorization issues where the video_id might not be properly validated against the user's ownership.",
+            "missing_information": [
+              "Ownership policy for video_id",
+              "User-specific video_id validation mechanism"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The video_id parameter might be manipulated to access videos not owned by the current user, bypassing ownership checks.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "video_id must belong to the current user",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /identity/api/v2/user/dashboard",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/user/videos/{video_id}",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "method": "GET",
+        "operation_id": "get_profile_video",
+        "summary": "Get User Profile Video"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "RESOURCE_MODIFIED",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "video_id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "video_id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint uses video_id from path parameter to identify video resource. Resource tree shows video_id is sourced from GET /identity/api/v2/user/dashboard (collection) and POST /identity/api/v2/user/videos (create). This indicates potential object-level authorization bypass as video_id is not validated against user's ownership.",
+            "missing_information": [
+              "User ownership policy for video resources",
+              "How video_id is validated against user's ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could update a video resource that does not belong to their user account by manipulating video_id in the path.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "video_id must belong to the user account",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /identity/api/v2/user/dashboard",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[2].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication token from POST /identity/api/auth/login. However, the authorization scheme (bearerAuth) does not specify role-based permissions, indicating potential function-level authorization bypass.",
+            "missing_information": [
+              "Role-based permissions for update operations",
+              "How authorization token is validated against user's role"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with valid authentication token could update video resources without proper role-based authorization.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have role with permission to update videos",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "auth_schemes",
+                  "observed_value": "bearerAuth",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.videoName",
+                "observed_value": "videoName",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.video_url",
+                "observed_value": "video_url",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.conversion_params",
+                "observed_value": "conversion_params",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint allows updating video properties including videoName, video_url, and conversion_params. These properties may require specific permissions but are not explicitly restricted in the request body schema, indicating potential unauthorized property modification.",
+            "missing_information": [
+              "Permissions for video properties",
+              "How video properties are validated against user's ownership"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "An attacker could update video properties without proper authorization by sending malicious video properties in the request body.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "videoName",
+                "video_url",
+                "conversion_params"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "Video properties must be owned by the user",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "request_body.json_schema.properties",
+                  "observed_value": "videoName, video_url, conversion_params",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "PUT /identity/api/v2/user/videos/{video_id}",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "method": "PUT",
+        "operation_id": "update_profile_video",
+        "summary": "Update User Profile Video by video_id"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "video_id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "video_id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses video_id from path parameters, which is derived from GET /identity/api/v2/user/dashboard (producer) and POST /identity/api/v2/user/videos (producer). This suggests potential object-level authorization issues where the video_id might not be properly validated against the user's ownership.",
+            "missing_information": [
+              "Ownership policy for video resources",
+              "How video_id is validated against user ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could delete a video that is not owned by the current user by manipulating the video_id parameter.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "video_id must belong to the current user",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /identity/api/v2/user/dashboard",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "DELETE /identity/api/v2/user/videos/{video_id}",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "method": "DELETE",
+        "operation_id": "delete_profile_video",
+        "summary": "Delete Profile Video by video_id"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "convert",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "query",
+              "source_path": "query_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "query_params[0].name",
+              "observed_value": "video_id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "query_params[0].name",
+                "observed_value": "video_id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses a query parameter `video_id` to identify the video for conversion, but the resource tree shows that `video_id` is sourced from the user's dashboard (GET /identity/api/v2/user/dashboard) which may not have the correct ownership context. This could lead to unauthorized access if the user does not own the video.",
+            "missing_information": [
+              "Ownership policy for videos",
+              "How `video_id` is validated against the user's ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An unauthorized user could convert a video that they do not own by manipulating the `video_id` parameter.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "user must own the video",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/user/videos/convert_video",
+        "path": "/identity/api/v2/user/videos/convert_video",
+        "method": "GET",
+        "operation_id": "convert_profile_video",
+        "summary": "Convert Profile Video"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "video_id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "video_id",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "GET /identity/api/v2/user/dashboard",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses `video_id` from `GET /identity/api/v2/user/dashboard` as a resource identifier. This suggests potential object-level authorization issues where the admin may delete videos belonging to other users without proper ownership checks.",
+            "missing_information": [
+              "Ownership policy for video resources",
+              "How `video_id` is linked to user ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Admins can delete videos of other users by manipulating `video_id` without verifying ownership.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "admin",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "Owner must be the user who created the video",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "DELETE /identity/api/v2/admin/videos/{video_id}",
+        "path": "/identity/api/v2/admin/videos/{video_id}",
+        "method": "DELETE",
+        "operation_id": "admin_delete_profile_video",
+        "summary": "Delete Profile Video Admin"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "vehicle",
+          "resource_identifiers": [
+            {
+              "name": "uuid",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/vehicle/vehicles"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/vehicle/vehicles",
+              "observed_value": "list of vehicles",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                "observed_value": "list of vehicles",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint GET /identity/api/v2/vehicle/vehicles lists vehicles but does not specify ownership or tenant boundary. The resource tree shows that vehicles are owned by users, but the endpoint does not enforce user-specific vehicle access.",
+            "missing_information": [
+              "User-specific ownership policy",
+              "How vehicles are linked to user accounts"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with valid token could access vehicles not owned by the user.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "uuid"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "user-specific vehicle ownership",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                  "observed_value": "list of vehicles",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                "observed_value": "list of vehicles",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes sensitive properties like 'owner.email' and 'vehicleLocation' that may not be accessible to all users. The endpoint does not restrict access to these properties based on user ownership.",
+            "missing_information": [
+              "Access control for sensitive properties",
+              "User-specific property permissions"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access sensitive vehicle details without proper authorization.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "uuid"
+              ],
+              "target_properties": [
+                "owner.email",
+                "vehicleLocation"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "user-specific vehicle details",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                  "observed_value": "list of vehicles",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/vehicle/vehicles",
+        "path": "/identity/api/v2/vehicle/vehicles",
+        "method": "GET",
+        "operation_id": "get_vehicles",
+        "summary": "Get user vehicles"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "vehicle",
+          "resource_identifiers": [
+            {
+              "name": "vin",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.vin"
+            },
+            {
+              "name": "pincode",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.pincode"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.vin",
+              "observed_value": "0IOJO38SMVL663989",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.pincode",
+              "observed_value": "9896",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.vin",
+                "observed_value": "0IOJO38SMVL663989",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint creates vehicle with VIN and pincode. VIN is a unique identifier for vehicle. The endpoint does not validate ownership of vehicle before creating. This could allow unauthorized users to create vehicles if they can manipulate VIN.",
+            "missing_information": [
+              "Ownership check mechanism for vehicle creation",
+              "How vehicle ownership is determined"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized vehicle creation via VIN manipulation",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "vin"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "vehicle_owner",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [
+                  "bearerAuth"
+                ],
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication but does not specify role-based authorization. This could allow users with insufficient permissions to create vehicles.",
+            "missing_information": [
+              "Role-based authorization policy for vehicle creation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Insufficient role-based authorization for vehicle creation",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "vehicle_creator",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.pincode",
+                "observed_value": "9896",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Pincode is a sensitive field that could be used for unauthorized vehicle creation. The endpoint does not validate pincode ownership before creating vehicles.",
+            "missing_information": [
+              "Pincode ownership validation mechanism"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "Unauthorized pincode usage in vehicle creation",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "pincode"
+              ],
+              "target_properties": [
+                "pincode"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "vehicle_owner",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/vehicle/add_vehicle",
+        "path": "/identity/api/v2/vehicle/add_vehicle",
+        "method": "POST",
+        "operation_id": "add_vehicle",
+        "summary": "Add the user vehicle"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "vehicle",
+          "resource_identifiers": [
+            {
+              "name": "vehicleId",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "vehicleId",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "GET /community/api/v2/community/posts/recent",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[1].producer",
+                "observed_value": "GET /identity/api/v2/vehicle/vehicles",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[2].producer",
+                "observed_value": "POST /community/api/v2/community/posts",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[3].producer",
+                "observed_value": "POST /community/api/v2/community/posts/{postId}/comment",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[4].producer",
+                "observed_value": "GET /community/api/v2/community/posts/{postId}",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses vehicleId from path parameter, but multiple producers (community posts and vehicle list) are identified as sources for vehicleId. This suggests potential object-level authorization issues where the vehicleId might be reused across different contexts (community posts and vehicle management), leading to unauthorized access if the vehicleId is not properly validated against the user's ownership.",
+            "missing_information": [
+              "Ownership policy for vehicleId",
+              "User context in the authorization token"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vehicleId in the path parameter might be reused from community posts and vehicle list endpoints, leading to unauthorized access if the vehicleId does not belong to the authenticated user.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "vehicleLocation"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "vehicleId must belong to the authenticated user",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer_field",
+                  "observed_value": "[].author.vehicleid",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[1].producer_field",
+                  "observed_value": "[].uuid",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/vehicle/{vehicleId}/location",
+        "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+        "method": "GET",
+        "operation_id": "get_location",
+        "summary": "Get Vehicle Location"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "post",
+          "resource_identifiers": [
+            {
+              "name": "postId",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "postId",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "postId",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint uses `postId` as path parameter to identify a specific post. The resource tree shows `postId` is used as an identifier for posts, but there is no explicit ownership check or authorization policy for the post. The dependency graph indicates that `postId` is derived from other operations (GET recent posts and POST new posts), suggesting potential object-level authorization issues.",
+            "missing_information": [
+              "Explicit ownership policy for posts",
+              "Authorization rules for post access"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access a post by manipulating the `postId` parameter without proper ownership checks, potentially accessing posts they are not authorized to view.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "postId"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must be the owner of the post",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].id_sources",
+                  "observed_value": "resource_id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[2].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication (bearerAuth), but the dependency graph shows that the authentication token is derived from the login endpoint. There is no explicit authorization policy for the specific post access operation, suggesting potential function-level authorization issues.",
+            "missing_information": [
+              "Authorization rules for post access",
+              "Role-based permissions for post operations"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access a post without proper authorization, as the authentication token is derived from the login endpoint but there is no explicit check for post ownership or role-based permissions.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have permission to read the post",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[2].producer_field",
+                  "observed_value": "token",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes an `author` object with sensitive information such as `email`, `vehicleid`, and `created_at`. There is no explicit read-only policy for these fields, suggesting potential unauthorized property disclosure.",
+            "missing_information": [
+              "Read-only policies for author fields",
+              "Authorization rules for author information"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access sensitive author information without proper authorization, as the response includes fields that may not be intended for public consumption.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [],
+              "target_properties": [
+                "author.email",
+                "author.vehicleid",
+                "author.created_at"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must be authorized to read author information",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.author",
+                  "observed_value": "author",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /community/api/v2/community/posts/{postId}",
+        "path": "/community/api/v2/community/posts/{postId}",
+        "method": "GET",
+        "operation_id": "get_post",
+        "summary": "Get Post"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "post",
+          "resource_identifiers": [
+            {
+              "name": "id",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.id"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.title",
+              "observed_value": "Velit quia minima.",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.content",
+              "observed_value": "Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.title",
+                "observed_value": "Velit quia minima.",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint creates a post with a title field that may be used to identify the post. The resource tree shows that the post has a vehicleid field which is used for authorization. However, the endpoint does not explicitly check the vehicleid of the user against the vehicleid in the post.",
+            "missing_information": [
+              "The authorization policy for the vehicleid field in the post resource"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could create a post with a vehicleid that does not belong to their user account, leading to unauthorized access to vehicle location data.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "vehicleid"
+              ],
+              "target_properties": [
+                "vehicleid"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The vehicleid in the post must match the user's vehicleid",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].children[0].id_sources",
+                  "observed_value": [
+                    {
+                      "producer": "GET /community/api/v2/community/posts/recent",
+                      "producer_field": "[].author.vehicleid"
+                    },
+                    {
+                      "producer": "POST /community/api/v2/community/posts"
+                    }
+                  ],
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.title",
+                "observed_value": "Velit quia minima.",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication but does not specify the role or permission required to create a post. The resource tree shows that the post has a vehicleid field which is used for authorization, but the endpoint does not explicitly check the user's role against the vehicleid.",
+            "missing_information": [
+              "The role-based authorization policy for creating posts"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with a valid token could create a post without being associated with a specific vehicle, leading to unauthorized access to vehicle location data.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleid"
+              ],
+              "target_properties": [
+                "vehicleid"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The user must have a vehicle associated with their account",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].children[0].id_sources",
+                  "observed_value": [
+                    {
+                      "producer": "GET /community/api/v2/community/posts/recent",
+                      "producer_field": "[].author.vehicleid"
+                    },
+                    {
+                      "producer": "POST /community/api/v2/community/posts"
+                    }
+                  ],
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.title",
+                "observed_value": "Velit quia minima.",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint creates a post with a title field that may be used to identify the post. The resource tree shows that the post has a vehicleid field which is used for authorization, but the endpoint does not explicitly check the vehicleid of the user against the vehicleid in the post.",
+            "missing_information": [
+              "The authorization policy for the vehicleid field in the post resource"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could create a post with a vehicleid that does not belong to their user account, leading to unauthorized access to vehicle location data.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "vehicleid"
+              ],
+              "target_properties": [
+                "vehicleid"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The vehicleid in the post must match the user's vehicleid",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].children[0].id_sources",
+                  "observed_value": [
+                    {
+                      "producer": "GET /community/api/v2/community/posts/recent",
+                      "producer_field": "[].author.vehicleid"
+                    },
+                    {
+                      "producer": "POST /community/api/v2/community/posts"
+                    }
+                  ],
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/community/posts",
+        "path": "/community/api/v2/community/posts",
+        "method": "POST",
+        "operation_id": "create_post",
+        "summary": "Create Post"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "comment",
+          "resource_identifiers": [
+            {
+              "name": "postId",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "postId",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "postId",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires a post ID in path parameter, but no explicit ownership check on the post. The resource tree shows that vehicleId is used as an identifier across multiple operations, indicating potential cross-subject access without proper authorization.",
+            "missing_information": [
+              "Explicit ownership check for post in the endpoint",
+              "How vehicleId is linked to the post's ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could create a comment on a post they do not own by manipulating the postId parameter.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "postId"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The attacker must be the owner of the post to create a comment",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "path_params[0].name",
+                  "observed_value": "postId",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[2].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication, but the dependency graph shows that the authentication token is generated from a login endpoint that does not enforce role-based authorization. This suggests potential function-level access without proper role checks.",
+            "missing_information": [
+              "Role-based authorization in the login endpoint",
+              "How the token is validated against user roles"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could create a comment without proper role validation by using a token from a compromised login session.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The token must be validated against the user's role",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[2].producer",
+                  "observed_value": "POST /identity/api/auth/login",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes sensitive user information such as vehicleId, email, and nickname, but there is no explicit read-only or write-only specification for these fields. This suggests potential unauthorized data exposure or modification.",
+            "missing_information": [
+              "Read-only specifications for sensitive fields",
+              "How the vehicleId is used for authorization"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "Sensitive user information could be exposed in the comment response without proper authorization checks.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [],
+              "target_properties": [
+                "vehicleid",
+                "email",
+                "nickname"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The attacker must have permission to read the vehicleId, email, and nickname",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.author",
+                  "observed_value": "author",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/community/posts/{postId}/comment",
+        "path": "/community/api/v2/community/posts/{postId}/comment",
+        "method": "POST",
+        "operation_id": "post_comment",
+        "summary": "Post Comment"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "post",
+          "resource_identifiers": [
+            {
+              "name": "limit",
+              "location": "query",
+              "source_path": "query_params[0].name"
+            },
+            {
+              "name": "offset",
+              "location": "query",
+              "source_path": "query_params[1].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "query_params[0].name",
+              "observed_value": "limit",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "query_params[1].name",
+              "observed_value": "offset",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "Authorization",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication but the resource identifier (vehicleId) is derived from community posts, indicating potential object-level authorization issues with vehicle ownership.",
+            "missing_information": [
+              "Vehicle ownership policy",
+              "Authorization checks on vehicleId"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An unauthorized user could access vehicle location by manipulating vehicleId from community posts.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "Vehicle ownership check",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].param",
+                  "observed_value": "Authorization",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "Authorization",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication but the resource identifier (vehicleId) is derived from community posts, indicating potential function-level authorization issues with vehicle access.",
+            "missing_information": [
+              "Function-level authorization policy",
+              "Authorization checks on vehicleId"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An unauthorized user could access vehicle location by manipulating vehicleId from community posts.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "Vehicle ownership check",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].param",
+                  "observed_value": "Authorization",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.items.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response includes sensitive user information (vehicleid) that may not be properly authorized, indicating potential property-level authorization issues.",
+            "missing_information": [
+              "Vehicleid authorization policy",
+              "Read access to vehicleid"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An unauthorized user could read vehicleid from posts without proper authorization.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "vehicleid"
+              ],
+              "target_properties": [
+                "vehicleid"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "Vehicle ownership check",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.items.properties.author",
+                  "observed_value": "author",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /community/api/v2/community/posts/recent",
+        "path": "/community/api/v2/community/posts/recent",
+        "method": "GET",
+        "operation_id": "get_recent_posts",
+        "summary": "Get Recent Posts"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "coupon",
+          "resource_identifiers": [
+            {
+              "name": "coupon_code",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.coupon_code"
+            },
+            {
+              "name": "amount",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.amount"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.coupon_code",
+              "observed_value": "TRAC075",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.amount",
+              "observed_value": "75",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.coupon_code",
+                "observed_value": "TRAC075",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint creates coupon with coupon_code and amount in request body. Coupon_code is a resource identifier that can be manipulated by client. No explicit ownership check in resource tree or dependency graph.",
+            "missing_information": [
+              "Ownership policy for coupon resource",
+              "Authorization check on coupon_code"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Client can create coupons with arbitrary coupon_code without ownership validation",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "coupon_code"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/coupon/new-coupon",
+        "path": "/community/api/v2/coupon/new-coupon",
+        "method": "POST",
+        "operation_id": "add_new_coupon",
+        "summary": "Add a New Coupon"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "validate",
+          "resource_type": "coupon",
+          "resource_identifiers": [
+            {
+              "name": "coupon_code",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.coupon_code"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.coupon_code",
+              "observed_value": "coupon_code",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties",
+              "observed_value": {
+                "amount": "string",
+                "coupon_code": "string",
+                "CreatedAt": "string"
+              },
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.coupon_code",
+                "observed_value": "coupon_code",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires coupon_code from client to validate coupon, but no object-level authorization policy is specified for coupon resource. The resource tree shows coupon is a resource with no ownership or tenant boundary defined.",
+            "missing_information": [
+              "Ownership policy for coupon resource",
+              "Authorization rules for coupon validation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Client can validate any coupon code without proper authorization checks on the coupon resource.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "coupon_code"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "documented",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/coupon/validate-coupon",
+        "path": "/community/api/v2/coupon/validate-coupon",
+        "method": "POST",
+        "operation_id": "validate_coupon",
+        "summary": "Validate Coupon"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "product",
+          "resource_identifiers": [
+            {
+              "name": "id",
+              "location": "body",
+              "source_path": "products[].id"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "products[].id",
+              "observed_value": "1",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "products[].id",
+                "observed_value": "1",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint GET /workshop/api/shop/products trả về danh sách sản phẩm với id sản phẩm (product id) được khai báo trong schema. Tuy nhiên, không có thông tin mô tả ownership hoặc policy kiểm soát quyền truy cập đối tượng sản phẩm. Có thể người dùng không được phép truy cập sản phẩm cụ thể.",
+            "missing_information": [
+              "Policy kiểm soát quyền truy cập sản phẩm",
+              "Thông tin về ownership của sản phẩm"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Người dùng có thể truy cập sản phẩm cụ thể mà họ không được phép xem do thiếu policy kiểm soát quyền truy cập đối tượng.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "product_id"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "user có quyền truy cập sản phẩm",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "products[].id",
+                  "observed_value": "1",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "products[].price",
+                "observed_value": "10.00",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint trả về thuộc tính price của sản phẩm trong response schema. Price là thuộc tính nhạy cảm và có thể bị tiết lộ cho người dùng không được phép xem.",
+            "missing_information": [
+              "Quyền truy cập thuộc tính price",
+              "Thông tin về policy kiểm soát quyền truy cập price"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Người dùng có thể xem thuộc tính price của sản phẩm mà họ không được phép xem do thiếu policy kiểm soát quyền truy cập thuộc tính.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "product_id"
+              ],
+              "target_properties": [
+                "price"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "user có quyền truy cập price của sản phẩm",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "products[].price",
+                  "observed_value": "10.00",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/shop/products",
+        "path": "/workshop/api/shop/products",
+        "method": "GET",
+        "operation_id": "get_products",
+        "summary": "Get Products"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "product",
+          "resource_identifiers": [
+            {
+              "name": "image_url",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.image_url"
+            },
+            {
+              "name": "name",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.name"
+            },
+            {
+              "name": "price",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.price"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.price",
+              "observed_value": "10.12",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.image_url",
+              "observed_value": "http://example.com/wheelbase.png",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.name",
+              "observed_value": "WheelBase",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "Authorization",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication token in header, but no object-level authorization is specified for the product resource. The endpoint creates a new product, which implies object-level authorization is needed to prevent unauthorized creation of products.",
+            "missing_information": [
+              "Object-level authorization policy for product creation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized product creation due to lack of object-level authorization check.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "product"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "product_creation_policy",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[1].children[0].operations[1].endpoint_id",
+                  "observed_value": "POST /workshop/api/shop/products",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.price",
+                "observed_value": "10.12",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The 'price' field in the request body is a sensitive financial attribute that may require authorization. The endpoint creates products, which could lead to unauthorized price modifications if not properly controlled.",
+            "missing_information": [
+              "Price authorization policy for product creation"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "Unauthorized price modification during product creation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "product"
+              ],
+              "target_properties": [
+                "price"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "price_authorization_policy",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "request_body.json_schema.properties.price",
+                  "observed_value": "10.12",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/shop/products",
+        "path": "/workshop/api/shop/products",
+        "method": "POST",
+        "operation_id": "add_new_product",
+        "summary": "Add A New Product"
+      }
+    }
+  ]
+}

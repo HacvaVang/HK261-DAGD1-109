@@ -182,33 +182,50 @@ Script kiểm tra JSON hợp lệ, JSON Schema, ID trùng, prefix category, moda
 
 ## 5. Chạy phân tích với Ollama
 
-1. Đặt một hoặc nhiều file OpenAPI IR dạng JSON/YAML trong `openapi_ir/`.
-2. Tạo prompt bằng `assemble.py`.
-3. Khởi động Ollama.
-4. Chạy:
+**GPU 6 GB.** Dùng `qwen3:4b` và nén KV cache. Đặt biến môi trường rồi thoát hẳn và mở lại Ollama:
 
 ```powershell
-python test_prompt.py
+setx OLLAMA_FLASH_ATTENTION 1
+setx OLLAMA_KV_CACHE_TYPE q8_0
+setx OLLAMA_NUM_PARALLEL 1
+ollama pull qwen3:4b
 ```
 
-Script:
+Tạo prompt bằng `assemble.py`, khởi động Ollama, rồi chạy **từng lab một**:
 
-1. Chọn file `.md` được cập nhật gần nhất trong `assembled/`.
-2. Đọc IR trong từng file `.json`/`.yaml` (các trường `dependency_stats`, `resource_tree`, `endpoints`; cần PyYAML nếu dùng YAML).
-3. Dùng nội dung prompt mới nhất trong `assembled/` làm system prompt.
-4. Gửi riêng từng endpoint cùng dependency stats và resource tree tới Ollama model `llama3.1:8b`.
-5. Yêu cầu Ollama tuân theo `layers/04_output.v3.schema.json` cho từng endpoint, rồi gộp kết quả theo cấu trúc `layers/04_output.v2.schema.json` vào `output/<MODEL>_<openapi_ir.title>/result.json`.
-6. Lưu dữ liệu debug riêng cho mỗi endpoint khi `SAVE_DEBUG_FILES = True`.
+```powershell
+# Ước lượng token trước, không gọi Ollama
+python test_prompt.py --ir ../web/ir/restaurant --dry-run
 
-Các file kết quả được ghi trong một folder theo model và title của OpenAPI IR, ví dụ `output/llama3.1_8b_VAmPI/`:
+python test_prompt.py --ir ../web/ir/vampi
+python test_prompt.py --ir ../web/ir/restaurant
+python test_prompt.py --ir ../web/ir/crapi
+```
 
-- `result.json`
-- `debug.json`
+| Tham số | Ý nghĩa |
+|---|---|
+| `--ir` | File IR hoặc thư mục chứa đúng một file IR (mặc định `openapi_ir/`) |
+| `--model` | Mô hình Ollama (mặc định `qwen3:4b`) |
+| `--num-ctx` | Cửa sổ ngữ cảnh, gồm cả prompt và đầu ra (mặc định 32768) |
+| `--resume` | File `result.json` của lượt trước: chỉ chạy các operation còn thiếu |
+| `--dry-run` | Chỉ in số token ước lượng của từng operation |
 
-Tên folder dùng định dạng `<MODEL>_<openapi_ir.title>`. Tên model và title được chuẩn hóa an toàn cho Windows bằng cách thay các ký tự không hợp lệ hoặc khoảng trắng bằng `_`. Hai file này được ghi đè khi chạy lại cùng model và IR. Các file debug endpoint được ghi trong thư mục làm việc hiện tại khi `SAVE_DEBUG_FILES = True`, mặc định gồm:
+Script chọn ngữ cảnh cho từng operation bằng `api_context_selector.py`: producer và consumer trực tiếp trên đồ thị phụ thuộc
+(không tính các operation chỉ cần token từ login) và các operation trong collection ngoài cùng chứa operation đó.
+Prompt không vừa `num_ctx` thì bị từ chối và ghi vào `failed`, không gửi đi để tránh Ollama cắt ngầm.
 
-- `debug_prompt_<index>.txt`
-- `debug_payload_<index>.json`
+Kết quả được lưu sau **mỗi** operation vào `output/<MODEL>_<openapi_ir.title>/`, ví dụ `output/qwen3_4b_VAmPI/`
+(ký tự không hợp lệ trên Windows và khoảng trắng được thay bằng `_`):
+
+- `result.json`: đầu vào của bước kịch bản hóa.
+- `debug.json`: thời gian và số token.
+- `run_config.json`: mô hình, `num_ctx`, phần trăm mô hình nằm trên GPU, các operation lỗi.
+
+Chạy lại cùng model và IR thì lượt trước được đổi tên kèm thời điểm ghi (ví dụ `result_20261219_203000.json`), không bị ghi đè.
+
+Nếu `gpu_percent` dưới 100 thì thời gian đo không đại diện: giảm `--num-ctx` hoặc kiểm tra lại nén KV cache.
+Khi `SAVE_DEBUG_FILES = True`, prompt và payload của từng operation được ghi ra thư mục làm việc hiện tại
+(`debug_prompt_<index>.txt`, `debug_payload_<index>.json`).
 
 ## 6. Kiểm tra kết quả
 
@@ -253,7 +270,7 @@ Rồi kiểm tra thư mục `assembled/` có file `.md` mới.
 
 ### Không tìm thấy OpenAPI IR
 
-Đặt dữ liệu JSON/YAML vào `openapi_ir/`. Script đọc đệ quy cả thư mục con.
+Kiểm tra đường dẫn `--ir`. Nếu thư mục có nhiều file IR, script yêu cầu chọn một file.
 
 ### Model không trả JSON hợp lệ
 
