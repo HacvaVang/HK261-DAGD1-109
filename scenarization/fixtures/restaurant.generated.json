@@ -458,7 +458,7 @@
           "semantic_metadata": {
             "crud": "DELETE",
             "action": "delete",
-            "resource_type": "item",
+            "resource_type": "menu_item",
             "resource_identifiers": [
               {
                 "name": "item_id",
@@ -490,13 +490,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint DELETE /menu/{item_id} sử dụng item_id từ path để xóa menu item. Có dependency với GET /menu để xác định cấu trúc path, nhưng không có thông tin về ownership hoặc quyền truy cập đối tượng cụ thể.",
+              "reasoning": "Endpoint DELETE /menu/{item_id} uses path parameter 'item_id' to identify menu items. The resource tree shows that 'item_id' is derived from the GET /menu endpoint, which lists menu items. This indicates potential object-level authorization issues where the backend may not properly validate if the current user has permission to delete a specific menu item.",
               "missing_information": [
-                "Quyền truy cập đối tượng (ownership) cho item_id",
-                "Cơ chế xác thực backend cho item_id"
+                "Authorization policy for menu items deletion",
+                "User role mapping for menu item deletion"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Người dùng có thể xóa menu item bất kỳ mà không kiểm tra quyền sở hữu.",
+              "security_hypothesis": "The backend may allow deletion of menu items without verifying user ownership or permissions.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -505,9 +505,15 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "expected_policy": "user must own the menu item",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "depends_on[0].param",
+                    "observed_value": "item_id",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -765,7 +771,7 @@
           "semantic_metadata": {
             "crud": "DELETE",
             "action": "delete",
-            "resource_type": "item",
+            "resource_type": "menu_item",
             "resource_identifiers": [
               {
                 "name": "item_id",
@@ -797,13 +803,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint DELETE /menu/{item_id} sử dụng item_id từ path để xóa menu item. Có dependency với GET /menu để xác định cấu trúc path, nhưng không có thông tin về ownership hoặc quyền truy cập đối tượng cụ thể.",
+              "reasoning": "Endpoint DELETE /menu/{item_id} uses path parameter 'item_id' to identify menu items. The resource tree shows that 'item_id' is derived from the GET /menu endpoint, which lists menu items. This indicates potential object-level authorization issues where the backend may not properly validate if the current user has permission to delete a specific menu item.",
               "missing_information": [
-                "Quyền truy cập đối tượng (ownership) cho item_id",
-                "Cơ chế xác thực backend cho item_id"
+                "Authorization policy for menu items deletion",
+                "User role mapping for menu item deletion"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Người dùng có thể xóa menu item bất kỳ mà không kiểm tra quyền sở hữu.",
+              "security_hypothesis": "The backend may allow deletion of menu items without verifying user ownership or permissions.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -812,9 +818,15 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "expected_policy": "user must own the menu item",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "depends_on[0].param",
+                    "observed_value": "item_id",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -1081,19 +1093,20 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /admin/stats/disk yêu cầu xác thực và trả về thông tin disk usage. Query parameter 'parameters' không được xác định rõ ràng là thuộc về đối tượng nào, có thể bị lạm dụng để truy cập tài nguyên không được phép.",
+              "reasoning": "Endpoint GET /admin/stats/disk yêu cầu xác thực và có tham số query 'parameters' không được xác định rõ ràng trong ngữ cảnh. Tham số này có thể được dùng để truy cập tài nguyên disk mà không có kiểm soát quyền truy cập cụ thể.",
               "missing_information": [
-                "Quyền truy cập cụ thể cho query parameter 'parameters' trong ngữ cảnh admin"
+                "Quyền truy cập cụ thể cho tài nguyên disk",
+                "Cơ chế xác định quyền truy cập đối tượng disk"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể sử dụng query parameter 'parameters' để truy cập thông tin disk usage không được phép.",
+              "security_hypothesis": "Client có thể truy cập thông tin disk mà không có quyền được cấp bằng cách cung cấp tham số query 'parameters' tùy chỉnh.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
                   "parameters"
                 ],
                 "target_properties": [],
-                "authorized_actor": "admin",
+                "authorized_actor": "unknown",
                 "test_actor": "unknown",
                 "expected_policy": "documented",
                 "policy_source": "unknown",
@@ -1270,19 +1283,20 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /admin/stats/disk yêu cầu xác thực và trả về thông tin disk usage. Query parameter 'parameters' không được xác định rõ ràng là thuộc về đối tượng nào, có thể bị lạm dụng để truy cập tài nguyên không được phép.",
+              "reasoning": "Endpoint GET /admin/stats/disk yêu cầu xác thực và có tham số query 'parameters' không được xác định rõ ràng trong ngữ cảnh. Tham số này có thể được dùng để truy cập tài nguyên disk mà không có kiểm soát quyền truy cập cụ thể.",
               "missing_information": [
-                "Quyền truy cập cụ thể cho query parameter 'parameters' trong ngữ cảnh admin"
+                "Quyền truy cập cụ thể cho tài nguyên disk",
+                "Cơ chế xác định quyền truy cập đối tượng disk"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể sử dụng query parameter 'parameters' để truy cập thông tin disk usage không được phép.",
+              "security_hypothesis": "Client có thể truy cập thông tin disk mà không có quyền được cấp bằng cách cung cấp tham số query 'parameters' tùy chỉnh.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
                   "parameters"
                 ],
                 "target_properties": [],
-                "authorized_actor": "admin",
+                "authorized_actor": "unknown",
                 "test_actor": "unknown",
                 "expected_policy": "documented",
                 "policy_source": "unknown",
@@ -1574,12 +1588,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint returns a list of coupons with an 'id' field, which is a resource identifier. However, the endpoint does not explicitly check the user's ownership or authorization for each coupon in the response. This could allow unauthorized users to access coupons they are not authorized to see.",
+              "reasoning": "The endpoint returns a list of coupons with an 'id' field that could be used to identify specific coupons. However, the resource tree shows that this endpoint is designed to list coupons for the current user, which implies ownership checks should be applied at the object level. The dependency graph indicates that the endpoint requires an authentication token, but there is no explicit ownership check in the response schema or resource tree.",
               "missing_information": [
-                "The authorization policy for coupon access (e.g., user-specific coupons)"
+                "The specific ownership policy for coupons (e.g., which user owns each coupon)",
+                "Whether the backend enforces ownership checks on coupon IDs"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized users might access coupons they are not authorized to see due to lack of ownership checks on the coupon list.",
+              "security_hypothesis": "An attacker could manipulate the coupon ID in the response to access coupons they are not authorized to view, as the endpoint does not explicitly enforce ownership checks on coupon IDs.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -1587,10 +1602,16 @@
                 ],
                 "target_properties": [],
                 "authorized_actor": "user",
-                "test_actor": "unauthorized_user",
-                "expected_policy": "user-specific coupons",
-                "policy_source": "unknown",
-                "policy_evidence": []
+                "test_actor": "attacker",
+                "expected_policy": "user should only see coupons they own",
+                "policy_source": "documented",
+                "policy_evidence": [
+                  {
+                    "source_path": "description",
+                    "observed_value": "Retrieve all discount coupons for the current user.",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -1784,12 +1805,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint returns a list of coupons with an 'id' field, which is a resource identifier. However, the endpoint does not explicitly check the user's ownership or authorization for each coupon in the response. This could allow unauthorized users to access coupons they are not authorized to see.",
+              "reasoning": "The endpoint returns a list of coupons with an 'id' field that could be used to identify specific coupons. However, the resource tree shows that this endpoint is designed to list coupons for the current user, which implies ownership checks should be applied at the object level. The dependency graph indicates that the endpoint requires an authentication token, but there is no explicit ownership check in the response schema or resource tree.",
               "missing_information": [
-                "The authorization policy for coupon access (e.g., user-specific coupons)"
+                "The specific ownership policy for coupons (e.g., which user owns each coupon)",
+                "Whether the backend enforces ownership checks on coupon IDs"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized users might access coupons they are not authorized to see due to lack of ownership checks on the coupon list.",
+              "security_hypothesis": "An attacker could manipulate the coupon ID in the response to access coupons they are not authorized to view, as the endpoint does not explicitly enforce ownership checks on coupon IDs.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -1797,10 +1819,16 @@
                 ],
                 "target_properties": [],
                 "authorized_actor": "user",
-                "test_actor": "unauthorized_user",
-                "expected_policy": "user-specific coupons",
-                "policy_source": "unknown",
-                "policy_evidence": []
+                "test_actor": "attacker",
+                "expected_policy": "user should only see coupons they own",
+                "policy_source": "documented",
+                "policy_evidence": [
+                  {
+                    "source_path": "description",
+                    "observed_value": "Retrieve all discount coupons for the current user.",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -2027,8 +2055,75 @@
             "state_effect": "NONE",
             "evidence": [
               {
-                "source_path": "resource_tree.root.children[0].segment",
-                "observed_value": "healthcheck",
+                "source_path": "endpoint_id",
+                "observed_value": "GET /healthcheck",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "path",
+                "observed_value": "/healthcheck",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "method",
+                "observed_value": "GET",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "operation_id",
+                "observed_value": "healthcheck_healthcheck_get",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "summary",
+                "observed_value": "Healthcheck",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "tags",
+                "observed_value": [
+                  "healthcheck"
+                ],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "auth_required",
+                "observed_value": false,
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "path_params",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "query_params",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "header_params",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body",
+                "observed_value": null,
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].status_code",
+                "observed_value": "200",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].description",
+                "observed_value": "Successful Response",
                 "evidence_type": "specification_value"
               }
             ]
@@ -2177,8 +2272,75 @@
             "state_effect": "NONE",
             "evidence": [
               {
-                "source_path": "resource_tree.root.children[0].segment",
-                "observed_value": "healthcheck",
+                "source_path": "endpoint_id",
+                "observed_value": "GET /healthcheck",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "path",
+                "observed_value": "/healthcheck",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "method",
+                "observed_value": "GET",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "operation_id",
+                "observed_value": "healthcheck_healthcheck_get",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "summary",
+                "observed_value": "Healthcheck",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "tags",
+                "observed_value": [
+                  "healthcheck"
+                ],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "auth_required",
+                "observed_value": false,
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "path_params",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "query_params",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "header_params",
+                "observed_value": [],
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body",
+                "observed_value": null,
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].status_code",
+                "observed_value": "200",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].description",
+                "observed_value": "Successful Response",
                 "evidence_type": "specification_value"
               }
             ]
@@ -2503,12 +2665,12 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "The endpoint returns a list of menu items with an integer ID field. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
+          "reasoning": "The endpoint returns a list of menu items with an integer ID. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
           "missing_information": [
             "The ownership policy for menu items (e.g., who owns the menu items)"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Unauthorized access to menu items via ID manipulation",
+          "security_hypothesis": "An attacker could manipulate the ID in the response to access menu items they are not authorized to view.",
           "testing_context": {
             "test_kind": "OBJECT_ACCESS",
             "target_identifiers": [
@@ -2573,12 +2735,12 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint returns a list of menu items with an integer ID field. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
+              "reasoning": "The endpoint returns a list of menu items with an integer ID. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
               "missing_information": [
                 "The ownership policy for menu items (e.g., who owns the menu items)"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to menu items via ID manipulation",
+              "security_hypothesis": "An attacker could manipulate the ID in the response to access menu items they are not authorized to view.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -2936,12 +3098,12 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint returns a list of menu items with an integer ID field. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
+              "reasoning": "The endpoint returns a list of menu items with an integer ID. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
               "missing_information": [
                 "The ownership policy for menu items (e.g., who owns the menu items)"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to menu items via ID manipulation",
+              "security_hypothesis": "An attacker could manipulate the ID in the response to access menu items they are not authorized to view.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -3215,12 +3377,12 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint returns a list of menu items with an integer ID field. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
+              "reasoning": "The endpoint returns a list of menu items with an integer ID. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
               "missing_information": [
                 "The ownership policy for menu items (e.g., who owns the menu items)"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to menu items via ID manipulation",
+              "security_hypothesis": "An attacker could manipulate the ID in the response to access menu items they are not authorized to view.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -3410,12 +3572,12 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint returns a list of menu items with an integer ID field. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
+              "reasoning": "The endpoint returns a list of menu items with an integer ID. This suggests that the client can manipulate the ID to access unauthorized menu items. However, the resource tree shows that the ID is used for item-level operations (e.g., DELETE, PUT), so there is a potential for object-level authorization bypass.",
               "missing_information": [
                 "The ownership policy for menu items (e.g., who owns the menu items)"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to menu items via ID manipulation",
+              "security_hypothesis": "An attacker could manipulate the ID in the response to access menu items they are not authorized to view.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -3767,24 +3929,33 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order_id is used as an identifier for individual orders. However, the endpoint does not explicitly require an order_id parameter, which could allow unauthorized access to orders without proper authorization checks.",
+          "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order items are identified by 'order_id' in the path. However, the endpoint does not validate that the user has permission to access orders, which could lead to unauthorized access to orders. This is a potential BOLA issue.",
           "missing_information": [
-            "Authorization scope for order access",
-            "Specific user permissions for order listing"
+            "User-specific permissions for order access",
+            "Authorization policy for order listing"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Unauthorized access to orders list without proper authorization checks on order_id",
+          "security_hypothesis": "Unauthorized access to orders list could occur if the user does not have permission to list orders.",
           "testing_context": {
             "test_kind": "OBJECT_ACCESS",
             "target_identifiers": [
-              "order_id"
+              "orders"
             ],
-            "target_properties": [],
+            "target_properties": [
+              "skip",
+              "limit"
+            ],
             "authorized_actor": "user",
-            "test_actor": "unauthorized_user",
+            "test_actor": "user",
             "expected_policy": "user must have permission to list orders",
             "policy_source": "unknown",
-            "policy_evidence": []
+            "policy_evidence": [
+              {
+                "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
+                "observed_value": "order",
+                "evidence_type": "specification_value"
+              }
+            ]
           }
         },
         "semantic_result": {
@@ -3803,7 +3974,7 @@
             "evidence": [
               {
                 "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
-                "observed_value": "order_id",
+                "observed_value": "order",
                 "evidence_type": "specification_value"
               }
             ]
@@ -3833,24 +4004,33 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order_id is used as an identifier for individual orders. However, the endpoint does not explicitly require an order_id parameter, which could allow unauthorized access to orders without proper authorization checks.",
+              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order items are identified by 'order_id' in the path. However, the endpoint does not validate that the user has permission to access orders, which could lead to unauthorized access to orders. This is a potential BOLA issue.",
               "missing_information": [
-                "Authorization scope for order access",
-                "Specific user permissions for order listing"
+                "User-specific permissions for order access",
+                "Authorization policy for order listing"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to orders list without proper authorization checks on order_id",
+              "security_hypothesis": "Unauthorized access to orders list could occur if the user does not have permission to list orders.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
-                  "order_id"
+                  "orders"
                 ],
-                "target_properties": [],
+                "target_properties": [
+                  "skip",
+                  "limit"
+                ],
                 "authorized_actor": "user",
-                "test_actor": "unauthorized_user",
+                "test_actor": "user",
                 "expected_policy": "user must have permission to list orders",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
+                    "observed_value": "order",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -4166,7 +4346,7 @@
             "evidence": [
               {
                 "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
-                "observed_value": "order_id",
+                "observed_value": "order",
                 "evidence_type": "specification_value"
               }
             ]
@@ -4196,24 +4376,33 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order_id is used as an identifier for individual orders. However, the endpoint does not explicitly require an order_id parameter, which could allow unauthorized access to orders without proper authorization checks.",
+              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order items are identified by 'order_id' in the path. However, the endpoint does not validate that the user has permission to access orders, which could lead to unauthorized access to orders. This is a potential BOLA issue.",
               "missing_information": [
-                "Authorization scope for order access",
-                "Specific user permissions for order listing"
+                "User-specific permissions for order access",
+                "Authorization policy for order listing"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to orders list without proper authorization checks on order_id",
+              "security_hypothesis": "Unauthorized access to orders list could occur if the user does not have permission to list orders.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
-                  "order_id"
+                  "orders"
                 ],
-                "target_properties": [],
+                "target_properties": [
+                  "skip",
+                  "limit"
+                ],
                 "authorized_actor": "user",
-                "test_actor": "unauthorized_user",
+                "test_actor": "user",
                 "expected_policy": "user must have permission to list orders",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
+                    "observed_value": "order",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -4460,7 +4649,7 @@
             "evidence": [
               {
                 "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
-                "observed_value": "order_id",
+                "observed_value": "order",
                 "evidence_type": "specification_value"
               }
             ]
@@ -4490,24 +4679,33 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order_id is used as an identifier for individual orders. However, the endpoint does not explicitly require an order_id parameter, which could allow unauthorized access to orders without proper authorization checks.",
+              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order items are identified by 'order_id' in the path. However, the endpoint does not validate that the user has permission to access orders, which could lead to unauthorized access to orders. This is a potential BOLA issue.",
               "missing_information": [
-                "Authorization scope for order access",
-                "Specific user permissions for order listing"
+                "User-specific permissions for order access",
+                "Authorization policy for order listing"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to orders list without proper authorization checks on order_id",
+              "security_hypothesis": "Unauthorized access to orders list could occur if the user does not have permission to list orders.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
-                  "order_id"
+                  "orders"
                 ],
-                "target_properties": [],
+                "target_properties": [
+                  "skip",
+                  "limit"
+                ],
                 "authorized_actor": "user",
-                "test_actor": "unauthorized_user",
+                "test_actor": "user",
                 "expected_policy": "user must have permission to list orders",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
+                    "observed_value": "order",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -4661,7 +4859,7 @@
             "evidence": [
               {
                 "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
-                "observed_value": "order_id",
+                "observed_value": "order",
                 "evidence_type": "specification_value"
               }
             ]
@@ -4691,24 +4889,33 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order_id is used as an identifier for individual orders. However, the endpoint does not explicitly require an order_id parameter, which could allow unauthorized access to orders without proper authorization checks.",
+              "reasoning": "Endpoint GET /orders uses query parameters 'skip' and 'limit' to paginate orders. The resource tree shows that order items are identified by 'order_id' in the path. However, the endpoint does not validate that the user has permission to access orders, which could lead to unauthorized access to orders. This is a potential BOLA issue.",
               "missing_information": [
-                "Authorization scope for order access",
-                "Specific user permissions for order listing"
+                "User-specific permissions for order access",
+                "Authorization policy for order listing"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to orders list without proper authorization checks on order_id",
+              "security_hypothesis": "Unauthorized access to orders list could occur if the user does not have permission to list orders.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
-                  "order_id"
+                  "orders"
                 ],
-                "target_properties": [],
+                "target_properties": [
+                  "skip",
+                  "limit"
+                ],
                 "authorized_actor": "user",
-                "test_actor": "unauthorized_user",
+                "test_actor": "user",
                 "expected_policy": "user must have permission to list orders",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "resource_tree.root.children[0].children[0].children[0].segment",
+                    "observed_value": "order",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -5141,13 +5348,13 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (producer) liên quan: GET /orders trả về danh sách order với id, và POST /orders tạo mới order với id. Điều này cho thấy backend có thể không kiểm soát quyền truy cập order_id.",
+          "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (GET /orders và POST /orders) cho order_id, nhưng không có thông tin về ranh giới quyền truy cập đối tượng. Điều này tạo ra giả thuyết về BOLA (Broken Object Level Authorization) vì backend có thể không kiểm soát đúng quyền truy cập order_id.",
           "missing_information": [
-            "Quyền truy cập cụ thể cho order_id",
-            "Cơ chế xác thực backend cho order_id"
+            "Quyền truy cập đối tượng order_id",
+            "Cơ chế xác định ownership của order"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Backend không kiểm tra quyền truy cập order_id trước khi trả về trạng thái order, dẫn đến khả năng truy cập trái phép.",
+          "security_hypothesis": "Backend không kiểm tra quyền truy cập đối tượng order_id trước khi trả về trạng thái đơn hàng, cho phép người dùng truy cập order_id không được phép.",
           "testing_context": {
             "test_kind": "OBJECT_ACCESS",
             "target_identifiers": [
@@ -5202,13 +5409,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (producer) liên quan: GET /orders trả về danh sách order với id, và POST /orders tạo mới order với id. Điều này cho thấy backend có thể không kiểm soát quyền truy cập order_id.",
+              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (GET /orders và POST /orders) cho order_id, nhưng không có thông tin về ranh giới quyền truy cập đối tượng. Điều này tạo ra giả thuyết về BOLA (Broken Object Level Authorization) vì backend có thể không kiểm soát đúng quyền truy cập order_id.",
               "missing_information": [
-                "Quyền truy cập cụ thể cho order_id",
-                "Cơ chế xác thực backend cho order_id"
+                "Quyền truy cập đối tượng order_id",
+                "Cơ chế xác định ownership của order"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Backend không kiểm tra quyền truy cập order_id trước khi trả về trạng thái order, dẫn đến khả năng truy cập trái phép.",
+              "security_hypothesis": "Backend không kiểm tra quyền truy cập đối tượng order_id trước khi trả về trạng thái đơn hàng, cho phép người dùng truy cập order_id không được phép.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -5606,13 +5813,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (producer) liên quan: GET /orders trả về danh sách order với id, và POST /orders tạo mới order với id. Điều này cho thấy backend có thể không kiểm soát quyền truy cập order_id.",
+              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (GET /orders và POST /orders) cho order_id, nhưng không có thông tin về ranh giới quyền truy cập đối tượng. Điều này tạo ra giả thuyết về BOLA (Broken Object Level Authorization) vì backend có thể không kiểm soát đúng quyền truy cập order_id.",
               "missing_information": [
-                "Quyền truy cập cụ thể cho order_id",
-                "Cơ chế xác thực backend cho order_id"
+                "Quyền truy cập đối tượng order_id",
+                "Cơ chế xác định ownership của order"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Backend không kiểm tra quyền truy cập order_id trước khi trả về trạng thái order, dẫn đến khả năng truy cập trái phép.",
+              "security_hypothesis": "Backend không kiểm tra quyền truy cập đối tượng order_id trước khi trả về trạng thái đơn hàng, cho phép người dùng truy cập order_id không được phép.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -6080,13 +6287,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (producer) liên quan: GET /orders trả về danh sách order với id, và POST /orders tạo mới order với id. Điều này cho thấy backend có thể không kiểm soát quyền truy cập order_id.",
+              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (GET /orders và POST /orders) cho order_id, nhưng không có thông tin về ranh giới quyền truy cập đối tượng. Điều này tạo ra giả thuyết về BOLA (Broken Object Level Authorization) vì backend có thể không kiểm soát đúng quyền truy cập order_id.",
               "missing_information": [
-                "Quyền truy cập cụ thể cho order_id",
-                "Cơ chế xác thực backend cho order_id"
+                "Quyền truy cập đối tượng order_id",
+                "Cơ chế xác định ownership của order"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Backend không kiểm tra quyền truy cập order_id trước khi trả về trạng thái order, dẫn đến khả năng truy cập trái phép.",
+              "security_hypothesis": "Backend không kiểm tra quyền truy cập đối tượng order_id trước khi trả về trạng thái đơn hàng, cho phép người dùng truy cập order_id không được phép.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -6415,13 +6622,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (producer) liên quan: GET /orders trả về danh sách order với id, và POST /orders tạo mới order với id. Điều này cho thấy backend có thể không kiểm soát quyền truy cập order_id.",
+              "reasoning": "Endpoint GET /orders/status/{order_id} sử dụng order_id từ path để truy cập order. Có hai nguồn định danh (GET /orders và POST /orders) cho order_id, nhưng không có thông tin về ranh giới quyền truy cập đối tượng. Điều này tạo ra giả thuyết về BOLA (Broken Object Level Authorization) vì backend có thể không kiểm soát đúng quyền truy cập order_id.",
               "missing_information": [
-                "Quyền truy cập cụ thể cho order_id",
-                "Cơ chế xác thực backend cho order_id"
+                "Quyền truy cập đối tượng order_id",
+                "Cơ chế xác định ownership của order"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Backend không kiểm tra quyền truy cập order_id trước khi trả về trạng thái order, dẫn đến khả năng truy cập trái phép.",
+              "security_hypothesis": "Backend không kiểm tra quyền truy cập đối tượng order_id trước khi trả về trạng thái đơn hàng, cho phép người dùng truy cập order_id không được phép.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -6865,24 +7072,35 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
+          "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path parameter. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
           "missing_information": [
-            "User ownership policy for orders",
-            "Authorization checks on order_id"
+            "User-specific ownership check for order_id",
+            "Permission policy for order access"
           ],
           "confidence": "medium",
-          "security_hypothesis": "The backend may allow unauthorized users to read orders by manipulating the order_id parameter.",
+          "security_hypothesis": "The backend may allow unauthorized users to access orders by manipulating the order_id parameter without proper ownership validation.",
           "testing_context": {
             "test_kind": "OBJECT_ACCESS",
             "target_identifiers": [
               "order_id"
             ],
             "target_properties": [],
-            "authorized_actor": "unknown",
-            "test_actor": "unknown",
-            "expected_policy": "unknown",
+            "authorized_actor": "user",
+            "test_actor": "unauthorized_user",
+            "expected_policy": "user must own the order",
             "policy_source": "unknown",
-            "policy_evidence": []
+            "policy_evidence": [
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "GET /orders",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[1].producer",
+                "observed_value": "POST /orders",
+                "evidence_type": "specification_value"
+              }
+            ]
           }
         },
         "semantic_result": {
@@ -6926,24 +7144,35 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
+              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path parameter. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
               "missing_information": [
-                "User ownership policy for orders",
-                "Authorization checks on order_id"
+                "User-specific ownership check for order_id",
+                "Permission policy for order access"
               ],
               "confidence": "medium",
-              "security_hypothesis": "The backend may allow unauthorized users to read orders by manipulating the order_id parameter.",
+              "security_hypothesis": "The backend may allow unauthorized users to access orders by manipulating the order_id parameter without proper ownership validation.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
                   "order_id"
                 ],
                 "target_properties": [],
-                "authorized_actor": "unknown",
-                "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "authorized_actor": "user",
+                "test_actor": "unauthorized_user",
+                "expected_policy": "user must own the order",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "depends_on[0].producer",
+                    "observed_value": "GET /orders",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "depends_on[1].producer",
+                    "observed_value": "POST /orders",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -7330,24 +7559,35 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
+              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path parameter. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
               "missing_information": [
-                "User ownership policy for orders",
-                "Authorization checks on order_id"
+                "User-specific ownership check for order_id",
+                "Permission policy for order access"
               ],
               "confidence": "medium",
-              "security_hypothesis": "The backend may allow unauthorized users to read orders by manipulating the order_id parameter.",
+              "security_hypothesis": "The backend may allow unauthorized users to access orders by manipulating the order_id parameter without proper ownership validation.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
                   "order_id"
                 ],
                 "target_properties": [],
-                "authorized_actor": "unknown",
-                "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "authorized_actor": "user",
+                "test_actor": "unauthorized_user",
+                "expected_policy": "user must own the order",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "depends_on[0].producer",
+                    "observed_value": "GET /orders",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "depends_on[1].producer",
+                    "observed_value": "POST /orders",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -7804,24 +8044,35 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
+              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path parameter. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
               "missing_information": [
-                "User ownership policy for orders",
-                "Authorization checks on order_id"
+                "User-specific ownership check for order_id",
+                "Permission policy for order access"
               ],
               "confidence": "medium",
-              "security_hypothesis": "The backend may allow unauthorized users to read orders by manipulating the order_id parameter.",
+              "security_hypothesis": "The backend may allow unauthorized users to access orders by manipulating the order_id parameter without proper ownership validation.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
                   "order_id"
                 ],
                 "target_properties": [],
-                "authorized_actor": "unknown",
-                "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "authorized_actor": "user",
+                "test_actor": "unauthorized_user",
+                "expected_policy": "user must own the order",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "depends_on[0].producer",
+                    "observed_value": "GET /orders",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "depends_on[1].producer",
+                    "observed_value": "POST /orders",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -8139,24 +8390,35 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
+              "reasoning": "Endpoint GET /orders/{order_id} uses order_id from path parameter. The resource tree shows that order_id is derived from both GET /orders (list) and POST /orders (create) operations. This indicates potential object-level authorization issues where the backend may not properly validate the order_id against the user's ownership or permissions.",
               "missing_information": [
-                "User ownership policy for orders",
-                "Authorization checks on order_id"
+                "User-specific ownership check for order_id",
+                "Permission policy for order access"
               ],
               "confidence": "medium",
-              "security_hypothesis": "The backend may allow unauthorized users to read orders by manipulating the order_id parameter.",
+              "security_hypothesis": "The backend may allow unauthorized users to access orders by manipulating the order_id parameter without proper ownership validation.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
                   "order_id"
                 ],
                 "target_properties": [],
-                "authorized_actor": "unknown",
-                "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "authorized_actor": "user",
+                "test_actor": "unauthorized_user",
+                "expected_policy": "user must own the order",
                 "policy_source": "unknown",
-                "policy_evidence": []
+                "policy_evidence": [
+                  {
+                    "source_path": "depends_on[0].producer",
+                    "observed_value": "GET /orders",
+                    "evidence_type": "specification_value"
+                  },
+                  {
+                    "source_path": "depends_on[1].producer",
+                    "observed_value": "POST /orders",
+                    "evidence_type": "specification_value"
+                  }
+                ]
               }
             }
           ],
@@ -8402,23 +8664,30 @@
             "state_effect": "NONE",
             "evidence": [
               {
-                "source_path": "depends_on[0].param",
-                "observed_value": "Authorization",
+                "source_path": "endpoint_id",
+                "observed_value": "GET /profile",
                 "evidence_type": "specification_value"
               },
               {
-                "source_path": "depends_on[0].location",
-                "observed_value": "header",
+                "source_path": "method",
+                "observed_value": "GET",
                 "evidence_type": "specification_value"
               },
               {
-                "source_path": "depends_on[0].producer",
-                "observed_value": "POST /token",
+                "source_path": "path",
+                "observed_value": "/profile",
                 "evidence_type": "specification_value"
               },
               {
-                "source_path": "depends_on[0].producer_field",
-                "observed_value": "access_token",
+                "source_path": "auth_required",
+                "observed_value": "true",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [
+                  "OAuth2PasswordBearer"
+                ],
                 "evidence_type": "specification_value"
               }
             ]
@@ -8436,14 +8705,25 @@
                   "source_path": "depends_on[0].param",
                   "observed_value": "Authorization",
                   "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[0].location",
+                  "observed_value": "header",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "POST /token",
+                  "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /profile requires authentication token in header, but the resource tree shows that the profile resource is accessed without explicit ownership check (username is used as identifier but not validated against user's role).",
+              "reasoning": "Endpoint GET /profile yêu cầu xác thực qua token trong header, nhưng không xác định rõ đối tượng được truy cập. Token được cấp từ endpoint POST /token, nhưng không có thông tin về ownership hoặc scope của token trong IR.",
               "missing_information": [
-                "How the username is validated against the user's role in the backend"
+                "Quyền truy cập đối tượng cụ thể (ví dụ: username) được xác định bởi token",
+                "Cơ chế xác thực token có phân quyền theo đối tượng"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could manipulate the username in the Authorization header to access another user's profile without proper ownership validation.",
+              "security_hypothesis": "Người dùng có thể truy cập profile của người khác nếu token được cấp cho một user không có quyền kiểm soát đối tượng.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -8452,15 +8732,9 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role-based access control",
+                "expected_policy": "documented",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "depends_on[0].producer_field",
-                    "observed_value": "access_token",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             },
             {
@@ -8473,37 +8747,35 @@
                     "nullable": false
                   },
                   "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "responses[0].json_schema.properties.phone_number",
+                  "observed_value": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The 'role' property is returned in the profile response but there is no explicit authorization check for role updates or modifications in the profile resource.",
+              "reasoning": "Endpoint trả về thuộc tính role và phone_number, nhưng không có ràng buộc quyền đọc cho các thuộc tính này. Role có thể bị tiết lộ mà không cần quyền kiểm soát.",
               "missing_information": [
-                "Whether the role field is protected by role-based access control",
-                "How the role field is used in the backend for authorization"
+                "Quyền truy cập cho thuộc tính role",
+                "Quyền truy cập cho thuộc tính phone_number"
               ],
               "confidence": "low",
-              "security_hypothesis": "An attacker could modify the role field in the profile update operations without proper authorization checks.",
+              "security_hypothesis": "Người dùng có thể đọc thuộc tính role và phone_number mà không có quyền được cấp cho các thuộc tính này.",
               "testing_context": {
-                "test_kind": "PROPERTY_WRITE",
-                "target_identifiers": [
-                  "username"
-                ],
+                "test_kind": "PROPERTY_READ",
+                "target_identifiers": [],
                 "target_properties": [
-                  "role"
+                  "role",
+                  "phone_number"
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role-based access control",
+                "expected_policy": "documented",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "responses[0].json_schema.properties.role",
-                    "observed_value": {
-                      "type": "string",
-                      "nullable": false
-                    },
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             }
           ],
@@ -8655,23 +8927,30 @@
             "state_effect": "NONE",
             "evidence": [
               {
-                "source_path": "depends_on[0].param",
-                "observed_value": "Authorization",
+                "source_path": "endpoint_id",
+                "observed_value": "GET /profile",
                 "evidence_type": "specification_value"
               },
               {
-                "source_path": "depends_on[0].location",
-                "observed_value": "header",
+                "source_path": "method",
+                "observed_value": "GET",
                 "evidence_type": "specification_value"
               },
               {
-                "source_path": "depends_on[0].producer",
-                "observed_value": "POST /token",
+                "source_path": "path",
+                "observed_value": "/profile",
                 "evidence_type": "specification_value"
               },
               {
-                "source_path": "depends_on[0].producer_field",
-                "observed_value": "access_token",
+                "source_path": "auth_required",
+                "observed_value": "true",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [
+                  "OAuth2PasswordBearer"
+                ],
                 "evidence_type": "specification_value"
               }
             ]
@@ -8689,14 +8968,25 @@
                   "source_path": "depends_on[0].param",
                   "observed_value": "Authorization",
                   "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[0].location",
+                  "observed_value": "header",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "POST /token",
+                  "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint GET /profile requires authentication token in header, but the resource tree shows that the profile resource is accessed without explicit ownership check (username is used as identifier but not validated against user's role).",
+              "reasoning": "Endpoint GET /profile yêu cầu xác thực qua token trong header, nhưng không xác định rõ đối tượng được truy cập. Token được cấp từ endpoint POST /token, nhưng không có thông tin về ownership hoặc scope của token trong IR.",
               "missing_information": [
-                "How the username is validated against the user's role in the backend"
+                "Quyền truy cập đối tượng cụ thể (ví dụ: username) được xác định bởi token",
+                "Cơ chế xác thực token có phân quyền theo đối tượng"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could manipulate the username in the Authorization header to access another user's profile without proper ownership validation.",
+              "security_hypothesis": "Người dùng có thể truy cập profile của người khác nếu token được cấp cho một user không có quyền kiểm soát đối tượng.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -8705,15 +8995,9 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role-based access control",
+                "expected_policy": "documented",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "depends_on[0].producer_field",
-                    "observed_value": "access_token",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             },
             {
@@ -8726,37 +9010,35 @@
                     "nullable": false
                   },
                   "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "responses[0].json_schema.properties.phone_number",
+                  "observed_value": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The 'role' property is returned in the profile response but there is no explicit authorization check for role updates or modifications in the profile resource.",
+              "reasoning": "Endpoint trả về thuộc tính role và phone_number, nhưng không có ràng buộc quyền đọc cho các thuộc tính này. Role có thể bị tiết lộ mà không cần quyền kiểm soát.",
               "missing_information": [
-                "Whether the role field is protected by role-based access control",
-                "How the role field is used in the backend for authorization"
+                "Quyền truy cập cho thuộc tính role",
+                "Quyền truy cập cho thuộc tính phone_number"
               ],
               "confidence": "low",
-              "security_hypothesis": "An attacker could modify the role field in the profile update operations without proper authorization checks.",
+              "security_hypothesis": "Người dùng có thể đọc thuộc tính role và phone_number mà không có quyền được cấp cho các thuộc tính này.",
               "testing_context": {
-                "test_kind": "PROPERTY_WRITE",
-                "target_identifiers": [
-                  "username"
-                ],
+                "test_kind": "PROPERTY_READ",
+                "target_identifiers": [],
                 "target_properties": [
-                  "role"
+                  "role",
+                  "phone_number"
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role-based access control",
+                "expected_policy": "documented",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "responses[0].json_schema.properties.role",
-                    "observed_value": {
-                      "type": "string",
-                      "nullable": false
-                    },
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             }
           ],
@@ -8989,7 +9271,7 @@
         "finding": null,
         "semantic_result": {
           "semantic_metadata": {
-            "crud": "READ",
+            "crud": "NONE",
             "action": "read",
             "resource_type": "referral_code",
             "resource_identifiers": [
@@ -9042,11 +9324,11 @@
               ],
               "reasoning": "Endpoint requires authentication but does not explicitly check ownership of referral code. The referral code is generated per user, but the endpoint does not enforce that the user is the owner of the code.",
               "missing_information": [
-                "Whether the referral code is tied to a specific user",
-                "How the referral code is generated and linked to users"
+                "Ownership policy for referral codes",
+                "How referral codes are linked to users"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could use a referral code obtained from another user to apply discounts without being the legitimate owner.",
+              "security_hypothesis": "An unauthorized user could access a referral code that belongs to another user by manipulating the token.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -9054,8 +9336,8 @@
                 ],
                 "target_properties": [],
                 "authorized_actor": "user",
-                "test_actor": "attacker",
-                "expected_policy": "user must be the owner of the referral code",
+                "test_actor": "unauthorized_user",
+                "expected_policy": "user must own the referral code",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -9202,7 +9484,7 @@
         "finding": null,
         "semantic_result": {
           "semantic_metadata": {
-            "crud": "READ",
+            "crud": "NONE",
             "action": "read",
             "resource_type": "referral_code",
             "resource_identifiers": [
@@ -9255,11 +9537,11 @@
               ],
               "reasoning": "Endpoint requires authentication but does not explicitly check ownership of referral code. The referral code is generated per user, but the endpoint does not enforce that the user is the owner of the code.",
               "missing_information": [
-                "Whether the referral code is tied to a specific user",
-                "How the referral code is generated and linked to users"
+                "Ownership policy for referral codes",
+                "How referral codes are linked to users"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could use a referral code obtained from another user to apply discounts without being the legitimate owner.",
+              "security_hypothesis": "An unauthorized user could access a referral code that belongs to another user by manipulating the token.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -9267,8 +9549,8 @@
                 ],
                 "target_properties": [],
                 "authorized_actor": "user",
-                "test_actor": "attacker",
-                "expected_policy": "user must be the owner of the referral code",
+                "test_actor": "unauthorized_user",
+                "expected_policy": "user must own the referral code",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -9595,13 +9877,13 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "Endpoint PATCH /profile có hành vi đặc quyền (cập nhật profile) nhưng không có mô tả rõ ràng về ranh giới quyền thực thi chức năng. IR không xác định role cụ thể cần thiết cho thao tác này.",
+          "reasoning": "Endpoint PATCH /profile được thiết kế cho người dùng có quyền cập nhật profile, nhưng không có mô tả rõ ràng về ranh giới quyền chức năng. Có thể người dùng không được phép thực hiện thao tác này nếu không có quyền quản trị.",
           "missing_information": [
-            "Quyền truy cập đặc quyền cho thao tác cập nhật profile",
-            "Các role được xác định cho thao tác cập nhật"
+            "Quyền truy cập chức năng (role) được xác định bởi backend",
+            "Cơ chế xác thực và phân quyền cho từng chức năng"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Client có thể thực hiện thao tác cập nhật profile mà không có quyền được cấp cho role cụ thể.",
+          "security_hypothesis": "Người dùng có thể thực hiện thao tác cập nhật profile mà không có quyền được cấp cho chức năng này.",
           "testing_context": {
             "test_kind": "FUNCTION_ACCESS",
             "target_identifiers": [],
@@ -9644,6 +9926,32 @@
                   }
                 },
                 "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].json_schema.properties",
+                "observed_value": {
+                  "username": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "first_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "role": {
+                    "type": "string",
+                    "nullable": false
+                  }
+                },
+                "evidence_type": "specification_value"
               }
             ]
           },
@@ -9658,17 +9966,17 @@
               "evidence": [
                 {
                   "source_path": "request_body.json_schema.properties.username",
-                  "observed_value": "username",
+                  "observed_value": "null",
                   "evidence_type": "missing_declaration"
                 }
               ],
-              "reasoning": "Endpoint PATCH /profile yêu cầu username từ client trong body nhưng không có thông tin xác định ownership hoặc quyền truy cập đối tượng. Dữ liệu IR không mô tả cách xác định tài nguyên hoặc ranh giới quyền sở hữu.",
+              "reasoning": "Endpoint PATCH /profile yêu cầu thay đổi profile nhưng không xác định rõ identifier để truy cập object. Dựa trên dependency, username được sử dụng làm resource_id từ GET /profile và PATCH /profile, nhưng không có ràng buộc về ownership hoặc quyền truy cập trên object.",
               "missing_information": [
-                "Cách xác định ownership của tài nguyên profile",
-                "Quyền truy cập đối tượng profile theo role"
+                "Quyền truy cập trên object (username) được xác định bởi backend",
+                "Cơ chế xác thực và phân quyền cho từng object"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi thông tin profile của người dùng khác mà không có quyền kiểm soát.",
+              "security_hypothesis": "Người dùng có thể thay đổi profile của người khác nếu không có kiểm soát quyền truy cập object.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -9691,13 +9999,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PATCH /profile có hành vi đặc quyền (cập nhật profile) nhưng không có mô tả rõ ràng về ranh giới quyền thực thi chức năng. IR không xác định role cụ thể cần thiết cho thao tác này.",
+              "reasoning": "Endpoint PATCH /profile được thiết kế cho người dùng có quyền cập nhật profile, nhưng không có mô tả rõ ràng về ranh giới quyền chức năng. Có thể người dùng không được phép thực hiện thao tác này nếu không có quyền quản trị.",
               "missing_information": [
-                "Quyền truy cập đặc quyền cho thao tác cập nhật profile",
-                "Các role được xác định cho thao tác cập nhật"
+                "Quyền truy cập chức năng (role) được xác định bởi backend",
+                "Cơ chế xác thực và phân quyền cho từng chức năng"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thực hiện thao tác cập nhật profile mà không có quyền được cấp cho role cụ thể.",
+              "security_hypothesis": "Người dùng có thể thực hiện thao tác cập nhật profile mà không có quyền được cấp cho chức năng này.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
@@ -9731,13 +10039,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PATCH /profile cho phép cập nhật các thuộc tính như first_name, last_name và phone_number nhưng không có ràng buộc quyền truy cập cụ thể cho từng thuộc tính. Các thuộc tính này có thể bị thay đổi mà không có quyền kiểm soát.",
+              "reasoning": "Endpoint PATCH /profile cho phép cập nhật các thuộc tính như first_name, last_name và phone_number, nhưng không có ràng buộc quyền riêng cho từng thuộc tính. Backend có thể không kiểm soát quyền truy cập từng thuộc tính.",
               "missing_information": [
-                "Quyền truy cập cho từng thuộc tính trong profile",
-                "Các ràng buộc quyền truy cập cho phone_number và first_name"
+                "Quyền truy cập từng thuộc tính (first_name, last_name, phone_number)",
+                "Cơ chế xác thực và phân quyền cho từng thuộc tính"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi thuộc tính profile mà không có quyền được cấp cho từng thuộc tính.",
+              "security_hypothesis": "Người dùng có thể thay đổi các thuộc tính nhạy cảm như phone_number mà không có quyền được cấp cho thuộc tính này.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [],
@@ -9960,6 +10268,32 @@
                   }
                 },
                 "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].json_schema.properties",
+                "observed_value": {
+                  "username": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "first_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "role": {
+                    "type": "string",
+                    "nullable": false
+                  }
+                },
+                "evidence_type": "specification_value"
               }
             ]
           },
@@ -9974,17 +10308,17 @@
               "evidence": [
                 {
                   "source_path": "request_body.json_schema.properties.username",
-                  "observed_value": "username",
+                  "observed_value": "null",
                   "evidence_type": "missing_declaration"
                 }
               ],
-              "reasoning": "Endpoint PATCH /profile yêu cầu username từ client trong body nhưng không có thông tin xác định ownership hoặc quyền truy cập đối tượng. Dữ liệu IR không mô tả cách xác định tài nguyên hoặc ranh giới quyền sở hữu.",
+              "reasoning": "Endpoint PATCH /profile yêu cầu thay đổi profile nhưng không xác định rõ identifier để truy cập object. Dựa trên dependency, username được sử dụng làm resource_id từ GET /profile và PATCH /profile, nhưng không có ràng buộc về ownership hoặc quyền truy cập trên object.",
               "missing_information": [
-                "Cách xác định ownership của tài nguyên profile",
-                "Quyền truy cập đối tượng profile theo role"
+                "Quyền truy cập trên object (username) được xác định bởi backend",
+                "Cơ chế xác thực và phân quyền cho từng object"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi thông tin profile của người dùng khác mà không có quyền kiểm soát.",
+              "security_hypothesis": "Người dùng có thể thay đổi profile của người khác nếu không có kiểm soát quyền truy cập object.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -10007,13 +10341,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PATCH /profile có hành vi đặc quyền (cập nhật profile) nhưng không có mô tả rõ ràng về ranh giới quyền thực thi chức năng. IR không xác định role cụ thể cần thiết cho thao tác này.",
+              "reasoning": "Endpoint PATCH /profile được thiết kế cho người dùng có quyền cập nhật profile, nhưng không có mô tả rõ ràng về ranh giới quyền chức năng. Có thể người dùng không được phép thực hiện thao tác này nếu không có quyền quản trị.",
               "missing_information": [
-                "Quyền truy cập đặc quyền cho thao tác cập nhật profile",
-                "Các role được xác định cho thao tác cập nhật"
+                "Quyền truy cập chức năng (role) được xác định bởi backend",
+                "Cơ chế xác thực và phân quyền cho từng chức năng"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thực hiện thao tác cập nhật profile mà không có quyền được cấp cho role cụ thể.",
+              "security_hypothesis": "Người dùng có thể thực hiện thao tác cập nhật profile mà không có quyền được cấp cho chức năng này.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
@@ -10047,13 +10381,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PATCH /profile cho phép cập nhật các thuộc tính như first_name, last_name và phone_number nhưng không có ràng buộc quyền truy cập cụ thể cho từng thuộc tính. Các thuộc tính này có thể bị thay đổi mà không có quyền kiểm soát.",
+              "reasoning": "Endpoint PATCH /profile cho phép cập nhật các thuộc tính như first_name, last_name và phone_number, nhưng không có ràng buộc quyền riêng cho từng thuộc tính. Backend có thể không kiểm soát quyền truy cập từng thuộc tính.",
               "missing_information": [
-                "Quyền truy cập cho từng thuộc tính trong profile",
-                "Các ràng buộc quyền truy cập cho phone_number và first_name"
+                "Quyền truy cập từng thuộc tính (first_name, last_name, phone_number)",
+                "Cơ chế xác thực và phân quyền cho từng thuộc tính"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi thuộc tính profile mà không có quyền được cấp cho từng thuộc tính.",
+              "security_hypothesis": "Người dùng có thể thay đổi các thuộc tính nhạy cảm như phone_number mà không có quyền được cấp cho thuộc tính này.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [],
@@ -10373,13 +10707,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint POST /apply-referral depends on GET /referral-code to provide the referral_code as a resource identifier. This suggests that the client may manipulate the referral_code to access unauthorized objects, but the resource tree shows that referral_code is a collection resource. Without clear ownership checks, there is a potential for BOLA.",
+              "reasoning": "The endpoint POST /apply-referral depends on GET /referral-code to provide the referral_code as a resource_id. This indicates that the client may manipulate the referral_code to access unauthorized objects. However, the resource_tree shows that referral_code is a collection resource, and the authorization is handled via OAuth2PasswordBearer. Without explicit ownership checks, there is a potential for BOLA.",
               "missing_information": [
-                "Ownership policy for referral_code resource",
-                "Authorization checks on referral_code"
+                "Explicit ownership policy for referral_code",
+                "Authorization scope for referral_code"
               ],
               "confidence": "medium",
-              "security_hypothesis": "If the backend does not enforce object-level authorization on the referral_code resource, an attacker could manipulate the referral_code to access unauthorized referral codes.",
+              "security_hypothesis": "The client can manipulate the referral_code to access unauthorized referral codes without proper ownership checks.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -10589,13 +10923,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint POST /apply-referral depends on GET /referral-code to provide the referral_code as a resource identifier. This suggests that the client may manipulate the referral_code to access unauthorized objects, but the resource tree shows that referral_code is a collection resource. Without clear ownership checks, there is a potential for BOLA.",
+              "reasoning": "The endpoint POST /apply-referral depends on GET /referral-code to provide the referral_code as a resource_id. This indicates that the client may manipulate the referral_code to access unauthorized objects. However, the resource_tree shows that referral_code is a collection resource, and the authorization is handled via OAuth2PasswordBearer. Without explicit ownership checks, there is a potential for BOLA.",
               "missing_information": [
-                "Ownership policy for referral_code resource",
-                "Authorization checks on referral_code"
+                "Explicit ownership policy for referral_code",
+                "Authorization scope for referral_code"
               ],
               "confidence": "medium",
-              "security_hypothesis": "If the backend does not enforce object-level authorization on the referral_code resource, an attacker could manipulate the referral_code to access unauthorized referral codes.",
+              "security_hypothesis": "The client can manipulate the referral_code to access unauthorized referral codes without proper ownership checks.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -10976,33 +11310,27 @@
           "category": "BFLA",
           "evidence": [
             {
-              "source_path": "request_body.json_schema.properties.items",
-              "observed_value": "array",
+              "source_path": "POST /orders",
+              "observed_value": "create_order_orders_post",
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "The POST /orders endpoint requires authentication but does not explicitly define role-based permissions for order creation. The resource tree shows that orders are created with user_id, but the authorization policy for creating orders is not specified in the OpenAPI specification.",
+          "reasoning": "Endpoint POST /orders requires OAuth2 authentication but does not specify role-based authorization for order creation. The endpoint may allow unauthorized users to create orders if the token does not have sufficient permissions.",
           "missing_information": [
-            "Role-based permissions for order creation",
-            "User-specific authorization policies"
+            "Which roles are allowed to create orders",
+            "How permissions are enforced"
           ],
           "confidence": "medium",
-          "security_hypothesis": "An attacker with valid authentication could create orders without proper authorization, potentially leading to unauthorized order creation.",
+          "security_hypothesis": "Unauthorized users may create orders if the OAuth token does not have sufficient permissions.",
           "testing_context": {
             "test_kind": "FUNCTION_ACCESS",
             "target_identifiers": [],
             "target_properties": [],
             "authorized_actor": "user",
             "test_actor": "attacker",
-            "expected_policy": "User must have permission to create orders",
+            "expected_policy": "user must have permission to create orders",
             "policy_source": "unknown",
-            "policy_evidence": [
-              {
-                "source_path": "resource_tree.root.children[2].operations[1]",
-                "observed_value": "create",
-                "evidence_type": "specification_value"
-              }
-            ]
+            "policy_evidence": []
           }
         },
         "semantic_result": {
@@ -11012,41 +11340,16 @@
             "resource_type": "order",
             "resource_identifiers": [
               {
-                "name": "delivery_address",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.delivery_address"
-              },
-              {
-                "name": "phone_number",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.phone_number"
-              },
-              {
-                "name": "items",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.items"
-              },
-              {
-                "name": "coupon_id",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.coupon_id"
+                "name": "order_id",
+                "location": "path",
+                "source_path": "GET /orders/{order_id}"
               }
             ],
-            "state_effect": "RESOURCE_CREATED",
+            "state_effect": "DATA_READ",
             "evidence": [
               {
-                "source_path": "request_body.json_schema.properties.items.items.properties.menu_item_id",
-                "observed_value": "integer",
-                "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.items.items.properties.quantity",
-                "observed_value": "integer",
-                "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.coupon_id",
-                "observed_value": "integer",
+                "source_path": "POST /orders",
+                "observed_value": "create_order_orders_post",
                 "evidence_type": "specification_value"
               }
             ]
@@ -11061,18 +11364,18 @@
               "category": "BOLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.items.items.properties.menu_item_id",
-                  "observed_value": "integer",
+                  "source_path": "POST /orders",
+                  "observed_value": "menu_item_id",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint POST /orders uses menu_item_id from client input to create order. The menu_item_id is a resource identifier that must be validated against the menu resource. However, the resource tree shows that menu items are not linked to user ownership or specific user permissions. This could allow unauthorized access to menu items.",
+              "reasoning": "Endpoint POST /orders uses menu_item_id from client input to create order, but no ownership check on menu items. Menu items are retrieved from GET /menu (public endpoint), so client can choose any menu item without authorization.",
               "missing_information": [
-                "User-specific ownership of menu items",
-                "Permission policies for menu items"
+                "Which menu items are authorized for user",
+                "How menu items are linked to user"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could create an order with a menu item ID that does not belong to their user account, bypassing user-level authorization.",
+              "security_hypothesis": "Client can create an order with any menu item without verifying ownership or authorization.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -11081,83 +11384,65 @@
                 "target_properties": [],
                 "authorized_actor": "user",
                 "test_actor": "attacker",
-                "expected_policy": "User must own the menu item",
+                "expected_policy": "user must have access to menu_item_id",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "resource_tree.root.children[1].children[0].operations[0]",
-                    "observed_value": "list",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             },
             {
               "category": "BFLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.items",
-                  "observed_value": "array",
+                  "source_path": "POST /orders",
+                  "observed_value": "create_order_orders_post",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The POST /orders endpoint requires authentication but does not explicitly define role-based permissions for order creation. The resource tree shows that orders are created with user_id, but the authorization policy for creating orders is not specified in the OpenAPI specification.",
+              "reasoning": "Endpoint POST /orders requires OAuth2 authentication but does not specify role-based authorization for order creation. The endpoint may allow unauthorized users to create orders if the token does not have sufficient permissions.",
               "missing_information": [
-                "Role-based permissions for order creation",
-                "User-specific authorization policies"
+                "Which roles are allowed to create orders",
+                "How permissions are enforced"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker with valid authentication could create orders without proper authorization, potentially leading to unauthorized order creation.",
+              "security_hypothesis": "Unauthorized users may create orders if the OAuth token does not have sufficient permissions.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "user",
                 "test_actor": "attacker",
-                "expected_policy": "User must have permission to create orders",
+                "expected_policy": "user must have permission to create orders",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "resource_tree.root.children[2].operations[1]",
-                    "observed_value": "create",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             },
             {
               "category": "BOPLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.items.items.properties.menu_item_id",
-                  "observed_value": "integer",
+                  "source_path": "POST /orders",
+                  "observed_value": "coupon_id",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The menu_item_id in the order creation request could be modified by the client, potentially allowing unauthorized access to menu items. However, the OpenAPI specification does not explicitly define read/write permissions for menu items.",
+              "reasoning": "Endpoint POST /orders accepts coupon_id in request body, but no validation for coupon ownership. Coupons are retrieved from GET /discount-coupons (which requires authentication), so client may use any coupon without authorization.",
               "missing_information": [
-                "Read/write permissions for menu items",
-                "Validation of menu_item_id against user permissions"
+                "Which coupons are authorized for user",
+                "How coupons are linked to user"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could modify the menu_item_id in the order creation request to access menu items they are not authorized to see.",
+              "security_hypothesis": "Client can use any coupon without verifying ownership or authorization.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
-                  "menu_item_id"
+                  "coupon_id"
                 ],
                 "target_properties": [],
                 "authorized_actor": "user",
                 "test_actor": "attacker",
-                "expected_policy": "Menu item ID must be owned by the user",
+                "expected_policy": "user must have access to coupon_id",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "resource_tree.root.children[1].operations[0]",
-                    "observed_value": "list",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             }
           ],
@@ -11371,41 +11656,16 @@
             "resource_type": "order",
             "resource_identifiers": [
               {
-                "name": "delivery_address",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.delivery_address"
-              },
-              {
-                "name": "phone_number",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.phone_number"
-              },
-              {
-                "name": "items",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.items"
-              },
-              {
-                "name": "coupon_id",
-                "location": "body",
-                "source_path": "request_body.json_schema.properties.coupon_id"
+                "name": "order_id",
+                "location": "path",
+                "source_path": "GET /orders/{order_id}"
               }
             ],
-            "state_effect": "RESOURCE_CREATED",
+            "state_effect": "DATA_READ",
             "evidence": [
               {
-                "source_path": "request_body.json_schema.properties.items.items.properties.menu_item_id",
-                "observed_value": "integer",
-                "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.items.items.properties.quantity",
-                "observed_value": "integer",
-                "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.coupon_id",
-                "observed_value": "integer",
+                "source_path": "POST /orders",
+                "observed_value": "create_order_orders_post",
                 "evidence_type": "specification_value"
               }
             ]
@@ -11420,18 +11680,18 @@
               "category": "BOLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.items.items.properties.menu_item_id",
-                  "observed_value": "integer",
+                  "source_path": "POST /orders",
+                  "observed_value": "menu_item_id",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint POST /orders uses menu_item_id from client input to create order. The menu_item_id is a resource identifier that must be validated against the menu resource. However, the resource tree shows that menu items are not linked to user ownership or specific user permissions. This could allow unauthorized access to menu items.",
+              "reasoning": "Endpoint POST /orders uses menu_item_id from client input to create order, but no ownership check on menu items. Menu items are retrieved from GET /menu (public endpoint), so client can choose any menu item without authorization.",
               "missing_information": [
-                "User-specific ownership of menu items",
-                "Permission policies for menu items"
+                "Which menu items are authorized for user",
+                "How menu items are linked to user"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could create an order with a menu item ID that does not belong to their user account, bypassing user-level authorization.",
+              "security_hypothesis": "Client can create an order with any menu item without verifying ownership or authorization.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -11440,83 +11700,65 @@
                 "target_properties": [],
                 "authorized_actor": "user",
                 "test_actor": "attacker",
-                "expected_policy": "User must own the menu item",
+                "expected_policy": "user must have access to menu_item_id",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "resource_tree.root.children[1].children[0].operations[0]",
-                    "observed_value": "list",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             },
             {
               "category": "BFLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.items",
-                  "observed_value": "array",
+                  "source_path": "POST /orders",
+                  "observed_value": "create_order_orders_post",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The POST /orders endpoint requires authentication but does not explicitly define role-based permissions for order creation. The resource tree shows that orders are created with user_id, but the authorization policy for creating orders is not specified in the OpenAPI specification.",
+              "reasoning": "Endpoint POST /orders requires OAuth2 authentication but does not specify role-based authorization for order creation. The endpoint may allow unauthorized users to create orders if the token does not have sufficient permissions.",
               "missing_information": [
-                "Role-based permissions for order creation",
-                "User-specific authorization policies"
+                "Which roles are allowed to create orders",
+                "How permissions are enforced"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker with valid authentication could create orders without proper authorization, potentially leading to unauthorized order creation.",
+              "security_hypothesis": "Unauthorized users may create orders if the OAuth token does not have sufficient permissions.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "user",
                 "test_actor": "attacker",
-                "expected_policy": "User must have permission to create orders",
+                "expected_policy": "user must have permission to create orders",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "resource_tree.root.children[2].operations[1]",
-                    "observed_value": "create",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             },
             {
               "category": "BOPLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.items.items.properties.menu_item_id",
-                  "observed_value": "integer",
+                  "source_path": "POST /orders",
+                  "observed_value": "coupon_id",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The menu_item_id in the order creation request could be modified by the client, potentially allowing unauthorized access to menu items. However, the OpenAPI specification does not explicitly define read/write permissions for menu items.",
+              "reasoning": "Endpoint POST /orders accepts coupon_id in request body, but no validation for coupon ownership. Coupons are retrieved from GET /discount-coupons (which requires authentication), so client may use any coupon without authorization.",
               "missing_information": [
-                "Read/write permissions for menu items",
-                "Validation of menu_item_id against user permissions"
+                "Which coupons are authorized for user",
+                "How coupons are linked to user"
               ],
               "confidence": "medium",
-              "security_hypothesis": "An attacker could modify the menu_item_id in the order creation request to access menu items they are not authorized to see.",
+              "security_hypothesis": "Client can use any coupon without verifying ownership or authorization.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
-                  "menu_item_id"
+                  "coupon_id"
                 ],
                 "target_properties": [],
                 "authorized_actor": "user",
                 "test_actor": "attacker",
-                "expected_policy": "Menu item ID must be owned by the user",
+                "expected_policy": "user must have access to coupon_id",
                 "policy_source": "unknown",
-                "policy_evidence": [
-                  {
-                    "source_path": "resource_tree.root.children[1].operations[0]",
-                    "observed_value": "list",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "policy_evidence": []
               }
             }
           ],
@@ -11864,25 +12106,25 @@
           "category": "BFLA",
           "evidence": [
             {
-              "source_path": "endpoint_id",
-              "observed_value": "POST /register",
+              "source_path": "request_body.json_schema.properties.role",
+              "observed_value": "string",
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "The endpoint is designed for user registration and does not require authentication. However, it creates a user with a role field that may require specific permissions. This could lead to unauthorized function access if the role is not properly validated.",
+          "reasoning": "Endpoint POST /register creates a user with role field. The role field is part of the response schema, indicating potential function-level authorization issues.",
           "missing_information": [
-            "Role validation policy",
-            "Authorization requirements for role assignment"
+            "Role assignment policy",
+            "Authorization checks for role assignment"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Unauthorized role assignment without proper authorization",
+          "security_hypothesis": "Unauthorized role assignment could lead to function-level authorization bypass.",
           "testing_context": {
             "test_kind": "FUNCTION_ACCESS",
             "target_identifiers": [],
             "target_properties": [],
             "authorized_actor": "unknown",
             "test_actor": "unknown",
-            "expected_policy": "role validation",
+            "expected_policy": "role assignment with proper authorization",
             "policy_source": "unknown",
             "policy_evidence": []
           }
@@ -11915,16 +12157,6 @@
                 "source_path": "request_body.json_schema.properties.phone_number",
                 "observed_value": "string",
                 "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.first_name",
-                "observed_value": "string",
-                "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.last_name",
-                "observed_value": "string",
-                "evidence_type": "specification_value"
               }
             ]
           },
@@ -11943,13 +12175,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint creates a user with a username that is used as the resource identifier. The username is provided in the request body and is expected to be unique. However, there is no explicit ownership check or authorization policy for the user resource. This could lead to unauthorized access if the username is manipulated.",
+              "reasoning": "Endpoint POST /register creates a user with username as identifier. The username is used as resource_id in dependency graph, indicating potential object-level authorization issues.",
               "missing_information": [
-                "Authorization policy for user resource",
-                "Ownership check mechanism"
+                "Resource ownership policy for user creation",
+                "Authorization checks on username uniqueness"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to user resources via username manipulation",
+              "security_hypothesis": "Unauthorized user creation with username manipulation could lead to object-level authorization bypass.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -11958,7 +12190,7 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user ownership check",
+                "expected_policy": "username uniqueness and ownership check",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -11967,25 +12199,25 @@
               "category": "BFLA",
               "evidence": [
                 {
-                  "source_path": "endpoint_id",
-                  "observed_value": "POST /register",
+                  "source_path": "request_body.json_schema.properties.role",
+                  "observed_value": "string",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint is designed for user registration and does not require authentication. However, it creates a user with a role field that may require specific permissions. This could lead to unauthorized function access if the role is not properly validated.",
+              "reasoning": "Endpoint POST /register creates a user with role field. The role field is part of the response schema, indicating potential function-level authorization issues.",
               "missing_information": [
-                "Role validation policy",
-                "Authorization requirements for role assignment"
+                "Role assignment policy",
+                "Authorization checks for role assignment"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized role assignment without proper authorization",
+              "security_hypothesis": "Unauthorized role assignment could lead to function-level authorization bypass.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role validation",
+                "expected_policy": "role assignment with proper authorization",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -11994,27 +12226,27 @@
               "category": "BOPLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.role",
+                  "source_path": "request_body.json_schema.properties.password",
                   "observed_value": "string",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint creates a user with a role field that is not validated in the request body. This could lead to unauthorized property modification if the role field is not properly restricted.",
+              "reasoning": "Password field is present in request body but not explicitly marked as sensitive or protected in schema, indicating potential mass assignment issues.",
               "missing_information": [
-                "Role validation mechanism",
-                "Property-level authorization for role field"
+                "Password handling policy",
+                "Encryption or hashing requirements"
               ],
-              "confidence": "medium",
-              "security_hypothesis": "Unauthorized modification of role property",
+              "confidence": "low",
+              "security_hypothesis": "Password field could be modified without proper authorization, leading to unauthorized access.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [],
                 "target_properties": [
-                  "role"
+                  "password"
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role validation",
+                "expected_policy": "Password should be hashed and not exposed",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -12241,16 +12473,6 @@
                 "source_path": "request_body.json_schema.properties.phone_number",
                 "observed_value": "string",
                 "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.first_name",
-                "observed_value": "string",
-                "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties.last_name",
-                "observed_value": "string",
-                "evidence_type": "specification_value"
               }
             ]
           },
@@ -12269,13 +12491,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint creates a user with a username that is used as the resource identifier. The username is provided in the request body and is expected to be unique. However, there is no explicit ownership check or authorization policy for the user resource. This could lead to unauthorized access if the username is manipulated.",
+              "reasoning": "Endpoint POST /register creates a user with username as identifier. The username is used as resource_id in dependency graph, indicating potential object-level authorization issues.",
               "missing_information": [
-                "Authorization policy for user resource",
-                "Ownership check mechanism"
+                "Resource ownership policy for user creation",
+                "Authorization checks on username uniqueness"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to user resources via username manipulation",
+              "security_hypothesis": "Unauthorized user creation with username manipulation could lead to object-level authorization bypass.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -12284,7 +12506,7 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user ownership check",
+                "expected_policy": "username uniqueness and ownership check",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -12293,25 +12515,25 @@
               "category": "BFLA",
               "evidence": [
                 {
-                  "source_path": "endpoint_id",
-                  "observed_value": "POST /register",
+                  "source_path": "request_body.json_schema.properties.role",
+                  "observed_value": "string",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint is designed for user registration and does not require authentication. However, it creates a user with a role field that may require specific permissions. This could lead to unauthorized function access if the role is not properly validated.",
+              "reasoning": "Endpoint POST /register creates a user with role field. The role field is part of the response schema, indicating potential function-level authorization issues.",
               "missing_information": [
-                "Role validation policy",
-                "Authorization requirements for role assignment"
+                "Role assignment policy",
+                "Authorization checks for role assignment"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized role assignment without proper authorization",
+              "security_hypothesis": "Unauthorized role assignment could lead to function-level authorization bypass.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role validation",
+                "expected_policy": "role assignment with proper authorization",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -12320,27 +12542,27 @@
               "category": "BOPLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.role",
+                  "source_path": "request_body.json_schema.properties.password",
                   "observed_value": "string",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The endpoint creates a user with a role field that is not validated in the request body. This could lead to unauthorized property modification if the role field is not properly restricted.",
+              "reasoning": "Password field is present in request body but not explicitly marked as sensitive or protected in schema, indicating potential mass assignment issues.",
               "missing_information": [
-                "Role validation mechanism",
-                "Property-level authorization for role field"
+                "Password handling policy",
+                "Encryption or hashing requirements"
               ],
-              "confidence": "medium",
-              "security_hypothesis": "Unauthorized modification of role property",
+              "confidence": "low",
+              "security_hypothesis": "Password field could be modified without proper authorization, leading to unauthorized access.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [],
                 "target_properties": [
-                  "role"
+                  "password"
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "role validation",
+                "expected_policy": "Password should be hashed and not exposed",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -12623,13 +12845,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint accepts username in request body to reset password, but no ownership check or authorization policy is defined for the object (password reset). This could allow unauthorized users to reset passwords for any account if the backend does not validate the user's identity.",
+              "reasoning": "Endpoint requires username in request body for password reset, but no authorization check is defined in IR. This suggests potential object-level authorization bypass.",
               "missing_information": [
                 "Authorization policy for password reset operations",
-                "How the username is validated against the user's identity"
+                "Ownership check for user accounts"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized users can reset passwords for any account by providing a username in the request body without proper authorization checks.",
+              "security_hypothesis": "An attacker could reset password for any user by providing a username without proper authorization checks.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -12637,8 +12859,8 @@
                 ],
                 "target_properties": [],
                 "authorized_actor": "unknown",
-                "test_actor": "unauthorized_user",
-                "expected_policy": "username must be validated against the user's identity",
+                "test_actor": "attacker",
+                "expected_policy": "user must be authenticated and authorized to reset password",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -12821,13 +13043,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint accepts username in request body to reset password, but no ownership check or authorization policy is defined for the object (password reset). This could allow unauthorized users to reset passwords for any account if the backend does not validate the user's identity.",
+              "reasoning": "Endpoint requires username in request body for password reset, but no authorization check is defined in IR. This suggests potential object-level authorization bypass.",
               "missing_information": [
                 "Authorization policy for password reset operations",
-                "How the username is validated against the user's identity"
+                "Ownership check for user accounts"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized users can reset passwords for any account by providing a username in the request body without proper authorization checks.",
+              "security_hypothesis": "An attacker could reset password for any user by providing a username without proper authorization checks.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -12835,8 +13057,8 @@
                 ],
                 "target_properties": [],
                 "authorized_actor": "unknown",
-                "test_actor": "unauthorized_user",
-                "expected_policy": "username must be validated against the user's identity",
+                "test_actor": "attacker",
+                "expected_policy": "user must be authenticated and authorized to reset password",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -13189,13 +13411,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint requires username in request body, but no ownership check on username. This could allow unauthorized access to password reset functionality.",
+              "reasoning": "Endpoint requires username in request body, but no ownership check on username. This could allow unauthorized access to user accounts if the username is used to identify the target object.",
               "missing_information": [
-                "Ownership policy for username",
-                "Authorization mechanism for password reset"
+                "Ownership policy for user accounts",
+                "How username is validated against user accounts"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized user can reset password using username without proper ownership verification.",
+              "security_hypothesis": "Unauthorized access to user accounts via username manipulation",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -13204,7 +13426,7 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "expected_policy": "user account ownership check",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -13433,13 +13655,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint requires username in request body, but no ownership check on username. This could allow unauthorized access to password reset functionality.",
+              "reasoning": "Endpoint requires username in request body, but no ownership check on username. This could allow unauthorized access to user accounts if the username is used to identify the target object.",
               "missing_information": [
-                "Ownership policy for username",
-                "Authorization mechanism for password reset"
+                "Ownership policy for user accounts",
+                "How username is validated against user accounts"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized user can reset password using username without proper ownership verification.",
+              "security_hypothesis": "Unauthorized access to user accounts via username manipulation",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -13448,7 +13670,7 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "unknown",
+                "expected_policy": "user account ownership check",
                 "policy_source": "unknown",
                 "policy_evidence": []
               }
@@ -13826,15 +14048,31 @@
         "finding": null,
         "semantic_result": {
           "semantic_metadata": {
-            "crud": "CREATE",
+            "crud": "NONE",
             "action": "create",
             "resource_type": "token",
-            "resource_identifiers": [],
+            "resource_identifiers": [
+              {
+                "name": "username",
+                "location": "body",
+                "source_path": "request_body.json_schema.properties.username"
+              },
+              {
+                "name": "password",
+                "location": "body",
+                "source_path": "request_body.json_schema.properties.password"
+              }
+            ],
             "state_effect": "NONE",
             "evidence": [
               {
-                "source_path": "POST /token",
-                "observed_value": "access_token",
+                "source_path": "request_body.json_schema.properties.username",
+                "observed_value": "string",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.password",
+                "observed_value": "string",
                 "evidence_type": "specification_value"
               }
             ]
@@ -13844,44 +14082,7 @@
             "BFLA": "no_indicator",
             "BOPLA": "no_indicator"
           },
-          "findings": [
-            {
-              "category": "BOLA",
-              "evidence": [
-                {
-                  "source_path": "POST /token",
-                  "observed_value": "access_token",
-                  "evidence_type": "specification_value"
-                }
-              ],
-              "reasoning": "The endpoint does not have any security measures to prevent unauthorized access to the token creation process. The token creation endpoint is publicly accessible without authentication, which can be exploited to generate tokens for unauthorized users.",
-              "missing_information": [
-                "The endpoint does not have any security measures to prevent unauthorized access to the token creation process."
-              ],
-              "confidence": "high",
-              "security_hypothesis": "The token creation endpoint is publicly accessible without authentication, which can be exploited to generate tokens for unauthorized users.",
-              "testing_context": {
-                "test_kind": "FUNCTION_ACCESS",
-                "target_identifiers": [
-                  "POST /token"
-                ],
-                "target_properties": [
-                  "auth_required"
-                ],
-                "authorized_actor": "anyone",
-                "test_actor": "anyone",
-                "expected_policy": "public",
-                "policy_source": "inferred",
-                "policy_evidence": [
-                  {
-                    "source_path": "POST /token",
-                    "observed_value": "auth_required: false",
-                    "evidence_type": "specification_value"
-                  }
-                ]
-              }
-            }
-          ],
+          "findings": [],
           "endpoint_id": "POST /token",
           "path": "/token",
           "method": "POST",
@@ -14092,15 +14293,31 @@
         "finding": null,
         "semantic_result": {
           "semantic_metadata": {
-            "crud": "CREATE",
+            "crud": "NONE",
             "action": "create",
             "resource_type": "token",
-            "resource_identifiers": [],
+            "resource_identifiers": [
+              {
+                "name": "username",
+                "location": "body",
+                "source_path": "request_body.json_schema.properties.username"
+              },
+              {
+                "name": "password",
+                "location": "body",
+                "source_path": "request_body.json_schema.properties.password"
+              }
+            ],
             "state_effect": "NONE",
             "evidence": [
               {
-                "source_path": "POST /token",
-                "observed_value": "access_token",
+                "source_path": "request_body.json_schema.properties.username",
+                "observed_value": "string",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "request_body.json_schema.properties.password",
+                "observed_value": "string",
                 "evidence_type": "specification_value"
               }
             ]
@@ -14110,44 +14327,7 @@
             "BFLA": "no_indicator",
             "BOPLA": "no_indicator"
           },
-          "findings": [
-            {
-              "category": "BOLA",
-              "evidence": [
-                {
-                  "source_path": "POST /token",
-                  "observed_value": "access_token",
-                  "evidence_type": "specification_value"
-                }
-              ],
-              "reasoning": "The endpoint does not have any security measures to prevent unauthorized access to the token creation process. The token creation endpoint is publicly accessible without authentication, which can be exploited to generate tokens for unauthorized users.",
-              "missing_information": [
-                "The endpoint does not have any security measures to prevent unauthorized access to the token creation process."
-              ],
-              "confidence": "high",
-              "security_hypothesis": "The token creation endpoint is publicly accessible without authentication, which can be exploited to generate tokens for unauthorized users.",
-              "testing_context": {
-                "test_kind": "FUNCTION_ACCESS",
-                "target_identifiers": [
-                  "POST /token"
-                ],
-                "target_properties": [
-                  "auth_required"
-                ],
-                "authorized_actor": "anyone",
-                "test_actor": "anyone",
-                "expected_policy": "public",
-                "policy_source": "inferred",
-                "policy_evidence": [
-                  {
-                    "source_path": "POST /token",
-                    "observed_value": "auth_required: false",
-                    "evidence_type": "specification_value"
-                  }
-                ]
-              }
-            }
-          ],
+          "findings": [],
           "endpoint_id": "POST /token",
           "path": "/token",
           "method": "POST",
@@ -14553,11 +14733,11 @@
                 "Tenant boundary configuration"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized users may create menu items without proper ownership checks.",
+              "security_hypothesis": "Unauthorized users can create menu items without verifying ownership or tenant boundaries.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
-                  "new_menu_item"
+                  "menu_item"
                 ],
                 "target_properties": [],
                 "authorized_actor": "unknown",
@@ -14581,17 +14761,17 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The request body allows optional fields (image_url and description) that may not be protected by authorization policies. These fields could be modified without proper validation.",
+              "reasoning": "The request body allows optional fields (image_url and description) that may not be protected by authorization policies, potentially leading to unauthorized property modification or disclosure.",
               "missing_information": [
                 "Authorization policy for image_url and description fields",
-                "Validation rules for sensitive fields"
+                "Validation rules for image_url and description"
               ],
-              "confidence": "medium",
-              "security_hypothesis": "Unauthorized users may modify image_url and description fields without proper authorization.",
+              "confidence": "low",
+              "security_hypothesis": "Unauthorized users can modify image_url and description fields without proper authorization checks.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
-                  "new_menu_item"
+                  "menu_item"
                 ],
                 "target_properties": [
                   "image_url",
@@ -14854,11 +15034,11 @@
                 "Tenant boundary configuration"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized users may create menu items without proper ownership checks.",
+              "security_hypothesis": "Unauthorized users can create menu items without verifying ownership or tenant boundaries.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
-                  "new_menu_item"
+                  "menu_item"
                 ],
                 "target_properties": [],
                 "authorized_actor": "unknown",
@@ -14882,17 +15062,17 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The request body allows optional fields (image_url and description) that may not be protected by authorization policies. These fields could be modified without proper validation.",
+              "reasoning": "The request body allows optional fields (image_url and description) that may not be protected by authorization policies, potentially leading to unauthorized property modification or disclosure.",
               "missing_information": [
                 "Authorization policy for image_url and description fields",
-                "Validation rules for sensitive fields"
+                "Validation rules for image_url and description"
               ],
-              "confidence": "medium",
-              "security_hypothesis": "Unauthorized users may modify image_url and description fields without proper authorization.",
+              "confidence": "low",
+              "security_hypothesis": "Unauthorized users can modify image_url and description fields without proper authorization checks.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
-                  "new_menu_item"
+                  "menu_item"
                 ],
                 "target_properties": [
                   "image_url",
@@ -15515,17 +15695,6 @@
                 "source_path": "path_params[0].name",
                 "observed_value": "item_id",
                 "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties",
-                "observed_value": {
-                  "name": "string",
-                  "price": "number",
-                  "category": "string",
-                  "image_url": "string",
-                  "description": "string"
-                },
-                "evidence_type": "specification_value"
               }
             ]
           },
@@ -15539,23 +15708,18 @@
               "category": "BOLA",
               "evidence": [
                 {
-                  "source_path": "depends_on[0].param",
+                  "source_path": "path_params[0].name",
                   "observed_value": "item_id",
-                  "evidence_type": "specification_value"
-                },
-                {
-                  "source_path": "depends_on[0].producer",
-                  "observed_value": "GET /menu",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /menu/{item_id} uses item_id from path parameter. The dependency shows that item_id is derived from GET /menu, which implies that the backend may not properly validate ownership of the item_id before updating. This could lead to unauthorized access if the client can manipulate item_id.",
+              "reasoning": "Endpoint PUT /menu/{item_id} uses path parameter 'item_id' to identify the menu item. The resource tree shows this is an 'item' resource with a path structure that depends on GET /menu. However, there is no explicit ownership check or authorization policy for the item_id in the resource tree or IR. This suggests potential object-level authorization issues.",
               "missing_information": [
-                "How the backend validates item_id ownership",
-                "Whether item_id is checked against a user's permissions"
+                "Explicit ownership policy for menu items",
+                "Authorization checks for item_id in the backend"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to menu items via manipulated item_id",
+              "security_hypothesis": "An unauthorized user could update a menu item by manipulating the item_id parameter.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -15564,62 +15728,46 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "item_id must be owned by the current user",
-                "policy_source": "inferred",
-                "policy_evidence": [
-                  {
-                    "source_path": "depends_on[0].producer",
-                    "observed_value": "GET /menu",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "expected_policy": "documented",
+                "policy_source": "unknown",
+                "policy_evidence": []
               }
             },
             {
               "category": "BOPLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.price",
-                  "observed_value": "number",
+                  "source_path": "request_body.json_schema.properties.image_url",
+                  "observed_value": "image_url",
                   "evidence_type": "specification_value"
                 },
                 {
                   "source_path": "request_body.json_schema.properties.description",
-                  "observed_value": "string",
+                  "observed_value": "description",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The request body includes 'price' and 'description' fields that could be modified. The backend may not enforce proper authorization for these fields, especially since the 'description' field is optional and could be used for information disclosure.",
+              "reasoning": "The request body schema includes optional properties 'image_url' and 'description' that are not required for the update operation. These properties could be modified by unauthorized users, potentially leading to unauthorized data disclosure or modification.",
               "missing_information": [
-                "Whether price and description fields are restricted to specific roles",
-                "If the backend validates the description field against user permissions"
+                "Explicit read/write policies for image_url and description",
+                "Backend validation for these fields"
               ],
-              "confidence": "low",
-              "security_hypothesis": "Unauthorized modification of price and description fields",
+              "confidence": "medium",
+              "security_hypothesis": "Unauthorized users could add or modify image_url and description fields without proper authorization checks.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
-                  "price",
-                  "description"
+                  "item_id"
                 ],
                 "target_properties": [
-                  "price",
+                  "image_url",
                   "description"
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "price and description must be owned by the current user",
-                "policy_source": "inferred",
-                "policy_evidence": [
-                  {
-                    "source_path": "request_body.json_schema.properties",
-                    "observed_value": {
-                      "price": "number",
-                      "description": "string"
-                    },
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "expected_policy": "documented",
+                "policy_source": "unknown",
+                "policy_evidence": []
               }
             }
           ],
@@ -15953,17 +16101,6 @@
                 "source_path": "path_params[0].name",
                 "observed_value": "item_id",
                 "evidence_type": "specification_value"
-              },
-              {
-                "source_path": "request_body.json_schema.properties",
-                "observed_value": {
-                  "name": "string",
-                  "price": "number",
-                  "category": "string",
-                  "image_url": "string",
-                  "description": "string"
-                },
-                "evidence_type": "specification_value"
               }
             ]
           },
@@ -15977,23 +16114,18 @@
               "category": "BOLA",
               "evidence": [
                 {
-                  "source_path": "depends_on[0].param",
+                  "source_path": "path_params[0].name",
                   "observed_value": "item_id",
-                  "evidence_type": "specification_value"
-                },
-                {
-                  "source_path": "depends_on[0].producer",
-                  "observed_value": "GET /menu",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /menu/{item_id} uses item_id from path parameter. The dependency shows that item_id is derived from GET /menu, which implies that the backend may not properly validate ownership of the item_id before updating. This could lead to unauthorized access if the client can manipulate item_id.",
+              "reasoning": "Endpoint PUT /menu/{item_id} uses path parameter 'item_id' to identify the menu item. The resource tree shows this is an 'item' resource with a path structure that depends on GET /menu. However, there is no explicit ownership check or authorization policy for the item_id in the resource tree or IR. This suggests potential object-level authorization issues.",
               "missing_information": [
-                "How the backend validates item_id ownership",
-                "Whether item_id is checked against a user's permissions"
+                "Explicit ownership policy for menu items",
+                "Authorization checks for item_id in the backend"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Unauthorized access to menu items via manipulated item_id",
+              "security_hypothesis": "An unauthorized user could update a menu item by manipulating the item_id parameter.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -16002,62 +16134,46 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "item_id must be owned by the current user",
-                "policy_source": "inferred",
-                "policy_evidence": [
-                  {
-                    "source_path": "depends_on[0].producer",
-                    "observed_value": "GET /menu",
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "expected_policy": "documented",
+                "policy_source": "unknown",
+                "policy_evidence": []
               }
             },
             {
               "category": "BOPLA",
               "evidence": [
                 {
-                  "source_path": "request_body.json_schema.properties.price",
-                  "observed_value": "number",
+                  "source_path": "request_body.json_schema.properties.image_url",
+                  "observed_value": "image_url",
                   "evidence_type": "specification_value"
                 },
                 {
                   "source_path": "request_body.json_schema.properties.description",
-                  "observed_value": "string",
+                  "observed_value": "description",
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The request body includes 'price' and 'description' fields that could be modified. The backend may not enforce proper authorization for these fields, especially since the 'description' field is optional and could be used for information disclosure.",
+              "reasoning": "The request body schema includes optional properties 'image_url' and 'description' that are not required for the update operation. These properties could be modified by unauthorized users, potentially leading to unauthorized data disclosure or modification.",
               "missing_information": [
-                "Whether price and description fields are restricted to specific roles",
-                "If the backend validates the description field against user permissions"
+                "Explicit read/write policies for image_url and description",
+                "Backend validation for these fields"
               ],
-              "confidence": "low",
-              "security_hypothesis": "Unauthorized modification of price and description fields",
+              "confidence": "medium",
+              "security_hypothesis": "Unauthorized users could add or modify image_url and description fields without proper authorization checks.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
-                  "price",
-                  "description"
+                  "item_id"
                 ],
                 "target_properties": [
-                  "price",
+                  "image_url",
                   "description"
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "price and description must be owned by the current user",
-                "policy_source": "inferred",
-                "policy_evidence": [
-                  {
-                    "source_path": "request_body.json_schema.properties",
-                    "observed_value": {
-                      "price": "number",
-                      "description": "string"
-                    },
-                    "evidence_type": "specification_value"
-                  }
-                ]
+                "expected_policy": "documented",
+                "policy_source": "unknown",
+                "policy_evidence": []
               }
             }
           ],
@@ -16401,20 +16517,20 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "Endpoint requires authentication but does not specify any role-based authorization, suggesting potential function-level authorization bypass where the client could perform updates without proper role checks.",
+          "reasoning": "The endpoint requires authentication but does not specify any role-based authorization, which could lead to potential function-level authorization issues where unauthorized users might be able to perform updates.",
           "missing_information": [
-            "Role-based authorization policy for PUT /profile",
+            "Role-based authorization policies",
             "Specific permissions required for profile updates"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Client can update profile information without proper role validation, leading to unauthorized access to profile data.",
+          "security_hypothesis": "The backend may allow unauthorized users to update profile information due to insufficient role-based authorization checks.",
           "testing_context": {
             "test_kind": "FUNCTION_ACCESS",
             "target_identifiers": [],
             "target_properties": [],
             "authorized_actor": "unknown",
             "test_actor": "unknown",
-            "expected_policy": "documented",
+            "expected_policy": "unknown",
             "policy_source": "unknown",
             "policy_evidence": [
               {
@@ -16481,13 +16597,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /profile uses username from request body as resource identifier, but depends on GET /profile (which is a read operation) to determine the resource. This suggests potential object-level authorization bypass where the client could manipulate the username to update a different profile.",
+              "reasoning": "Endpoint PUT /profile uses username from request body as resource identifier, but depends on GET /profile (which is a read operation) to identify the resource. This suggests potential object-level authorization issues where the backend may not properly validate ownership of the profile resource.",
               "missing_information": [
-                "Resource ownership policy for profile resource",
-                "Authorization check for username in PUT /profile"
+                "Ownership policy for profile resources",
+                "How the username is used to identify the resource in the backend"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client can update profile information for any user by manipulating the username field in the request body, bypassing object-level authorization.",
+              "security_hypothesis": "The backend may allow unauthorized users to update profile information by using a username that does not belong to them, as the endpoint depends on a read operation to identify the resource.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -16498,7 +16614,7 @@
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "documented",
+                "expected_policy": "unknown",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -16518,20 +16634,20 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint requires authentication but does not specify any role-based authorization, suggesting potential function-level authorization bypass where the client could perform updates without proper role checks.",
+              "reasoning": "The endpoint requires authentication but does not specify any role-based authorization, which could lead to potential function-level authorization issues where unauthorized users might be able to perform updates.",
               "missing_information": [
-                "Role-based authorization policy for PUT /profile",
+                "Role-based authorization policies",
                 "Specific permissions required for profile updates"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client can update profile information without proper role validation, leading to unauthorized access to profile data.",
+              "security_hypothesis": "The backend may allow unauthorized users to update profile information due to insufficient role-based authorization checks.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "documented",
+                "expected_policy": "unknown",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -16561,13 +16677,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The PUT /profile endpoint allows updating first_name, last_name, and phone_number, but the response schema does not enforce role-based restrictions on these fields, suggesting potential unauthorized property modification.",
+              "reasoning": "The endpoint allows updating profile fields like first_name, last_name, and phone_number, but does not specify any read-only or write-only constraints for these fields, which could lead to unauthorized property modifications.",
               "missing_information": [
-                "Role-based restrictions for first_name, last_name, and phone_number",
-                "Validation of updated phone_number against existing user data"
+                "Write permissions for profile fields",
+                "Read-only constraints for profile fields"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client can update profile information without proper validation, potentially leading to unauthorized changes to phone_number and other sensitive fields.",
+              "security_hypothesis": "The backend may allow unauthorized users to update profile fields without proper authorization checks.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
@@ -16580,7 +16696,7 @@
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "documented",
+                "expected_policy": "unknown",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -16836,13 +16952,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /profile uses username from request body as resource identifier, but depends on GET /profile (which is a read operation) to determine the resource. This suggests potential object-level authorization bypass where the client could manipulate the username to update a different profile.",
+              "reasoning": "Endpoint PUT /profile uses username from request body as resource identifier, but depends on GET /profile (which is a read operation) to identify the resource. This suggests potential object-level authorization issues where the backend may not properly validate ownership of the profile resource.",
               "missing_information": [
-                "Resource ownership policy for profile resource",
-                "Authorization check for username in PUT /profile"
+                "Ownership policy for profile resources",
+                "How the username is used to identify the resource in the backend"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client can update profile information for any user by manipulating the username field in the request body, bypassing object-level authorization.",
+              "security_hypothesis": "The backend may allow unauthorized users to update profile information by using a username that does not belong to them, as the endpoint depends on a read operation to identify the resource.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -16853,7 +16969,7 @@
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "documented",
+                "expected_policy": "unknown",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -16873,20 +16989,20 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint requires authentication but does not specify any role-based authorization, suggesting potential function-level authorization bypass where the client could perform updates without proper role checks.",
+              "reasoning": "The endpoint requires authentication but does not specify any role-based authorization, which could lead to potential function-level authorization issues where unauthorized users might be able to perform updates.",
               "missing_information": [
-                "Role-based authorization policy for PUT /profile",
+                "Role-based authorization policies",
                 "Specific permissions required for profile updates"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client can update profile information without proper role validation, leading to unauthorized access to profile data.",
+              "security_hypothesis": "The backend may allow unauthorized users to update profile information due to insufficient role-based authorization checks.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "documented",
+                "expected_policy": "unknown",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -16916,13 +17032,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "The PUT /profile endpoint allows updating first_name, last_name, and phone_number, but the response schema does not enforce role-based restrictions on these fields, suggesting potential unauthorized property modification.",
+              "reasoning": "The endpoint allows updating profile fields like first_name, last_name, and phone_number, but does not specify any read-only or write-only constraints for these fields, which could lead to unauthorized property modifications.",
               "missing_information": [
-                "Role-based restrictions for first_name, last_name, and phone_number",
-                "Validation of updated phone_number against existing user data"
+                "Write permissions for profile fields",
+                "Read-only constraints for profile fields"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client can update profile information without proper validation, potentially leading to unauthorized changes to phone_number and other sensitive fields.",
+              "security_hypothesis": "The backend may allow unauthorized users to update profile fields without proper authorization checks.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
@@ -16935,7 +17051,7 @@
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "documented",
+                "expected_policy": "unknown",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17242,20 +17358,20 @@
               "evidence_type": "specification_value"
             }
           ],
-          "reasoning": "Endpoint PUT /users/update_role yêu cầu xác thực qua token, nhưng token được cấp từ endpoint POST /token. Không có thông tin về quyền truy cập đặc quyền cho hành động cập nhật quyền.",
+          "reasoning": "Endpoint PUT /users/update_role yêu cầu xác thực, nhưng token được lấy từ endpoint POST /token (một endpoint đăng nhập) và không có kiểm tra quyền truy cập chức năng. Điều này có thể dẫn đến BFLA nếu người dùng không có quyền thực thi chức năng cập nhật role.",
           "missing_information": [
-            "Quyền truy cập đặc quyền cho hành động cập nhật",
-            "Cơ chế xác thực quyền truy cập đặc quyền"
+            "Quyền truy cập chức năng update_role",
+            "Quyền truy cập token"
           ],
           "confidence": "medium",
-          "security_hypothesis": "Client có thể thực hiện hành động cập nhật quyền mà không có quyền đặc quyền.",
+          "security_hypothesis": "Người dùng có thể thực thi chức năng cập nhật role mà không có quyền kiểm soát chức năng.",
           "testing_context": {
             "test_kind": "FUNCTION_ACCESS",
             "target_identifiers": [],
             "target_properties": [],
             "authorized_actor": "unknown",
             "test_actor": "unknown",
-            "expected_policy": "user must have admin role",
+            "expected_policy": "user must have permission to update role",
             "policy_source": "unknown",
             "policy_evidence": [
               {
@@ -17312,13 +17428,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /users/update_role yêu cầu username từ client, nhưng username được lấy từ endpoint GET /profile (một endpoint đọc profile) và không có kiểm tra quyền sở hữu trên username. Điều này có thể dẫn đến truy cập trái phép vào tài khoản khác.",
+              "reasoning": "Endpoint PUT /users/update_role yêu cầu username từ client, nhưng username được lấy từ endpoint GET /profile (một endpoint đọc profile) và không có kiểm tra quyền truy cập đối tượng. Điều này có thể dẫn đến BOLA nếu người dùng không có quyền truy cập profile của người dùng khác.",
               "missing_information": [
-                "Quyền truy cập trên username",
-                "Cơ chế xác thực quyền sở hữu tài khoản"
+                "Quyền truy cập đối tượng profile",
+                "Quyền truy cập đối tượng role"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi quyền của tài khoản khác mà không có quyền sở hữu.",
+              "security_hypothesis": "Người dùng có thể thay đổi quyền role của người dùng khác mà không có quyền kiểm soát đối tượng profile.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -17327,7 +17443,7 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user must own the account",
+                "expected_policy": "user must have access to profile of the target user",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17352,20 +17468,20 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /users/update_role yêu cầu xác thực qua token, nhưng token được cấp từ endpoint POST /token. Không có thông tin về quyền truy cập đặc quyền cho hành động cập nhật quyền.",
+              "reasoning": "Endpoint PUT /users/update_role yêu cầu xác thực, nhưng token được lấy từ endpoint POST /token (một endpoint đăng nhập) và không có kiểm tra quyền truy cập chức năng. Điều này có thể dẫn đến BFLA nếu người dùng không có quyền thực thi chức năng cập nhật role.",
               "missing_information": [
-                "Quyền truy cập đặc quyền cho hành động cập nhật",
-                "Cơ chế xác thực quyền truy cập đặc quyền"
+                "Quyền truy cập chức năng update_role",
+                "Quyền truy cập token"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thực hiện hành động cập nhật quyền mà không có quyền đặc quyền.",
+              "security_hypothesis": "Người dùng có thể thực thi chức năng cập nhật role mà không có quyền kiểm soát chức năng.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user must have admin role",
+                "expected_policy": "user must have permission to update role",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17390,13 +17506,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /users/update_role cho phép thay đổi role của tài khoản, nhưng không có kiểm soát quyền đọc/ghi trên thuộc tính role. Điều này có thể dẫn đến thay đổi quyền không an toàn.",
+              "reasoning": "Endpoint PUT /users/update_role cho phép thay đổi thuộc tính role của người dùng, nhưng không có ràng buộc quyền truy cập trên thuộc tính role. Điều này có thể dẫn đến BOPLA nếu người dùng không có quyền cập nhật thuộc tính role.",
               "missing_information": [
-                "Quyền truy cập đặc quyền cho thuộc tính role",
-                "Cơ chế xác thực quyền truy cập đặc quyền"
+                "Quyền truy cập thuộc tính role",
+                "Quyền truy cập thuộc tính username"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi role của tài khoản mà không có quyền kiểm soát.",
+              "security_hypothesis": "Người dùng có thể thay đổi thuộc tính role mà không có quyền kiểm soát thuộc tính.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
@@ -17407,7 +17523,7 @@
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user must own the account",
+                "expected_policy": "user must have permission to update role property",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17627,13 +17743,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /users/update_role yêu cầu username từ client, nhưng username được lấy từ endpoint GET /profile (một endpoint đọc profile) và không có kiểm tra quyền sở hữu trên username. Điều này có thể dẫn đến truy cập trái phép vào tài khoản khác.",
+              "reasoning": "Endpoint PUT /users/update_role yêu cầu username từ client, nhưng username được lấy từ endpoint GET /profile (một endpoint đọc profile) và không có kiểm tra quyền truy cập đối tượng. Điều này có thể dẫn đến BOLA nếu người dùng không có quyền truy cập profile của người dùng khác.",
               "missing_information": [
-                "Quyền truy cập trên username",
-                "Cơ chế xác thực quyền sở hữu tài khoản"
+                "Quyền truy cập đối tượng profile",
+                "Quyền truy cập đối tượng role"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi quyền của tài khoản khác mà không có quyền sở hữu.",
+              "security_hypothesis": "Người dùng có thể thay đổi quyền role của người dùng khác mà không có quyền kiểm soát đối tượng profile.",
               "testing_context": {
                 "test_kind": "OBJECT_ACCESS",
                 "target_identifiers": [
@@ -17642,7 +17758,7 @@
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user must own the account",
+                "expected_policy": "user must have access to profile of the target user",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17667,20 +17783,20 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /users/update_role yêu cầu xác thực qua token, nhưng token được cấp từ endpoint POST /token. Không có thông tin về quyền truy cập đặc quyền cho hành động cập nhật quyền.",
+              "reasoning": "Endpoint PUT /users/update_role yêu cầu xác thực, nhưng token được lấy từ endpoint POST /token (một endpoint đăng nhập) và không có kiểm tra quyền truy cập chức năng. Điều này có thể dẫn đến BFLA nếu người dùng không có quyền thực thi chức năng cập nhật role.",
               "missing_information": [
-                "Quyền truy cập đặc quyền cho hành động cập nhật",
-                "Cơ chế xác thực quyền truy cập đặc quyền"
+                "Quyền truy cập chức năng update_role",
+                "Quyền truy cập token"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thực hiện hành động cập nhật quyền mà không có quyền đặc quyền.",
+              "security_hypothesis": "Người dùng có thể thực thi chức năng cập nhật role mà không có quyền kiểm soát chức năng.",
               "testing_context": {
                 "test_kind": "FUNCTION_ACCESS",
                 "target_identifiers": [],
                 "target_properties": [],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user must have admin role",
+                "expected_policy": "user must have permission to update role",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17705,13 +17821,13 @@
                   "evidence_type": "specification_value"
                 }
               ],
-              "reasoning": "Endpoint PUT /users/update_role cho phép thay đổi role của tài khoản, nhưng không có kiểm soát quyền đọc/ghi trên thuộc tính role. Điều này có thể dẫn đến thay đổi quyền không an toàn.",
+              "reasoning": "Endpoint PUT /users/update_role cho phép thay đổi thuộc tính role của người dùng, nhưng không có ràng buộc quyền truy cập trên thuộc tính role. Điều này có thể dẫn đến BOPLA nếu người dùng không có quyền cập nhật thuộc tính role.",
               "missing_information": [
-                "Quyền truy cập đặc quyền cho thuộc tính role",
-                "Cơ chế xác thực quyền truy cập đặc quyền"
+                "Quyền truy cập thuộc tính role",
+                "Quyền truy cập thuộc tính username"
               ],
               "confidence": "medium",
-              "security_hypothesis": "Client có thể thay đổi role của tài khoản mà không có quyền kiểm soát.",
+              "security_hypothesis": "Người dùng có thể thay đổi thuộc tính role mà không có quyền kiểm soát thuộc tính.",
               "testing_context": {
                 "test_kind": "PROPERTY_WRITE",
                 "target_identifiers": [
@@ -17722,7 +17838,7 @@
                 ],
                 "authorized_actor": "unknown",
                 "test_actor": "unknown",
-                "expected_policy": "user must own the account",
+                "expected_policy": "user must have permission to update role property",
                 "policy_source": "unknown",
                 "policy_evidence": [
                   {
@@ -17844,18 +17960,6 @@
       "template_id": null,
       "generation_strategy": "HYPOTHESIS_DRIVEN",
       "reason": "No applicable template for finding category BOLA"
-    },
-    {
-      "endpoint_id": "POST /token",
-      "template_id": null,
-      "generation_strategy": "HYPOTHESIS_DRIVEN",
-      "reason": "No applicable template for finding category BOLA"
-    },
-    {
-      "endpoint_id": "POST /token",
-      "template_id": "T08",
-      "generation_strategy": "COVERAGE_DRIVEN",
-      "reason": "No operation for R on resource token"
     },
     {
       "endpoint_id": "PUT /menu",
