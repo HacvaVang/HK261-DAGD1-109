@@ -52,8 +52,11 @@ Có thể thay các tham số `--ir`, `--semantic` và `--out` bằng tệp củ
 
 ### Tạo kịch bản cho crAPI và RESTaurant
 
+Chạy hai lệnh dưới đây từ thư mục `scenarization`. Nếu đang ở thư mục gốc dự án, chạy `cd .\scenarization` trước.
+
 ```powershell
 python -B -m scenarization --ir ../web/ir/restaurant/restaurant.json --semantic ../prompt_architecture/output/qwen3_4b_Damn_Vulnerable_RESTaurant/result.json --actors fixtures/actors.restaurant.json --out fixtures/restaurant.generated.json
+
 python -B -m scenarization --ir ../web/ir/crapi/crapi.json --semantic ../prompt_architecture/output/qwen3_4b_OWASP_crAPI_API/result.json --actors fixtures/actors.crapi.json --out fixtures/crapi.generated.json
 ```
 
