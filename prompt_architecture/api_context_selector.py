@@ -26,7 +26,10 @@ class APIContextSelector:
             p, c = e['producer'], e['consumer']
             if p in self.operations_by_id and c in self.operations_by_id:
                 self.producers_by_consumer[c].add(p)
-                self.consumers_by_producer[p].add(c)
+                # Every authenticated operation consumes the login token. Keep login as a producer of its
+                # consumers, but do not let a login target pull in the whole API as its consumers.
+                if e.get('kind') != 'auth_token':
+                    self.consumers_by_producer[p].add(c)
         self.resource_root = self.ir['resource_tree']['root']
 
     def dependency_selection(self, target, hops=DEPENDENCY_HOPS):
@@ -43,12 +46,21 @@ class APIContextSelector:
     def resource_selection(self, target):
         def ids(node):
             return {o['endpoint_id'] for o in node.get('operations', [])} | set().union(*(ids(c) for c in node.get('children', [])))
-        # Use the first-level branch containing the target; root operations stay isolated.
-        for branch in self.resource_root.get('children', []):
-            members = ids(branch)
-            if target in members:
-                return (members & self.operations_by_id.keys()) - {target}
-        return {o['endpoint_id'] for o in self.resource_root.get('operations', [])} & self.operations_by_id.keys() - {target}
+        # Walk down towards the target and stop at the outermost collection: it holds the resource, its items and
+        # sub-resources. Namespaces are only path prefixes (/identity/api is a whole service in crAPI), so the
+        # nearest one is used only when the target is not inside any collection. Root operations stay isolated.
+        node = self.resource_root
+        while True:
+            branch = next((c for c in node.get('children', []) if target in ids(c)), None)
+            if branch is None:
+                break
+            if branch.get('kind') == 'action' and node is not self.resource_root:
+                break  # e.g. login: its siblings in the namespace are the context, not the action alone
+            node = branch
+            if node.get('kind') == 'collection':
+                break
+        members = {o['endpoint_id'] for o in node.get('operations', [])} if node is self.resource_root else ids(node)
+        return (members & self.operations_by_id.keys()) - {target}
 
     def select(self, target, hops=DEPENDENCY_HOPS):
         if target not in self.operations_by_id:
