@@ -209,6 +209,12 @@ Số đo mù của Conduit vẫn là 18/19 (lần đầu); 19/19 sau khi sửa k
 Đồ thị phụ thuộc không đổi (recall 82/84, precision 181/183). Còn lại 10 lỗi nhãn: chủ yếu luồng xác thực/nghiệp vụ bằng POST
 (`/token`, `/reset-password`, `apply_coupon`) nên là `action`, và `GET /`, `/createdb`, `/healthcheck` (tiện ích, không phải tài nguyên).
 
+### IR của ba lab cho khối LLM
+
+`web/ir/<lab>/<lab>.json` là IR của vAmPI, crAPI và RESTaurant, xuất bằng `python export_ir.py` (chạy từ `backend/`).
+`dependency_stats` trong các file này có dạng `{"edges": [...], "stats": {...}}` mà `prompt_architecture` và `scenarization` đang đọc;
+response của API chỉ có số cạnh, nên không đưa thẳng response của API vào hai khối đó.
+
 ### Các lần đo mù
 
 Số có giá trị kiểm chứng là lần chạy **đầu tiên** trên spec chưa từng thấy, trước mọi chỉnh sửa:
