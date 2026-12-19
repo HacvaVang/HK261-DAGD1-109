@@ -24,7 +24,7 @@ RESULT_DIR = PROJECT_DIR / "output"
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL_LIST = ["qwen3:4b", "llama3.1:8b"]
-MODEL = MODEL_LIST[1]
+MODEL = MODEL_LIST[0]
 # Bật/tắt việc lưu prompt và phản hồi thô để debug
 SAVE_DEBUG_FILES = True
 
@@ -116,7 +116,7 @@ def build_static_context(source: Path, ir_data: dict) -> str:
 
     return f"""
 Phân tích TARGET OPERATION để nhận diện các lỗ hổng tiềm năng thuộc BOLA, BOPLA và BFLA.
-Sử dụng toàn bộ IR, ODG và Resource Tree làm ngữ cảnh hỗ trợ suy luận liên API.
+Đây là IR, ODG và Resource Tree đã được chiết xuất để làm ngữ cảnh hỗ trợ suy luận liên API.
 Chỉ trả về kết quả đánh giá của TARGET OPERATION. Không tạo finding riêng cho các operation khác.
 Nếu không đủ bằng chứng, vẫn phải trả về kết quả đánh giá cho TARGET OPERATION theo output schema.
 
@@ -197,7 +197,7 @@ def call_ollama(system_prompt: str, user_prompt: str, output_schema: dict, debug
             "temperature": 0.1,
             "num_ctx": 24576,
             "num_predict": 4096,
-            "num_batch": 512,
+            "num_batch": 256,
             "num_gpu": 99
         }
     }
@@ -418,7 +418,7 @@ def main():
             if isinstance(ir_data.get("title"), str) and ir_data["title"].strip()
         })
         ir_title = "_".join(titles) if titles else "untitled"
-        output_directory = create_output_directory(model, ir_title)
+        output_directory = create_output_directory(MODEL, ir_title)
         result_path = output_directory / "result.json"
         debug_stat_path = output_directory / "debug.json"
         result_path.write_text(

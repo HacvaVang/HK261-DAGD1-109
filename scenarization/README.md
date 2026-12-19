@@ -1,56 +1,159 @@
-**Scenarization MVP ? Level 1 to Level 2**
+# Scenarization MVP - Level 1 đến Level 2
 
-The package consumes IR/ODG, LLM results and YAML templates, then exports ordered API calls and formal predicates as JSON. It sends no HTTP requests.
+Gói `scenarization` nhận IR/ODG, kết quả phân tích ngữ nghĩa từ LLM và các template YAML, sau đó tạo chuỗi lời gọi API có thứ tự cùng các predicate dạng có cấu trúc dưới dạng JSON.
 
-Run from the scenarization directory.
+MVP **không gửi HTTP request** và không thực thi endpoint. Công cụ chỉ tạo kịch bản trừu tượng để executor thực thi sau.
+
+## Cài đặt
+
+Chạy các lệnh trong môi trường Python đang sử dụng cho dự án:
+
+```powershell
+python -m pip install pydantic pyyaml pytest
+```
+
+Yêu cầu Pydantic v2 trở lên.
+
+## Cách thực thi
+
+Mở PowerShell và di chuyển đến thư mục `scenarization`:
+
+```powershell
+cd D:\DACN\HK261-DAGD1-109\scenarization
+```
+
+### Chạy test
 
 ```powershell
 python -B -m pytest tests -q -p no:cacheprovider
-python -B -m scenarization --ir ../prompt_architecture/openapi_ir/response_1796387236965.json --semantic ../prompt_architecture/output/result_20261215_024635.json --actors fixtures/actors.logical.json --out fixtures/vampi_mvp.generated.json
 ```
 
-Install pydantic v2, PyYAML and pytest in the Python environment used for these commands.
+Các test xác minh việc nối IR với kết quả ngữ nghĩa, khởi tạo template, ràng buộc actor, phụ thuộc trích xuất, chu kỳ dependency, tài liệu tham chiếu và bảo toàn dữ liệu nguồn.
 
-| File | Responsibility |
+### Tạo kịch bản cho VAmPI
+
+Ví dụ sử dụng IR gốc, kết quả phân tích ngữ nghĩa hiện có và actor logic trong thư mục fixture:
+
+```powershell
+python -B -m scenarization `
+  --ir ../prompt_architecture/response_1796387236965.json `
+  --semantic ../prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json `
+  --actors fixtures/actors.logical.json `
+  --out fixtures/vampi_mvp.generated.json
+```
+
+Hoặc chạy bằng đường dẫn tương đối ngắn gọn hơn:
+
+```powershell
+python -B -m scenarization --ir ../prompt_architecture/response_1796387236965.json --semantic ../prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json --actors fixtures/actors.logical.json --out fixtures/vampi_mvp.generated.json
+```
+
+Có thể thay các tham số `--ir`, `--semantic` và `--out` bằng tệp của thí nghiệm khác.
+
+### Tùy chọn dòng lệnh
+
+| Tham số | Bắt buộc | Ý nghĩa |
+| --- | --- | --- |
+| `--ir` | Có | Tệp IR/ODG và Resource Tree |
+| `--semantic` | Có | Kết quả phân tích ngữ nghĩa, chứa danh sách `endpoints` |
+| `--actors` | Có | Tệp danh sách actor logic |
+| `--templates` | Không | Thư mục template YAML; mặc định là `scenarization/templates` |
+| `--out` | Có | Tệp JSON nhận kịch bản đầu ra |
+
+Các actor chỉ là danh tính logic. Thông tin đăng nhập thực tế nằm ngoài MVP và phải được cung cấp qua cấu hình của executor.
+
+## Kiến trúc thư mục
+
+| Tệp | Trách nhiệm |
 | --- | --- |
-| models/template.py | YAML template contract |
-| models/context.py | Context and per-template request |
-| models/scenario.py | Level 2 output contract |
-| template_loader.py | YAML deserialization |
-| template_library.py | Collection and unique template IDs |
-| template_selector.py | CRUD/category/reference candidate selection |
-| context_loader.py | IR and semantic-result identity join |
-| instantiator.py | Resolution, binding, dependency ordering and predicate instantiation |
-| validator.py | Operation, variable, dependency and predicate references |
-| scenarizer.py | Hybrid generation and coverage report |
-| __main__.py | JSON input/output command |
+| `models/template.py` | Hợp đồng template |
+| `models/context.py` | Context và request cho từng template |
+| `models/scenario.py` | Hợp đồng kịch bản Level 2 |
+| `template_loader.py` | Đọc template YAML |
+| `template_library.py` | Gom và kiểm tra mã template duy nhất |
+| `template_selector.py` | Chọn ứng viên theo CRUD, category và reference |
+| `context_loader.py` | Nối IR và kết quả ngữ nghĩa theo endpoint identity |
+| `instantiator.py` | Binding, giải quyết dependency, sắp thứ tự lời gọi và khởi tạo predicate |
+| `validator.py` | Kiểm tra operation, variable, dependency và predicate |
+| `scenarizer.py` | Sinh kịch bản lai và báo cáo coverage |
+| `__main__.py` | Giao diện dòng lệnh JSON đầu vào/đầu ra |
 
-**Configuration and provenance**
+## Cấu hình và provenance
 
-The example actor pool declares logical users and an administrator. Credentials are external symbolic inputs. It contains no real accounts or tokens. Roles and access restrictions remain assumptions until the executor checks preconditions. Actor A/B identities are distinct. BOLA requires equal roles. The MVP uses different roles for BFLA.
+Pool actor trong ví dụ khai báo người dùng logic và quản trị viên. Trường `credentials_source` chỉ trỏ đến dữ liệu credential bên ngoài; fixture không chứa tài khoản hoặc token thật.
 
-The engine preserves the original semantic result in provenance. IR structure helps disambiguate collection reads and nested property operations. Known authentication actions are excluded from resource CREATE matching. Disagreements are recorded, and upstream JSON is preserved.
+- Actor A/B có identity khác nhau.
+- Template BOLA yêu cầu hai actor có cùng role.
+- Template BFLA sử dụng role khác nhau.
+- Role và ràng buộc truy cập là giả định cho đến khi executor kiểm tra precondition.
+- Kết quả ngữ nghĩa gốc được bảo toàn trong provenance.
+- IR giúp phân biệt collection read và operation trên nested property.
+- Authentication action được loại khỏi matching của resource CREATE.
+- Khi CRUD do LLM và CRUD suy ra từ IR không nhất quán, hệ thống ghi nhận disagreement.
+- Truy vấn JSON gốc được giữ nguyên trong provenance.
 
-Hypothesis-driven requests retain the finding. Coverage-driven requests can propose a property from the IR schema and explicitly label its restriction as unconfirmed. Candidate selection checks CRUD applicability before instantiation. Failed bindings and findings without an applicable template appear in report.
+Request được sinh theo hypothesis giữ finding gốc. Request theo coverage có thể đề xuất property từ IR schema và phải ghi rõ rằng restriction chưa được xác nhận.
 
-**Output interpretation**
+Ứng viên template được lọc theo CRUD trước khi khởi tạo. Binding thất bại hoặc finding không có template phù hợp sẽ xuất hiện trong report thay vì bị bỏ qua.
 
-Actors, variables, resource/property/operation bindings, ordered calls, precondition, security_policy and postcondition constitute the output contract. Every call identifies an endpoint from IR. Symbolic request values use $variable.name. Generated inputs carry their IR schemas for the executor to generate actual values. External inputs must be supplied by configuration. Extracted values identify a producer step and a response path.
+## Diễn giải kết quả
 
-Extraction paths start with $.body. Array producers select [0] deterministically. EXTRACTED_VALUE_PRESENT prevents an empty result from satisfying setup. Dependencies include variable producers and sequence ordering. Cycles fail explicitly. Alternative ODG producers are ranked by score and endpoint ID without backtracking.
+Đầu ra Level 2 gồm actor, biến, binding resource/property/operation, lời gọi có thứ tự, precondition, security policy và postcondition.
 
-Predicates are structured nodes with name, negated and typed arguments. Resource terms refer to bindings containing identity fields and observation step IDs. Property f contains a response/request field path and a candidate value. Operation X identifies the target and its observation steps. PERMITTED and RESTRICTED are policy assumptions. STEP_SUCCEEDED refers to a concrete prerequisite call. DIFFERENT_FROM_FIELD requires an update candidate to differ from its baseline response field.
+Mỗi call tham chiếu đúng một endpoint trong IR. Giá trị symbolic sử dụng cú pháp `$variable.name`. Giá trị sinh tự động đi kèm schema IR để executor sinh dữ liệu thực.
 
-precondition_before identifies the target call checkpoint. Preconditions and policy assumptions are evaluated after prerequisites and before that call. Postconditions apply after all verification calls. For T08, EQUIVALENT_CONTEXT compares the same actor, operation and non-identity/non-injected input fields. For T05, CHILD_OF describes the proposed parent-link relationship of the creation request.
+Giá trị trích xuất chứa bước producer và đường dẫn trong response. Đường dẫn bắt đầu bằng `$.body`; producer kiểu mảng mặc định chọn `[0]`. Predicate `EXTRACTED_VALUE_PRESENT` ngăn kết quả rỗng thỏa mãn bước setup.
 
-The executor must implement predicate semantics and stop or mark the test inconclusive when a precondition fails. EXECUTED requires a business-specific execution oracle. The MVP emits this obligation without inferring arbitrary side effects.
+- Dependency bao gồm variable producer và thứ tự thực thi.
+- Chu kỳ dependency sẽ làm quá trình sinh thất bại rõ ràng.
+- Các producer ODG thay thế được xếp hạng theo `score` và endpoint ID.
+- Không có backtracking sang producer thay thế.
 
-**Limits and coverage**
+Predicate là node có cấu trúc gồm tên, `negated` và các tham số có kiểu.
 
-Baseline and security endpoint coverage are separate. Security coverage measures generated conditional scenarios, with security_policy_status set to conditional_unverified. It does not establish that every endpoint has a real authorization boundary or a vulnerability. BFLA coverage proposals for public endpoints depend on unconfirmed PERMITTED assumptions.
+- Resource term chứa identity fields và observation step ID.
+- Property term chứa đường dẫn field trong request/response cùng candidate value.
+- Operation term chứa target operation và observation step.
+- `PERMITTED` và `RESTRICTED` là giả định policy.
+- `STEP_SUCCEEDED` tham chiếu lời gọi prerequisite cụ thể.
+- `DIFFERENT_FROM_FIELD` yêu cầu giá trị update khác baseline field trong response.
+- `precondition_before` xác định checkpoint trước target call.
+- Precondition và policy assumption được đánh giá sau prerequisite và trước target call.
+- Postcondition được đánh giá sau tất cả verification call.
+- Với `T08`, `EQUIVALENT_CONTEXT` so sánh cùng actor, operation và các field input không phải identity hoặc injected field.
+- Với `T05`, `CHILD_OF` mô tả quan hệ parent-link được đề xuất trong request tạo.
 
-VAmPI can instantiate ten template IDs. T05 has a synthetic parent/child test with an explicit body resource-link ODG edge. The real VAmPI input provides no such binding. Missing resource creators and unobservable injected/update fields are reported instead of producing those scenarios. Password changes cannot be verified through a response schema that hides passwords.
+Executor phải tự triển khai ý nghĩa predicate và dừng hoặc đánh dấu test là inconclusive khi precondition thất bại. Predicate `EXECUTED` phụ thuộc oracle nghiệp vụ riêng và MVP chỉ phát sinh nghĩa vụ kiểm tra, không suy ra side effect tùy ý.
 
-The implementation does not automatically provision accounts, run requests, evaluate predicates or perform dynamic scanning. The legacy scenario_models.py remains for existing model exports and is unused by this pipeline.
+## Giới hạn và coverage
 
-tests/test_context.py verifies real input joins. tests/test_instantiator.py covers ten real templates, synthetic T05, deterministic generation, actor constraints, independent resources for mutating BFLA calls, extraction dependencies, cycle failures, missing credentials, invalid references and source preservation.
+Coverage baseline và coverage bảo mật được tính riêng:
+
+- Baseline coverage đo khả năng tạo lời gọi cho endpoint.
+- Security coverage đo kịch bản điều kiện đã sinh.
+- `security_policy_status = conditional_unverified` nghĩa là policy chưa được xác minh bằng thực thi.
+- Security coverage không chứng minh endpoint có thực sự tồn tại boundary hoặc vulnerability.
+- Đề xuất BFLA trên public endpoint phụ thuộc giả định `PERMITTED` chưa được xác nhận.
+
+### VAmPI
+
+- MVP có thể khởi tạo mười template.
+- `T05` có thể tạo test parent/child tổng hợp khi có edge ODG resource-link rõ ràng trong body.
+- IR VAmPI thật không cung cấp binding này.
+- Thiếu resource creator hoặc field injected/update không quan sát được sẽ được báo cáo thay vì sinh kịch bản không hợp lệ.
+- Không thể xác minh password change qua schema response che giấu password.
+
+MVP không tự động:
+
+- Tạo tài khoản.
+- Gửi HTTP request.
+- Tính quyền truy cập động.
+- Đánh giá predicate với hệ thống thật.
+- Thực hiện dynamic security scanning.
+
+File `scenario_models.py` là model cũ để xuất scenario cũ; pipeline hiện tại không sử dụng file này.
+
+## Phạm vi test
+
+- `tests/test_context.py` kiểm tra nối IR với kết quả thật.
+- `tests/test_instantiator.py` kiểm tra mười template thật, synthetic `T05`, sinh xác định, ràng buộc actor, resource độc lập cho mutating BFLA, dependency trích xuất, cycle, credential thiếu, reference không hợp lệ và provenance.

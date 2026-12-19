@@ -1,0 +1,3969 @@
+{
+  "status": "success",
+  "message": null,
+  "data": {
+    "spec_version": "3.1.0",
+    "title": "Damn Vulnerable RESTaurant",
+    "endpoint_count": 21,
+    "warnings": [],
+    "dependency_stats": {
+      "edges": [
+        {
+          "consumer": "PUT /menu",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "DELETE /menu/{item_id}",
+          "param": "item_id",
+          "location": "path",
+          "producer": "GET /menu",
+          "producer_field": null,
+          "kind": "path_structure",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer ('/menu') đứng ngay trước {item_id}"
+          ]
+        },
+        {
+          "consumer": "DELETE /menu/{item_id}",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PUT /menu/{item_id}",
+          "param": "item_id",
+          "location": "path",
+          "producer": "GET /menu",
+          "producer_field": null,
+          "kind": "path_structure",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer ('/menu') đứng ngay trước {item_id}"
+          ]
+        },
+        {
+          "consumer": "PUT /menu/{item_id}",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "POST /orders",
+          "param": "menu_item_id",
+          "location": "body",
+          "producer": "GET /menu",
+          "producer_field": "[].id",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'menu' và trả '[].id'",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "POST /orders",
+          "param": "coupon_id",
+          "location": "body",
+          "producer": "GET /discount-coupons",
+          "producer_field": "[].id",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'coupon' và trả '[].id'",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "POST /orders",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /orders",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /orders/{order_id}",
+          "param": "order_id",
+          "location": "path",
+          "producer": "GET /orders",
+          "producer_field": "[].id",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'order' và trả '[].id'",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /orders/{order_id}",
+          "param": "order_id",
+          "location": "path",
+          "producer": "POST /orders",
+          "producer_field": "id",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'order' và trả 'id'",
+            "producer là POST (tạo mới)"
+          ]
+        },
+        {
+          "consumer": "GET /orders/{order_id}",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /orders/status/{order_id}",
+          "param": "order_id",
+          "location": "path",
+          "producer": "GET /orders",
+          "producer_field": "[].id",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'order' và trả '[].id'",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /orders/status/{order_id}",
+          "param": "order_id",
+          "location": "path",
+          "producer": "POST /orders",
+          "producer_field": "id",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'order' và trả 'id'",
+            "producer là POST (tạo mới)"
+          ]
+        },
+        {
+          "consumer": "GET /orders/status/{order_id}",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /profile",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PUT /profile",
+          "param": "username",
+          "location": "body",
+          "producer": "GET /profile",
+          "producer_field": "username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /profile",
+          "param": "username",
+          "location": "body",
+          "producer": "POST /register",
+          "producer_field": "username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (username)",
+            "producer là POST (tạo mới)"
+          ]
+        },
+        {
+          "consumer": "PUT /profile",
+          "param": "username",
+          "location": "body",
+          "producer": "PATCH /profile",
+          "producer_field": "username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "tên field trùng tên tham số (username)"
+          ]
+        },
+        {
+          "consumer": "PUT /profile",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PATCH /profile",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /admin/stats/disk",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PUT /users/update_role",
+          "param": "username",
+          "location": "body",
+          "producer": "GET /profile",
+          "producer_field": "username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/update_role",
+          "param": "username",
+          "location": "body",
+          "producer": "POST /register",
+          "producer_field": "username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (username)",
+            "producer là POST (tạo mới)"
+          ]
+        },
+        {
+          "consumer": "PUT /users/update_role",
+          "param": "username",
+          "location": "body",
+          "producer": "PATCH /profile",
+          "producer_field": "username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "tên field trùng tên tham số (username)"
+          ]
+        },
+        {
+          "consumer": "PUT /users/update_role",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /referral-code",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "POST /apply-referral",
+          "param": "referral_code",
+          "location": "body",
+          "producer": "GET /referral-code",
+          "producer_field": "code",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 3,
+          "evidence": [
+            "path của producer nói về 'referral' và trả 'code'",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "POST /apply-referral",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /discount-coupons",
+          "param": "Authorization",
+          "location": "header",
+          "producer": "POST /token",
+          "producer_field": "access_token",
+          "kind": "auth_token",
+          "confidence": "high",
+          "score": 5,
+          "evidence": [
+            "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        }
+      ],
+      "stats": {
+        "endpoints": 21,
+        "edges": 30,
+        "by_kind": {
+          "resource_id": 13,
+          "path_structure": 2,
+          "auth_token": 15
+        },
+        "login_endpoint": "POST /token"
+      }
+    },
+    "resource_tree": {
+      "root": {
+        "segment": "/",
+        "path": "/",
+        "kind": "namespace",
+        "resource": null,
+        "id_param": null,
+        "operations": [],
+        "id_sources": [],
+        "children": [
+          {
+            "segment": "admin/stats",
+            "path": "/admin/stats",
+            "kind": "namespace",
+            "resource": null,
+            "id_param": null,
+            "operations": [],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "disk",
+                "path": "/admin/stats/disk",
+                "kind": "collection",
+                "resource": "disk",
+                "id_param": null,
+                "operations": [
+                  {
+                    "endpoint_id": "GET /admin/stats/disk",
+                    "method": "GET",
+                    "action": "read",
+                    "auth_required": true
+                  }
+                ],
+                "id_sources": [],
+                "children": []
+              }
+            ]
+          },
+          {
+            "segment": "apply-referral",
+            "path": "/apply-referral",
+            "kind": "action",
+            "resource": "referral",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "POST /apply-referral",
+                "method": "POST",
+                "action": "update",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "discount-coupons",
+            "path": "/discount-coupons",
+            "kind": "collection",
+            "resource": "coupon",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /discount-coupons",
+                "method": "GET",
+                "action": "list",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "healthcheck",
+            "path": "/healthcheck",
+            "kind": "collection",
+            "resource": "healthcheck",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /healthcheck",
+                "method": "GET",
+                "action": "list",
+                "auth_required": false
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "menu",
+            "path": "/menu",
+            "kind": "collection",
+            "resource": "menu",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /menu",
+                "method": "GET",
+                "action": "list",
+                "auth_required": false
+              },
+              {
+                "endpoint_id": "PUT /menu",
+                "method": "PUT",
+                "action": "update",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "{item_id}",
+                "path": "/menu/{item_id}",
+                "kind": "item",
+                "resource": "item",
+                "id_param": "item_id",
+                "operations": [
+                  {
+                    "endpoint_id": "DELETE /menu/{item_id}",
+                    "method": "DELETE",
+                    "action": "delete",
+                    "auth_required": true
+                  },
+                  {
+                    "endpoint_id": "PUT /menu/{item_id}",
+                    "method": "PUT",
+                    "action": "update",
+                    "auth_required": true
+                  }
+                ],
+                "id_sources": [
+                  {
+                    "producer": "GET /menu",
+                    "producer_field": null,
+                    "kind": "path_structure",
+                    "confidence": "medium",
+                    "score": 3
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "segment": "orders",
+            "path": "/orders",
+            "kind": "collection",
+            "resource": "order",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /orders",
+                "method": "GET",
+                "action": "list",
+                "auth_required": true
+              },
+              {
+                "endpoint_id": "POST /orders",
+                "method": "POST",
+                "action": "create",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "status",
+                "path": "/orders/status",
+                "kind": "collection",
+                "resource": "status",
+                "id_param": null,
+                "operations": [],
+                "id_sources": [],
+                "children": [
+                  {
+                    "segment": "{order_id}",
+                    "path": "/orders/status/{order_id}",
+                    "kind": "item",
+                    "resource": "order",
+                    "id_param": "order_id",
+                    "operations": [
+                      {
+                        "endpoint_id": "GET /orders/status/{order_id}",
+                        "method": "GET",
+                        "action": "read",
+                        "auth_required": true
+                      }
+                    ],
+                    "id_sources": [
+                      {
+                        "producer": "GET /orders",
+                        "producer_field": "[].id",
+                        "kind": "resource_id",
+                        "confidence": "medium",
+                        "score": 3
+                      },
+                      {
+                        "producer": "POST /orders",
+                        "producer_field": "id",
+                        "kind": "resource_id",
+                        "confidence": "medium",
+                        "score": 3
+                      }
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "segment": "{order_id}",
+                "path": "/orders/{order_id}",
+                "kind": "item",
+                "resource": "order",
+                "id_param": "order_id",
+                "operations": [
+                  {
+                    "endpoint_id": "GET /orders/{order_id}",
+                    "method": "GET",
+                    "action": "read",
+                    "auth_required": true
+                  }
+                ],
+                "id_sources": [
+                  {
+                    "producer": "GET /orders",
+                    "producer_field": "[].id",
+                    "kind": "resource_id",
+                    "confidence": "medium",
+                    "score": 3
+                  },
+                  {
+                    "producer": "POST /orders",
+                    "producer_field": "id",
+                    "kind": "resource_id",
+                    "confidence": "medium",
+                    "score": 3
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "segment": "profile",
+            "path": "/profile",
+            "kind": "collection",
+            "resource": "profile",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /profile",
+                "method": "GET",
+                "action": "read",
+                "auth_required": true
+              },
+              {
+                "endpoint_id": "PATCH /profile",
+                "method": "PATCH",
+                "action": "update",
+                "auth_required": true
+              },
+              {
+                "endpoint_id": "PUT /profile",
+                "method": "PUT",
+                "action": "update",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "referral-code",
+            "path": "/referral-code",
+            "kind": "collection",
+            "resource": "code",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "GET /referral-code",
+                "method": "GET",
+                "action": "read",
+                "auth_required": true
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "register",
+            "path": "/register",
+            "kind": "action",
+            "resource": null,
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "POST /register",
+                "method": "POST",
+                "action": "create",
+                "auth_required": false
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "reset-password",
+            "path": "/reset-password",
+            "kind": "action",
+            "resource": "password",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "POST /reset-password",
+                "method": "POST",
+                "action": "update",
+                "auth_required": false
+              }
+            ],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "new-password",
+                "path": "/reset-password/new-password",
+                "kind": "action",
+                "resource": "password",
+                "id_param": null,
+                "operations": [
+                  {
+                    "endpoint_id": "POST /reset-password/new-password",
+                    "method": "POST",
+                    "action": "create",
+                    "auth_required": false
+                  }
+                ],
+                "id_sources": [],
+                "children": []
+              }
+            ]
+          },
+          {
+            "segment": "token",
+            "path": "/token",
+            "kind": "collection",
+            "resource": "token",
+            "id_param": null,
+            "operations": [
+              {
+                "endpoint_id": "POST /token",
+                "method": "POST",
+                "action": "create",
+                "auth_required": false
+              }
+            ],
+            "id_sources": [],
+            "children": []
+          },
+          {
+            "segment": "users",
+            "path": "/users",
+            "kind": "namespace",
+            "resource": null,
+            "id_param": null,
+            "operations": [],
+            "id_sources": [],
+            "children": [
+              {
+                "segment": "update_role",
+                "path": "/users/update_role",
+                "kind": "action",
+                "resource": "role",
+                "id_param": null,
+                "operations": [
+                  {
+                    "endpoint_id": "PUT /users/update_role",
+                    "method": "PUT",
+                    "action": "update",
+                    "auth_required": true
+                  }
+                ],
+                "id_sources": [],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "nodes_by_kind": {
+          "namespace": 3,
+          "action": 5,
+          "collection": 9,
+          "item": 3
+        },
+        "items_without_id_source": []
+      }
+    },
+    "endpoints": [
+      {
+        "endpoint_id": "GET /healthcheck",
+        "path": "/healthcheck",
+        "method": "GET",
+        "operation_id": "healthcheck_healthcheck_get",
+        "summary": "Healthcheck",
+        "description": null,
+        "tags": [
+          "healthcheck"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": null
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "GET /menu",
+        "path": "/menu",
+        "method": "GET",
+        "operation_id": "get_menu_menu_get",
+        "summary": "Get Menu",
+        "description": null,
+        "tags": [
+          "menu"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "array",
+              "type_inferred": false,
+              "items": {
+                "type": "object",
+                "type_inferred": false,
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "name": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "price": {
+                    "type": "number",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "category": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "description": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "nullable": true
+                  },
+                  "image_base64": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "price",
+                  "category"
+                ],
+                "nullable": false
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "PUT /menu",
+        "path": "/menu",
+        "method": "PUT",
+        "operation_id": "create_menu_item_menu_put",
+        "summary": "Create Menu Item",
+        "description": null,
+        "tags": [
+          "menu"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "price": {
+                "type": "number",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "category": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "image_url": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "description": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "name",
+              "price",
+              "category"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "201",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "price": {
+                  "type": "number",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "category": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "description": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "image_base64": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "price",
+                "category"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "DELETE /menu/{item_id}",
+        "path": "/menu/{item_id}",
+        "method": "DELETE",
+        "operation_id": "delete_menu_item_menu__item_id__delete",
+        "summary": "Delete Menu Item",
+        "description": null,
+        "tags": [
+          "menu"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [
+          {
+            "name": "item_id",
+            "location": "path",
+            "description": null,
+            "type": "integer",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "204",
+            "description": "Successful Response",
+            "content_type": null,
+            "json_schema": null
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "item_id",
+            "location": "path",
+            "producer": "GET /menu",
+            "producer_field": null,
+            "kind": "path_structure",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer ('/menu') đứng ngay trước {item_id}"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "PUT /menu/{item_id}",
+        "path": "/menu/{item_id}",
+        "method": "PUT",
+        "operation_id": "update_menu_item_menu__item_id__put",
+        "summary": "Update Menu Item",
+        "description": null,
+        "tags": [
+          "menu"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [
+          {
+            "name": "item_id",
+            "location": "path",
+            "description": null,
+            "type": "integer",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "price": {
+                "type": "number",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "category": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "image_url": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "description": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "name",
+              "price",
+              "category"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "price": {
+                  "type": "number",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "category": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "description": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "image_base64": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "price",
+                "category"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "item_id",
+            "location": "path",
+            "producer": "GET /menu",
+            "producer_field": null,
+            "kind": "path_structure",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer ('/menu') đứng ngay trước {item_id}"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "POST /orders",
+        "path": "/orders",
+        "method": "POST",
+        "operation_id": "create_order_orders_post",
+        "summary": "Create Order",
+        "description": null,
+        "tags": [
+          "orders"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "delivery_address": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "phone_number": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "items": {
+                "type": "array",
+                "type_inferred": false,
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "type_inferred": false,
+                  "properties": {
+                    "menu_item_id": {
+                      "type": "integer",
+                      "type_inferred": false,
+                      "nullable": false
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "type_inferred": false,
+                      "nullable": false
+                    }
+                  },
+                  "required": [
+                    "menu_item_id",
+                    "quantity"
+                  ],
+                  "nullable": false
+                },
+                "nullable": false
+              },
+              "coupon_id": {
+                "type": "integer",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "delivery_address",
+              "phone_number"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "201",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "delivery_address": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "phone_number": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "user_id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "items": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "default": [],
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "menu_item_id": {
+                        "type": "integer",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "menu_item_id",
+                      "quantity"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "Pending",
+                    "Preparing",
+                    "OnTheWay",
+                    "Delivered",
+                    "Cancelled"
+                  ],
+                  "nullable": false
+                },
+                "final_price": {
+                  "type": "number",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "delivery_address",
+                "phone_number",
+                "id",
+                "user_id",
+                "status",
+                "final_price"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "menu_item_id",
+            "location": "body",
+            "producer": "GET /menu",
+            "producer_field": "[].id",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'menu' và trả '[].id'",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "coupon_id",
+            "location": "body",
+            "producer": "GET /discount-coupons",
+            "producer_field": "[].id",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'coupon' và trả '[].id'",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /orders",
+        "path": "/orders",
+        "method": "GET",
+        "operation_id": "get_orders_orders_get",
+        "summary": "Get Orders",
+        "description": null,
+        "tags": [
+          "orders"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [
+          {
+            "name": "skip",
+            "location": "query",
+            "description": null,
+            "type": "integer",
+            "format": null,
+            "required": false,
+            "nullable": false,
+            "type_inferred": false,
+            "default": 0,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          },
+          {
+            "name": "limit",
+            "location": "query",
+            "description": null,
+            "type": "integer",
+            "format": null,
+            "required": false,
+            "nullable": false,
+            "type_inferred": false,
+            "default": 100,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "array",
+              "type_inferred": false,
+              "items": {
+                "type": "object",
+                "type_inferred": false,
+                "properties": {
+                  "delivery_address": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "id": {
+                    "type": "integer",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "user_id": {
+                    "type": "integer",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "items": {
+                    "type": "array",
+                    "type_inferred": false,
+                    "default": [],
+                    "items": {
+                      "type": "object",
+                      "type_inferred": false,
+                      "properties": {
+                        "menu_item_id": {
+                          "type": "integer",
+                          "type_inferred": false,
+                          "nullable": false
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "type_inferred": false,
+                          "nullable": false
+                        }
+                      },
+                      "required": [
+                        "menu_item_id",
+                        "quantity"
+                      ],
+                      "nullable": false
+                    },
+                    "nullable": false
+                  },
+                  "status": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "enum": [
+                      "Pending",
+                      "Preparing",
+                      "OnTheWay",
+                      "Delivered",
+                      "Cancelled"
+                    ],
+                    "nullable": false
+                  },
+                  "final_price": {
+                    "type": "number",
+                    "type_inferred": false,
+                    "nullable": false
+                  }
+                },
+                "required": [
+                  "delivery_address",
+                  "phone_number",
+                  "id",
+                  "user_id",
+                  "status",
+                  "final_price"
+                ],
+                "nullable": false
+              },
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /orders/{order_id}",
+        "path": "/orders/{order_id}",
+        "method": "GET",
+        "operation_id": "get_order_orders__order_id__get",
+        "summary": "Get Order",
+        "description": null,
+        "tags": [
+          "orders"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [
+          {
+            "name": "order_id",
+            "location": "path",
+            "description": null,
+            "type": "integer",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "delivery_address": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "phone_number": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "user_id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "items": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "default": [],
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "menu_item_id": {
+                        "type": "integer",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "menu_item_id",
+                      "quantity"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                },
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "enum": [
+                    "Pending",
+                    "Preparing",
+                    "OnTheWay",
+                    "Delivered",
+                    "Cancelled"
+                  ],
+                  "nullable": false
+                },
+                "final_price": {
+                  "type": "number",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "delivery_address",
+                "phone_number",
+                "id",
+                "user_id",
+                "status",
+                "final_price"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "order_id",
+            "location": "path",
+            "producer": "GET /orders",
+            "producer_field": "[].id",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'order' và trả '[].id'",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "order_id",
+            "location": "path",
+            "producer": "POST /orders",
+            "producer_field": "id",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'order' và trả 'id'",
+              "producer là POST (tạo mới)"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /orders/status/{order_id}",
+        "path": "/orders/status/{order_id}",
+        "method": "GET",
+        "operation_id": "get_order_status_orders_status__order_id__get",
+        "summary": "Get Order Status",
+        "description": null,
+        "tags": [
+          "orders"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [
+          {
+            "name": "order_id",
+            "location": "path",
+            "description": null,
+            "type": "integer",
+            "format": null,
+            "required": true,
+            "nullable": false,
+            "type_inferred": false,
+            "default": null,
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "order_id": {
+                  "type": "integer",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "status",
+                "order_id"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "order_id",
+            "location": "path",
+            "producer": "GET /orders",
+            "producer_field": "[].id",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'order' và trả '[].id'",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "order_id",
+            "location": "path",
+            "producer": "POST /orders",
+            "producer_field": "id",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'order' và trả 'id'",
+              "producer là POST (tạo mới)"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /profile",
+        "path": "/profile",
+        "method": "GET",
+        "operation_id": "get_profile_profile_get",
+        "summary": "Get Profile",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "phone_number": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "first_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "last_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "role": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "username",
+                "phone_number",
+                "role"
+              ],
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "PUT /profile",
+        "path": "/profile",
+        "method": "PUT",
+        "operation_id": "update_profile_profile_put",
+        "summary": "Update Profile",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "first_name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "last_name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "phone_number": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "username"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "first_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "last_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "phone_number": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "username"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "username",
+            "location": "body",
+            "producer": "GET /profile",
+            "producer_field": "username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "body",
+            "producer": "POST /register",
+            "producer_field": "username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (username)",
+              "producer là POST (tạo mới)"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "body",
+            "producer": "PATCH /profile",
+            "producer_field": "username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "tên field trùng tên tham số (username)"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "PATCH /profile",
+        "path": "/profile",
+        "method": "PATCH",
+        "operation_id": "patch_profile_profile_patch",
+        "summary": "Patch Profile",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "first_name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "last_name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "phone_number": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "additional_properties": true,
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "phone_number": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "first_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "last_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "role": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "username",
+                "phone_number",
+                "role"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "POST /token",
+        "path": "/token",
+        "method": "POST",
+        "operation_id": "get_token_token_post",
+        "summary": "Get Token",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/x-www-form-urlencoded",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "grant_type": {
+                "type": "string",
+                "type_inferred": false,
+                "pattern": "password",
+                "nullable": true
+              },
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "password": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "scope": {
+                "type": "string",
+                "type_inferred": false,
+                "default": "",
+                "nullable": false
+              },
+              "client_id": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "client_secret": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "username",
+              "password"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "access_token": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "token_type": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "access_token",
+                "token_type"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "POST /register",
+        "path": "/register",
+        "method": "POST",
+        "operation_id": "register_user_register_post",
+        "summary": "Register User",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "password": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "phone_number": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "first_name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              },
+              "last_name": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "username",
+              "password",
+              "phone_number"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "201",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "phone_number": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "first_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "last_name": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": true
+                },
+                "role": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "username",
+                "phone_number",
+                "role"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "POST /reset-password",
+        "path": "/reset-password",
+        "method": "POST",
+        "operation_id": "reset_password_reset_password_post",
+        "summary": "Reset Password",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              }
+            },
+            "required": [
+              "username"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": null
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "POST /reset-password/new-password",
+        "path": "/reset-password/new-password",
+        "method": "POST",
+        "operation_id": "set_new_password_reset_password_new_password_post",
+        "summary": "Set New Password",
+        "description": null,
+        "tags": [
+          "auth"
+        ],
+        "deprecated": false,
+        "auth_required": false,
+        "auth_schemes": [],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "reset_password_code": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "new_password": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              }
+            },
+            "required": [
+              "username",
+              "reset_password_code",
+              "new_password"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": null
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "endpoint_id": "GET /admin/stats/disk",
+        "path": "/admin/stats/disk",
+        "method": "GET",
+        "operation_id": "get_disk_usage_stats_admin_stats_disk_get",
+        "summary": "Get Disk Usage Stats",
+        "description": null,
+        "tags": [
+          "admin"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [
+          {
+            "name": "parameters",
+            "location": "query",
+            "description": null,
+            "type": "string",
+            "format": null,
+            "required": false,
+            "nullable": false,
+            "type_inferred": false,
+            "default": "",
+            "enum": null,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "items": null
+          }
+        ],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "output": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "output"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "PUT /users/update_role",
+        "path": "/users/update_role",
+        "method": "PUT",
+        "operation_id": "update_user_role_users_update_role_put",
+        "summary": "Update User Role",
+        "description": null,
+        "tags": [
+          "users"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              },
+              "role": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              }
+            },
+            "required": [
+              "username",
+              "role"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "role": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "username",
+                "role"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "username",
+            "location": "body",
+            "producer": "GET /profile",
+            "producer_field": "username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (username)",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "body",
+            "producer": "POST /register",
+            "producer_field": "username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 4,
+            "evidence": [
+              "tên field trùng tên tham số (username)",
+              "producer là POST (tạo mới)"
+            ]
+          },
+          {
+            "param": "username",
+            "location": "body",
+            "producer": "PATCH /profile",
+            "producer_field": "username",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "tên field trùng tên tham số (username)"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /referral-code",
+        "path": "/referral-code",
+        "method": "GET",
+        "operation_id": "get_referral_code_endpoint_referral_code_get",
+        "summary": "Get Referral Code Endpoint",
+        "description": "Obtains or creates a referral code for the current user.",
+        "tags": [
+          "referrals"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "POST /apply-referral",
+        "path": "/apply-referral",
+        "method": "POST",
+        "operation_id": "apply_referral_code_apply_referral_post",
+        "summary": "Apply Referral Code",
+        "description": "Referrals can be applied by users to receive discounts.",
+        "tags": [
+          "referrals"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": {
+          "required": true,
+          "description": null,
+          "content_type": "application/json",
+          "other_content_types": [],
+          "json_schema": {
+            "type": "object",
+            "type_inferred": false,
+            "properties": {
+              "referral_code": {
+                "type": "string",
+                "type_inferred": false,
+                "nullable": false
+              }
+            },
+            "required": [
+              "referral_code"
+            ],
+            "nullable": false
+          }
+        },
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "type_inferred": false,
+                  "nullable": false
+                },
+                "discount": {
+                  "type": "number",
+                  "type_inferred": false,
+                  "nullable": false
+                }
+              },
+              "required": [
+                "message",
+                "discount"
+              ],
+              "nullable": false
+            }
+          },
+          {
+            "status_code": "422",
+            "description": "Validation Error",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "object",
+              "type_inferred": false,
+              "properties": {
+                "detail": {
+                  "type": "array",
+                  "type_inferred": false,
+                  "items": {
+                    "type": "object",
+                    "type_inferred": false,
+                    "properties": {
+                      "loc": {
+                        "type": "array",
+                        "type_inferred": false,
+                        "items": {
+                          "type": "string|integer",
+                          "type_inferred": false,
+                          "variants": [
+                            {
+                              "type": "string",
+                              "type_inferred": false,
+                              "nullable": false
+                            },
+                            {
+                              "type": "integer",
+                              "type_inferred": false,
+                              "nullable": false
+                            }
+                          ],
+                          "nullable": false
+                        },
+                        "nullable": false
+                      },
+                      "msg": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      },
+                      "type": {
+                        "type": "string",
+                        "type_inferred": false,
+                        "nullable": false
+                      }
+                    },
+                    "required": [
+                      "loc",
+                      "msg",
+                      "type"
+                    ],
+                    "nullable": false
+                  },
+                  "nullable": false
+                }
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "referral_code",
+            "location": "body",
+            "producer": "GET /referral-code",
+            "producer_field": "code",
+            "kind": "resource_id",
+            "confidence": "medium",
+            "score": 3,
+            "evidence": [
+              "path của producer nói về 'referral' và trả 'code'",
+              "producer là GET danh sách"
+            ]
+          },
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      },
+      {
+        "endpoint_id": "GET /discount-coupons",
+        "path": "/discount-coupons",
+        "method": "GET",
+        "operation_id": "get_discount_coupons_discount_coupons_get",
+        "summary": "Get Discount Coupons",
+        "description": "Retrieve all discount coupons for the current user.",
+        "tags": [
+          "referrals"
+        ],
+        "deprecated": false,
+        "auth_required": true,
+        "auth_schemes": [
+          "OAuth2PasswordBearer"
+        ],
+        "path_params": [],
+        "query_params": [],
+        "header_params": [],
+        "request_body": null,
+        "responses": [
+          {
+            "status_code": "200",
+            "description": "Successful Response",
+            "content_type": "application/json",
+            "json_schema": {
+              "type": "array",
+              "type_inferred": false,
+              "items": {
+                "type": "object",
+                "type_inferred": false,
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "discount_percentage": {
+                    "type": "integer",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "used": {
+                    "type": "boolean",
+                    "type_inferred": false,
+                    "nullable": false
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "format": "date-time",
+                    "nullable": false
+                  },
+                  "used_at": {
+                    "type": "string",
+                    "type_inferred": false,
+                    "format": "date-time",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "discount_percentage",
+                  "used",
+                  "created_at",
+                  "used_at"
+                ],
+                "nullable": false
+              },
+              "nullable": false
+            }
+          }
+        ],
+        "depends_on": [
+          {
+            "param": "Authorization",
+            "location": "header",
+            "producer": "POST /token",
+            "producer_field": "access_token",
+            "kind": "auth_token",
+            "confidence": "high",
+            "score": 5,
+            "evidence": [
+              "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

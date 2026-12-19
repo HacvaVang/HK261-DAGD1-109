@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.fixture
 def context():
     return load_context(
-        ROOT / "prompt_architecture/openapi_ir/response_1796387236965.json",
-        ROOT / "prompt_architecture/output/result_20261215_024635.json",
+        ROOT / "prompt_architecture/response_1796387236965.json",
+        ROOT / "prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json",
     )
 
 
@@ -23,7 +23,7 @@ def test_real_join(context):
     assert len(context.dependency_edges) == 19
     assert not context.unresolved_information
     assert context.actor_pool == []
-    assert sum(len(e["findings"]) for e in context.semantic_results.values()) == 13
+    assert sum(len(e["findings"]) for e in context.semantic_results.values()) == 3
 
 
 @pytest.mark.parametrize("case", ["duplicate", "identity", "dangling"])

@@ -1,0 +1,4646 @@
+{
+  "endpoints": [
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/signup",
+              "observed_value": "POST",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/identity/api/auth/signup",
+              "observed_value": "create",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/signup",
+                "observed_value": "POST",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "/identity/api/auth/signup",
+                "observed_value": "create",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint is a POST method with a create action, which is a standard way to create a new resource. There is no specific indicator for BOLA (Business Object Level Attack) in this endpoint.",
+            "missing_information": [
+              "The endpoint does not have any resource identifiers, so it's not possible to identify a specific resource instance."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "This endpoint is safe from BOLA attacks because it does not have a resource identifier and is used for creating new resources rather than updating existing ones.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [
+                "email",
+                "name",
+                "number",
+                "password"
+              ],
+              "authorized_actor": "anyone",
+              "test_actor": "anyone",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/signup",
+                  "observed_value": "auth_required: false",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/signup",
+        "path": "/identity/api/auth/signup",
+        "method": "POST",
+        "operation_id": "signup",
+        "summary": "Sign up"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "login",
+          "resource_type": "auth",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/login",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/login",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is a POST method but there is no declaration of the request body in the metadata. This is a potential issue as the endpoint expects a JSON body with email and password fields, but the metadata does not specify the request body structure in the API definition.",
+            "missing_information": [
+              "request_body"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The API definition does not properly declare the request body, which could lead to security issues such as missing authentication or incorrect data handling.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email",
+                "password"
+              ],
+              "target_properties": [
+                "email",
+                "password"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/login",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/login",
+        "path": "/identity/api/auth/login",
+        "method": "POST",
+        "operation_id": "login",
+        "summary": "Login"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "forgot_password",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/forget-password",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/forget-password",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint does not have any authentication scheme defined, but it is a critical endpoint that requires user authentication for security purposes. This could lead to unauthorized access and potential security breaches.",
+            "missing_information": [
+              "auth_schemes"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint should have authentication schemes to prevent unauthorized access to user credentials.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "user"
+              ],
+              "target_properties": [
+                "email"
+              ],
+              "authorized_actor": "unauthorized_user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "403 Forbidden",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/forget-password",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/forget-password",
+        "path": "/identity/api/auth/forget-password",
+        "method": "POST",
+        "operation_id": "forgot_password",
+        "summary": "Forgot Password"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "check_otp_v3",
+          "resource_type": "otp",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/v3/check-otp",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/v3/check-otp",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is defined as POST but the auth_required is set to false. This is a misconfiguration as the endpoint should require authentication for OTP validation, but it's not enforced. This could lead to unauthorized access to the OTP validation process.",
+            "missing_information": [
+              "auth_required should be true for OTP validation endpoints"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint should require authentication to prevent unauthorized OTP validation attempts, but it's currently set to false, allowing any user to validate OTPs without authentication.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "POST /identity/api/auth/v3/check-otp"
+              ],
+              "target_properties": [
+                "auth_required"
+              ],
+              "authorized_actor": "unauthorized_user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "should_be_denied",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/v3/check-otp",
+                  "observed_value": "auth_required: false",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/v3/check-otp",
+        "path": "/identity/api/auth/v3/check-otp",
+        "method": "POST",
+        "operation_id": "check_otp_v3",
+        "summary": "Check OTP - Version 3"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "check_otp_v2",
+          "resource_type": "auth",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/v2/check-otp",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/v2/check-otp",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is a POST method but the semantic metadata indicates it should be a GET method for OTP validation. This is a missing declaration of the HTTP method in the endpoint definition.",
+            "missing_information": [
+              "The correct HTTP method for OTP validation should be GET, not POST."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint is misconfigured as a POST method when it should be a GET method for OTP validation, which could lead to unintended behavior or security issues such as data leakage or incorrect authentication flow.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "POST /identity/api/auth/v2/check-otp"
+              ],
+              "target_properties": [
+                "method"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "GET",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/v2/check-otp",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/v2/check-otp",
+        "path": "/identity/api/auth/v2/check-otp",
+        "method": "POST",
+        "operation_id": "check_otp_v2",
+        "summary": "Check OTP - Version 2"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "login_with_token",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/v4.0/user/login-with-token",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/v4.0/user/login-with-token",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is a POST method but it does not have any auth_required or auth_schemes defined, which is a security risk as it could be used for unauthorized access without proper authentication mechanisms.",
+            "missing_information": [
+              "auth_required",
+              "auth_schemes"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint should have authentication mechanisms to prevent unauthorized access to user accounts.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "email",
+                "token"
+              ],
+              "target_properties": [
+                "email",
+                "token"
+              ],
+              "authorized_actor": "anyone",
+              "test_actor": "anyone",
+              "expected_policy": "no_access",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/v4.0/user/login-with-token",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/v4.0/user/login-with-token",
+        "path": "/identity/api/auth/v4.0/user/login-with-token",
+        "method": "POST",
+        "operation_id": "login_with_token",
+        "summary": "Login with email token"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "login_with_token_v2_7",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/auth/v2.7/user/login-with-token",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/auth/v2.7/user/login-with-token",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is a POST method but the operation_id is not correctly declared as a create operation. The operation_id should be 'create' for POST methods to indicate creation of a resource. However, the operation_id is 'login_with_token_v2_7' which is a login action, not a create operation. This is a misclassification of the operation type, which can lead to incorrect handling of the request and potential security issues.",
+            "missing_information": [
+              "The operation_id should be 'create' for POST methods to indicate creation of a resource."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint is misclassified as a login action but is actually intended to be a create operation, which could lead to incorrect handling of the request and potential security issues such as unauthorized access or data leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "POST /identity/api/auth/v2.7/user/login-with-token"
+              ],
+              "target_properties": [
+                "operation_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/auth/v2.7/user/login-with-token",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/auth/v2.7/user/login-with-token",
+        "path": "/identity/api/auth/v2.7/user/login-with-token",
+        "method": "POST",
+        "operation_id": "login_with_token_v2_7",
+        "summary": "Login with email token - v2.7"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "POST /identity/api/v2/user/reset-password",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/reset-password",
+              "observed_value": "email",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/reset-password",
+              "observed_value": "password",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/reset-password",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is a POST request but the operation_id is 'reset_password' which is not a standard CRUD operation. This might indicate a misconfiguration or a non-standard endpoint behavior.",
+            "missing_information": [
+              "The expected CRUD operation for this endpoint should be 'update' for a POST request, but the operation_id is 'reset_password' which is not a standard CRUD operation."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint might be misconfigured and could lead to unexpected behavior or security issues if the operation_id does not match the actual operation performed by the endpoint.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "POST /identity/api/v2/user/reset-password"
+              ],
+              "target_properties": [
+                "operation_id",
+                "method"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should be able to reset password",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/reset-password",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/reset-password",
+                "observed_value": "email",
+                "evidence_type": "missing_declaration"
+              },
+              {
+                "source_path": "POST /identity/api/v2/user/reset-password",
+                "observed_value": "password",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The request body contains 'email' and 'password' fields, but there is no explicit declaration of these fields in the endpoint's semantic metadata. This could lead to security issues such as information leakage or unauthorized access if the fields are not properly validated.",
+            "missing_information": [
+              "The endpoint should declare the required fields in the request body to ensure proper validation and security.",
+              "The 'email' field is used to identify the user, but it is not clear if it is properly validated against the user's email address in the system."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint might be vulnerable to information leakage or unauthorized access if the 'email' and 'password' fields are not properly validated and secured.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "POST /identity/api/v2/user/reset-password"
+              ],
+              "target_properties": [
+                "request_body"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should be able to reset password",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/reset-password",
+                  "observed_value": "email",
+                  "evidence_type": "missing_declaration"
+                },
+                {
+                  "source_path": "POST /identity/api/v2/user/reset-password",
+                  "observed_value": "password",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/reset-password",
+        "path": "/identity/api/v2/user/reset-password",
+        "method": "POST",
+        "operation_id": "reset_password",
+        "summary": "Reset Password"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "change_email",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "POST /identity/api/v2/user/change-email",
+              "observed_value": "Sends token to new email",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/change-email",
+              "observed_value": "new_email",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/change-email",
+              "observed_value": "old_email",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/change-email",
+                "observed_value": "Sends token to new email",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint description indicates that it sends a token to the new email, which implies that the user needs to verify the new email address before proceeding with the change. This is a common security practice to prevent unauthorized changes of email addresses. However, the endpoint does not explicitly mention any verification step or token validation, which could be a potential security risk if the implementation does not include proper token validation mechanisms. The absence of a token validation step in the endpoint description suggests that the implementation might not be secure enough to prevent unauthorized email changes.",
+            "missing_information": [
+              "Token validation mechanism",
+              "Verification step for new email"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint might not have a proper token validation step, allowing unauthorized users to change email addresses without verification.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "new_email",
+                "old_email"
+              ],
+              "target_properties": [
+                "token_validation"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should validate the token before allowing the email change.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/change-email",
+                  "observed_value": "Sends token to new email",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/change-email",
+        "path": "/identity/api/v2/user/change-email",
+        "method": "POST",
+        "operation_id": "change_email",
+        "summary": "Change user email"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "update",
+          "resource_type": "email",
+          "resource_identifiers": [
+            {
+              "name": "old_email",
+              "location": "body",
+              "source_path": "body.old_email"
+            },
+            {
+              "name": "new_email",
+              "location": "body",
+              "source_path": "body.new_email"
+            },
+            {
+              "name": "token",
+              "location": "body",
+              "source_path": "body.token"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "body.old_email",
+              "observed_value": "Einar.Swaniawski@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "body.new_email",
+              "observed_value": "Danielle.Ankunding@example.com",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "body.token",
+              "observed_value": "T9O2s6i3C7o2E8l7X5Y4",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "body.old_email",
+                "observed_value": "Einar.Swaniawski@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires a token for email verification, but the token is not validated against the user's email. The token should be validated to ensure it matches the user's email address to prevent token reuse or impersonation attacks.",
+            "missing_information": [
+              "The token validation mechanism"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The token is not validated against the user's email address, allowing token reuse or impersonation attacks.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "old_email"
+              ],
+              "target_properties": [
+                "email"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The token should be validated against the user's email address to prevent token reuse or impersonation attacks.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "body.old_email",
+                  "observed_value": "Einar.Swaniawski@example.com",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "body.new_email",
+                "observed_value": "Danielle.Ankunding@example.com",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint does not validate the new email address against the user's existing email or domain restrictions. This could lead to email address spoofing or phishing attacks.",
+            "missing_information": [
+              "Email domain validation",
+              "Existing email validation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The new email address is not validated against the user's existing email or domain restrictions, allowing email address spoofing or phishing attacks.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "new_email"
+              ],
+              "target_properties": [
+                "email"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The new email address should be validated against the user's existing email or domain restrictions to prevent email address spoofing or phishing attacks.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "body.new_email",
+                  "observed_value": "Danielle.Ankunding@example.com",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "body.token",
+                "observed_value": "T9O2s6i3C7o2E8l7X5Y4",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The token is not validated for expiration or uniqueness. This could lead to token reuse or session hijacking attacks.",
+            "missing_information": [
+              "Token expiration time",
+              "Token uniqueness"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The token is not validated for expiration or uniqueness, allowing token reuse or session hijacking attacks.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "token"
+              ],
+              "target_properties": [
+                "token"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The token should be validated for expiration and uniqueness to prevent token reuse or session hijacking attacks.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "body.token",
+                  "observed_value": "T9O2s6i3C7o2E8l7X5Y4",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/verify-email-token",
+        "path": "/identity/api/v2/user/verify-email-token",
+        "method": "POST",
+        "operation_id": "verify_email_token",
+        "summary": "Verify Email Token"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "id",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint does not have any specific identifier in the path or query parameters, but the response includes a user ID which is typically used as a resource identifier. This could indicate that the endpoint is not properly secured against unauthorized access to user data, as the user ID is exposed in the response without proper authorization checks for the specific user.",
+            "missing_information": [
+              "The endpoint should have a user ID in the path or query parameters to ensure that the response is specific to the authenticated user."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint is not properly secured against unauthorized access to user data, as the user ID is exposed in the response without proper authorization checks for the specific user.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user_id_must_match",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/user/dashboard",
+        "path": "/identity/api/v2/user/dashboard",
+        "method": "GET",
+        "operation_id": "get_dashboard",
+        "summary": "Get user dashboard data"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "profile_picture",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/v2/user/pictures",
+              "observed_value": "POST",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/identity/api/v2/user/pictures",
+              "observed_value": "multipart/form-data",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/v2/user/pictures",
+                "observed_value": "multipart/form-data",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses multipart/form-data for request body, which is not a standard JSON format. This could indicate a potential issue with the API's handling of file uploads, but it does not directly indicate a security vulnerability like BOLA (Bypass of Login Authentication).",
+            "missing_information": [
+              "The specific security implications of using multipart/form-data in this context"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The use of multipart/form-data might lead to a bypass of authentication if the API does not properly validate the request body, but this is speculative without more context.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "user"
+              ],
+              "target_properties": [
+                "profile_picture"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user can update their profile picture",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/v2/user/pictures",
+                  "observed_value": "POST",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/pictures",
+        "path": "/identity/api/v2/user/pictures",
+        "method": "POST",
+        "operation_id": "update_profile_pic",
+        "summary": "Update user profile picture"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            },
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "POST /identity/api/v2/user/videos"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "video_id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/videos",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "video_id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint POST /identity/api/v2/user/videos is expected to create a new video resource. However, the endpoint does not declare a video_id in its response, which is required by the GET /identity/api/v2/user/dashboard endpoint to list user videos. This creates a potential issue where the client cannot identify the newly created video in the user's dashboard without a video_id.",
+            "missing_information": [
+              "video_id"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The client needs to have a video_id to list the newly created video in the user's dashboard. Without this, the client cannot track the newly created video in the user's dashboard, which could lead to data inconsistency or loss of functionality.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/videos",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint POST /identity/api/v2/user/videos is expected to create a new video resource. However, the endpoint does not declare an id in its response, which is required by the GET /identity/api/v2/user/videos/{video_id} endpoint to identify the video. This creates a potential issue where the client cannot identify the newly created video in the user's dashboard without an id.",
+            "missing_information": [
+              "id"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The client needs to have an id to identify the newly created video. Without this, the client cannot track the newly created video in the user's dashboard, which could lead to data inconsistency or loss of functionality.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/videos",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/user/videos",
+        "path": "/identity/api/v2/user/videos",
+        "method": "POST",
+        "operation_id": "upload_profile_video",
+        "summary": "Upload User profile video"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            },
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "POST /identity/api/v2/user/videos"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "video_id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/videos",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "video_id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint GET /identity/api/v2/user/videos/{video_id} uses video_id as a path parameter, but the producer GET /identity/api/v2/user/dashboard does not declare video_id as a field in its response. This indicates that the video_id is not properly declared in the dashboard response, which could lead to incorrect assumptions about the resource identity.",
+            "missing_information": [
+              "The dashboard response should include a field named video_id to be used as the resource identifier for videos."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The video_id is not properly declared in the dashboard response, which could lead to incorrect assumptions about the resource identity and potential security issues such as unauthorized access to videos by users who do not have the video_id in their dashboard response.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "video_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should be able to access their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/videos",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint GET /identity/api/v2/user/videos/{video_id} uses video_id as a path parameter, but the producer POST /identity/api/v2/user/videos does not declare id as a field in its response. This indicates that the id field is not properly declared in the video creation response, which could lead to incorrect assumptions about the resource identity.",
+            "missing_information": [
+              "The video creation response should include a field named id to be used as the resource identifier for videos."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The id field is not properly declared in the video creation response, which could lead to incorrect assumptions about the resource identity and potential security issues such as unauthorized access to videos by users who do not have the video_id in their dashboard response.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "video_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should be able to access their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/videos",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/user/videos/{video_id}",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "method": "GET",
+        "operation_id": "get_profile_video",
+        "summary": "Get User Profile Video"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update_profile_video",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            },
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "POST /identity/api/v2/user/videos"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "video_id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/videos",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "video_id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint PUT /identity/api/v2/user/videos/{video_id} uses video_id as a path parameter, but the GET /identity/api/v2/user/dashboard endpoint does not declare video_id as a field in its response. This indicates that the video_id is not properly declared in the dashboard response, which could lead to incorrect video_id being used in the update operation.",
+            "missing_information": [
+              "video_id field in GET /identity/api/v2/user/dashboard response"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The video_id field is not properly declared in the dashboard response, which could lead to incorrect video_id being used in the update operation, potentially causing unauthorized access or data corruption.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "video_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/videos",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint PUT /identity/api/v2/user/videos/{video_id} uses video_id as a path parameter, but the POST /identity/api/v2/user/videos endpoint does not declare id as a field in its response. This indicates that the id field is not properly declared in the video creation response, which could lead to incorrect video_id being used in the update operation.",
+            "missing_information": [
+              "id field in POST /identity/api/v2/user/videos response"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The id field is not properly declared in the video creation response, which could lead to incorrect video_id being used in the update operation, potentially causing unauthorized access or data corruption.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/videos",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "PUT /identity/api/v2/user/videos/{video_id}",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "method": "PUT",
+        "operation_id": "update_profile_video",
+        "summary": "Update User Profile Video by video_id"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            },
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "POST /identity/api/v2/user/videos"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "video_id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/videos",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "video_id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint DELETE /identity/api/v2/user/videos/{video_id} uses video_id as a path parameter, but the GET /identity/api/v2/user/dashboard endpoint does not declare video_id as a field in its response. This indicates that the video_id is not properly declared in the user dashboard response, which could lead to incorrect video_id being used for deletion.",
+            "missing_information": [
+              "video_id field in GET /identity/api/v2/user/dashboard response"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The video_id field is not properly declared in the user dashboard response, which could lead to incorrect video_id being used for deletion. This could result in unauthorized deletion of videos or deletion of videos that do not belong to the user.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "video_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should be able to delete their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/videos",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint DELETE /identity/api/v2/user/videos/{video_id} uses video_id as a path parameter, but the POST /identity/api/v2/user/videos endpoint does not declare id as a field in its response. This indicates that the id field is not properly declared in the video creation response, which could lead to incorrect video_id being used for deletion.",
+            "missing_information": [
+              "id field in POST /identity/api/v2/user/videos response"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The id field is not properly declared in the video creation response, which could lead to incorrect video_id being used for deletion. This could result in unauthorized deletion of videos or deletion of videos that do not belong to the user.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "video_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should be able to delete their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/videos",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "DELETE /identity/api/v2/user/videos/{video_id}",
+        "path": "/identity/api/v2/user/videos/{video_id}",
+        "method": "DELETE",
+        "operation_id": "delete_profile_video",
+        "summary": "Delete Profile Video by video_id"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "convert_profile_video",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "query",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            },
+            {
+              "name": "video_id",
+              "location": "query",
+              "source_path": "POST /identity/api/v2/user/videos"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "video_id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/videos",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "video_id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a query parameter `video_id` that is not declared in the `GET /identity/api/v2/user/dashboard` endpoint. This indicates that the `video_id` might be a resource identifier that is not properly declared in the dashboard endpoint, leading to potential resource identification issues.",
+            "missing_information": [
+              "The `video_id` parameter should be declared in the `GET /identity/api/v2/user/dashboard` endpoint as a query parameter or path parameter to ensure proper resource identification."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The `video_id` parameter is not properly declared in the dashboard endpoint, which could lead to resource identification issues and potential security vulnerabilities such as unauthorized access to videos or resource leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "resource_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user can access their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/videos",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a query parameter `video_id` that is not declared in the `POST /identity/api/v2/user/videos` endpoint. This indicates that the `video_id` might be a resource identifier that is not properly declared in the videos creation endpoint, leading to potential resource identification issues.",
+            "missing_information": [
+              "The `video_id` parameter should be declared in the `POST /identity/api/v2/user/videos` endpoint as a query parameter or path parameter to ensure proper resource identification."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The `video_id` parameter is not properly declared in the videos creation endpoint, which could lead to resource identification issues and potential security vulnerabilities such as unauthorized access to videos or resource leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "resource_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user can access their own videos",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/videos",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/user/videos/convert_video",
+        "path": "/identity/api/v2/user/videos/convert_video",
+        "method": "GET",
+        "operation_id": "convert_profile_video",
+        "summary": "Convert Profile Video"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "admin_delete_profile_video",
+          "resource_type": "video",
+          "resource_identifiers": [
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "GET /identity/api/v2/user/dashboard"
+            },
+            {
+              "name": "video_id",
+              "location": "path",
+              "source_path": "POST /identity/api/v2/user/videos"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "GET /identity/api/v2/user/dashboard",
+              "observed_value": "video_id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /identity/api/v2/user/videos",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/user/dashboard",
+                "observed_value": "video_id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint DELETE /identity/api/v2/admin/videos/{video_id} uses video_id from the path, but the GET /identity/api/v2/user/dashboard endpoint does not declare video_id as a resource identifier. This could lead to unauthorized access if the video_id is not properly validated against the user's resources.",
+            "missing_information": [
+              "video_id should be validated against the user's resources"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The video_id parameter is not properly validated against the user's resources, which could allow an attacker to delete videos that they are not authorized to delete (e.g., videos belonging to other users).",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "user_id"
+              ],
+              "authorized_actor": "admin",
+              "test_actor": "attacker",
+              "expected_policy": "video_id must belong to the current user",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /identity/api/v2/user/videos",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint DELETE /identity/api/v2/admin/videos/{video_id} uses video_id from the path, but the POST /identity/api/v2/user/videos endpoint does not declare id as a resource identifier. This could lead to unauthorized access if the video_id is not properly validated against the user's resources.",
+            "missing_information": [
+              "id should be validated against the user's resources"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The video_id parameter is not properly validated against the user's resources, which could allow an attacker to delete videos that they are not authorized to delete (e.g., videos belonging to other users).",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "video_id"
+              ],
+              "target_properties": [
+                "user_id"
+              ],
+              "authorized_actor": "admin",
+              "test_actor": "attacker",
+              "expected_policy": "video_id must belong to the current user",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /identity/api/v2/user/videos",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "DELETE /identity/api/v2/admin/videos/{video_id}",
+        "path": "/identity/api/v2/admin/videos/{video_id}",
+        "method": "DELETE",
+        "operation_id": "admin_delete_profile_video",
+        "summary": "Delete Profile Video Admin"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "vehicle",
+          "resource_identifiers": [
+            {
+              "name": "uuid",
+              "location": "path",
+              "source_path": "/identity/api/v2/vehicle/vehicles"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/v2/vehicle/vehicles",
+              "observed_value": "uuid",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/v2/vehicle/vehicles",
+                "observed_value": "uuid",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint does not have any specific identifier in the path or query parameters, but the response includes a 'uuid' field which is used as an identifier for vehicles. This suggests that the endpoint might be returning a list of vehicles without proper authentication or authorization checks for the vehicle identifiers.",
+            "missing_information": [
+              "The endpoint does not have a way to identify which vehicle the user owns, so it might be returning all vehicles in the system, not just the user's vehicles."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint might be returning all vehicles in the system, not just the user's vehicles, leading to potential data leakage and unauthorized access to vehicles that belong to other users.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "uuid"
+              ],
+              "target_properties": [
+                "uuid"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "user should only see their own vehicles",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/v2/user/dashboard",
+                  "observed_value": "video_id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/vehicle/vehicles",
+        "path": "/identity/api/v2/vehicle/vehicles",
+        "method": "GET",
+        "operation_id": "get_vehicles",
+        "summary": "Get user vehicles"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "add_vehicle",
+          "resource_type": "vehicle",
+          "resource_identifiers": [
+            {
+              "name": "vin",
+              "location": "body",
+              "source_path": "body.vin"
+            },
+            {
+              "name": "pincode",
+              "location": "body",
+              "source_path": "body.pincode"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "body.vin",
+              "observed_value": "0IOJO38SMVL663989",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "body.pincode",
+              "observed_value": "9896",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "body.vin",
+                "observed_value": "0IOJO38SMVL663989",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The VIN (Vehicle Identification Number) is a unique identifier for vehicles. The specification value '0IOJO38SMVL663989' is a valid VIN format. However, the endpoint does not validate the VIN format before processing. This could allow an attacker to submit invalid VINs that might not be properly validated, leading to potential security issues such as creating vehicles with invalid VINs that could be exploited for fraud or other malicious activities.",
+            "missing_information": [
+              "VIN format validation",
+              "Validation of VIN against a database of existing vehicles"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint does not validate the VIN format before processing, which could allow attackers to submit invalid VINs that might not be properly validated, leading to potential security issues such as creating vehicles with invalid VINs that could be exploited for fraud or other malicious activities.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vin"
+              ],
+              "target_properties": [
+                "vin"
+              ],
+              "authorized_actor": "attacker",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should validate the VIN format before processing",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "body.vin",
+                  "observed_value": "0IOJO38SMVL663989",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "body.pincode",
+                "observed_value": "9896",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The pincode is a numeric code that is used for vehicle authentication. The specification value '9896' is a valid pincode format. However, the endpoint does not validate the pincode format before processing. This could allow an attacker to submit invalid pincodes that might not be properly validated, leading to potential security issues such as creating vehicles with invalid pincodes that could be exploited for unauthorized access.",
+            "missing_information": [
+              "Pincode format validation",
+              "Validation of pincode against a database of existing vehicles"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint does not validate the pincode format before processing, which could allow attackers to submit invalid pincodes that might not be properly validated, leading to potential security issues such as creating vehicles with invalid pincodes that could be exploited for unauthorized access.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "pincode"
+              ],
+              "target_properties": [
+                "pincode"
+              ],
+              "authorized_actor": "attacker",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should validate the pincode format before processing",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "body.pincode",
+                  "observed_value": "9896",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/vehicle/add_vehicle",
+        "path": "/identity/api/v2/vehicle/add_vehicle",
+        "method": "POST",
+        "operation_id": "add_vehicle",
+        "summary": "Add the user vehicle"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "vehicle",
+          "resource_identifiers": [
+            {
+              "name": "vehicleId",
+              "location": "path",
+              "source_path": "path"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /community/api/v2/community/posts/recent",
+              "observed_value": "[].author.vehicleid",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /identity/api/v2/vehicle/vehicles",
+              "observed_value": "[].uuid",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /community/api/v2/community/posts",
+              "observed_value": "author.vehicleid",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /community/api/v2/community/posts/{postId}/comment",
+              "observed_value": "author.vehicleid",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /community/api/v2/community/posts/{postId}",
+              "observed_value": "author.vehicleid",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /community/api/v2/community/posts/recent",
+                "observed_value": "[].author.vehicleid",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a vehicleId from a path parameter, but the observed value from the producer (GET /community/api/v2/community/posts/recent) is [].author.vehicleid, which is not directly the vehicleId but a nested field. This indicates that the vehicleId is not properly validated as a UUID but is instead a nested field from a post's author. This could lead to an invalid vehicleId being used, as the vehicleId in the path is expected to be a UUID but the producer returns a nested field that may not be a UUID.",
+            "missing_information": [
+              "The vehicleId in the path should be validated as a UUID before being used in the endpoint."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vehicleId in the path is not properly validated as a UUID but is instead a nested field from a post's author, which could lead to an invalid vehicleId being used. This could allow an attacker to provide a vehicleId that is not a valid UUID, leading to potential security issues such as unauthorized access or data leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "vehicleId"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "vehicleId must be a valid UUID",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /community/api/v2/community/posts/recent",
+                  "observed_value": "[].author.vehicleid",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                "observed_value": "[].uuid",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a vehicleId from a path parameter, but the observed value from the producer (GET /identity/api/v2/vehicle/vehicles) is [].uuid, which is not directly the vehicleId but a nested field. This indicates that the vehicleId is not properly validated as a UUID but is instead a nested field from a vehicle list. This could lead to an invalid vehicleId being used, as the vehicleId in the path is expected to be a UUID but the producer returns a nested field that may not be a UUID.",
+            "missing_information": [
+              "The vehicleId in the path should be validated as a UUID before being used in the endpoint."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vehicleId in the path is not properly validated as a UUID but is instead a nested field from a vehicle list, which could lead to an invalid vehicleId being used. This could allow an attacker to provide a vehicleId that is not a valid UUID, leading to potential security issues such as unauthorized access or data leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "vehicleId"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "vehicleId must be a valid UUID",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                  "observed_value": "[].uuid",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "POST /community/api/v2/community/posts",
+                "observed_value": "author.vehicleid",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a vehicleId from a path parameter, but the observed value from the producer (POST /community/api/v2/community/posts) is author.vehicleid, which is not directly the vehicleId but a nested field. This indicates that the vehicleId is not properly validated as a UUID but is instead a nested field from a post's author. This could lead to an invalid vehicleId being used, as the vehicleId in the path is expected to be a UUID but the producer returns a nested field that may not be a UUID.",
+            "missing_information": [
+              "The vehicleId in the path should be validated as a UUID before being used in the endpoint."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vehicleId in the path is not properly validated as a UUID but is instead a nested field from a post's author, which could lead to an invalid vehicleId being used. This could allow an attacker to provide a vehicleId that is not a valid UUID, leading to potential security issues such as unauthorized access or data leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "vehicleId"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "vehicleId must be a valid UUID",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /community/api/v2/community/posts",
+                  "observed_value": "author.vehicleid",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /identity/api/v2/vehicle/{vehicleId}/location",
+        "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+        "method": "GET",
+        "operation_id": "get_location",
+        "summary": "Get Vehicle Location"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "resend_email",
+          "resource_type": "vehicle",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/identity/api/v2/vehicle/resend_email",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/identity/api/v2/vehicle/resend_email",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint does not have a declared resource identifier (id) in the request body or path parameters, which is required for resource identification in a CRUD operation. This could lead to security issues such as unauthorized access or data leakage.",
+            "missing_information": [
+              "resource_id"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint is intended to resend vehicle details email, but it does not have a resource identifier to uniquely identify the vehicle. This could allow an attacker to resend emails for any vehicle, leading to potential data leakage or unauthorized actions.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "vehicleId"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "no_access",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/identity/api/v2/vehicle/resend_email",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /identity/api/v2/vehicle/resend_email",
+        "path": "/identity/api/v2/vehicle/resend_email",
+        "method": "POST",
+        "operation_id": "vehicle_resend_email",
+        "summary": "Resend Vehicle Details Email"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "post",
+          "resource_identifiers": [
+            {
+              "name": "postId",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "postId",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "postId",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires a specific post identifier (postId) from client, but no explicit ownership check is defined in the resource tree or IR. The resource tree shows that vehicleId is used as an identifier across multiple operations, but there's no clear ownership policy for posts.",
+            "missing_information": [
+              "Ownership policy for posts",
+              "Explicit authorization check for post access"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access a post without proper ownership validation, as the system uses vehicleId as an identifier but does not enforce post ownership checks.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "postId"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "Post must be owned by the authenticated user",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[2].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication, but the resource tree does not define specific role-based permissions for post access. The login endpoint returns a role (ROLE_USER, ROLE_MECHANIC, ROLE_ADMIN), but no explicit authorization checks are defined for post operations.",
+            "missing_information": [
+              "Role-based authorization policy for posts",
+              "Specific permissions for post access"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The system may allow unauthorized users to access posts, as the role information from login is not enforced at the post access level.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have permission to read posts",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response includes sensitive user information (email, vehicleid) without explicit authorization checks. The vehicleid is used as an identifier across multiple operations, but there's no clear ownership policy for user data in posts.",
+            "missing_information": [
+              "Authorization for user data in posts",
+              "Specific permissions for vehicleid in posts"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access sensitive user information (email, vehicleid) without proper authorization, as the system does not enforce data-level permissions for posts.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "postId"
+              ],
+              "target_properties": [
+                "author.email",
+                "author.vehicleid"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have permission to read author email and vehicleid",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "GET /community/api/v2/community/posts/{postId}",
+        "path": "/community/api/v2/community/posts/{postId}",
+        "method": "GET",
+        "operation_id": "get_post",
+        "summary": "Get Post"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "post",
+          "resource_identifiers": [
+            {
+              "name": "id",
+              "location": "response",
+              "source_path": "responses[0].json_schema.properties.id"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "responses[0].json_schema.properties.author",
+              "observed_value": "author",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.content",
+              "observed_value": "content",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.title",
+              "observed_value": "title",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.author.vehicleid",
+                "observed_value": "vehicleid",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint creates a post with an author object that contains a vehicleid field. This vehicleid is used as an identifier for the user's vehicle in the system. The resource tree shows that vehicleid is linked to user profiles through the community API, but the authorization does not explicitly check the vehicleid against the user's ownership.",
+            "missing_information": [
+              "The specific ownership policy for vehicleid in the context of user posts",
+              "How the vehicleid is validated against the user's identity"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could create a post with a vehicleid that belongs to another user, bypassing authorization checks for vehicle ownership.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "vehicleid"
+              ],
+              "target_properties": [
+                "author"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "vehicleid must belong to the authenticated user",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].id_sources",
+                  "observed_value": "vehicleid",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "endpoint_id",
+                "observed_value": "POST /community/api/v2/community/posts",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint creates a post, which is a privileged operation that requires authentication. However, the authorization does not explicitly check if the user has permission to create posts in the community forum.",
+            "missing_information": [
+              "The specific permissions required for creating posts",
+              "The role-based authorization policy for post creation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with a valid token could create posts without having the necessary permissions to create posts in the community forum.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "user must have permission to create posts",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].operations",
+                  "observed_value": "create",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint returns an author object with sensitive fields like vehicleid, email, and nickname. The authorization does not explicitly check if the user has permission to expose these fields in the response.",
+            "missing_information": [
+              "The specific permissions required for exposing author details",
+              "The role-based authorization policy for author details"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could create a post with sensitive author details that are exposed without proper authorization checks.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "author"
+              ],
+              "target_properties": [
+                "vehicleid",
+                "email",
+                "nickname"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "author details must be visible only to authorized users",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.author",
+                  "observed_value": "author",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/community/posts",
+        "path": "/community/api/v2/community/posts",
+        "method": "POST",
+        "operation_id": "create_post",
+        "summary": "Create Post"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UNKNOWN",
+          "action": "UNKNOWN",
+          "resource_type": "UNKNOWN",
+          "resource_identifiers": [
+            {
+              "name": "postId",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "UNKNOWN",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "postId",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "postId",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires a post ID in path parameter, but the resource tree shows that vehicleId is used as an identifier across multiple operations. This suggests potential object-level authorization issues where the post ID might not be properly validated against the user's ownership.",
+            "missing_information": [
+              "How the post ID is validated against user ownership",
+              "Whether the vehicleId is linked to the user's ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could use a post ID from another user's post to comment on a post they don't own.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "postId"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "The post ID should be validated against the user's ownership",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[1].children[0].children[0].children[0].id_sources",
+                  "observed_value": "resource_id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[2].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint depends on the login endpoint for authentication, but the resource tree shows that vehicleId is used as an identifier across multiple operations. This suggests potential function-level authorization issues where the login endpoint might not properly validate the user's role.",
+            "missing_information": [
+              "How the login endpoint validates user roles",
+              "Whether the vehicleId is linked to the user's role"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could use a token from a different user to comment on posts without proper role validation.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "The token should be validated against the user's role",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[2].producer_field",
+                  "observed_value": "token",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes an author object with vehicleid, email, and other sensitive information. This suggests potential property-level authorization issues where the author information might not be properly validated against the user's ownership.",
+            "missing_information": [
+              "How the author information is validated against user ownership",
+              "Whether the vehicleid is linked to the user's ownership"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could access sensitive author information without proper ownership validation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [],
+              "target_properties": [
+                "author"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "The author information should be validated against the user's ownership",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.author",
+                  "observed_value": "author",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/community/posts/{postId}/comment",
+        "path": "/community/api/v2/community/posts/{postId}/comment",
+        "method": "POST",
+        "operation_id": "post_comment",
+        "summary": "Post Comment"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "post",
+          "resource_identifiers": [
+            {
+              "name": "limit",
+              "location": "query",
+              "source_path": "query_params[0].name"
+            },
+            {
+              "name": "offset",
+              "location": "query",
+              "source_path": "query_params[1].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "query_params[0].name",
+              "observed_value": "limit",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "query_params[1].name",
+              "observed_value": "offset",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "query_params[0].name",
+                "observed_value": "limit",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "query_params[1].name",
+                "observed_value": "offset",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses query parameters 'limit' and 'offset' to paginate posts. The resource tree shows that 'posts' are a collection with 'id_sources' linking to 'vehicleid' from community posts. This suggests potential object-level authorization issues where the vehicleId from the user's profile might be used to access posts without proper authorization.",
+            "missing_information": [
+              "How the vehicleId is validated against the user's profile",
+              "Authorization policy for accessing posts based on vehicleId"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could use the vehicleId from their profile to access posts that they are not authorized to see, bypassing the authorization check.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "posts"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "The vehicleId should be validated against the user's profile before accessing posts",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[0].children[0].children[0].children[0].id_sources",
+                  "observed_value": "vehicleid",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "Authorization",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication via Bearer token, but the resource tree shows that the 'vehicleId' is used as an identifier for posts. This suggests potential function-level authorization issues where the token might not properly validate the vehicleId against the user's profile.",
+            "missing_information": [
+              "How the token is validated against the user's profile",
+              "Authorization policy for vehicleId in the token"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The authentication token might not be properly validated against the user's profile, allowing unauthorized access to posts.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vehicleId"
+              ],
+              "target_properties": [
+                "posts"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "The token should be validated against the user's profile to ensure vehicleId matches",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "POST /identity/api/auth/login",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.items.properties.author",
+                "observed_value": "author",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].json_schema.items.properties.author.properties.vehicleid",
+                "observed_value": "vehicleid",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes a nested 'author' object with a 'vehicleid' field. This field is used as an identifier for posts in the resource tree, suggesting potential unauthorized property disclosure where the vehicleid is exposed without proper authorization.",
+            "missing_information": [
+              "How the vehicleid is used in the authorization process",
+              "Whether vehicleid is sensitive data"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vehicleid field in the author object might be disclosed without proper authorization, allowing attackers to infer vehicle information.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "vehicleid"
+              ],
+              "target_properties": [
+                "author"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "The vehicleid should be protected with proper authorization",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "resource_tree.root.children[0].children[0].children[0].children[0].id_sources",
+                  "observed_value": "vehicleid",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /community/api/v2/community/posts/recent",
+        "path": "/community/api/v2/community/posts/recent",
+        "method": "GET",
+        "operation_id": "get_recent_posts",
+        "summary": "Get Recent Posts"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "coupon",
+          "resource_identifiers": [
+            {
+              "name": "coupon_code",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.coupon_code"
+            },
+            {
+              "name": "amount",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.amount"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.coupon_code",
+              "observed_value": "TRAC075",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.amount",
+              "observed_value": "75",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.coupon_code",
+                "observed_value": "TRAC075",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint creates a coupon with coupon_code as identifier. No ownership check on coupon_code from the user's perspective.",
+            "missing_information": [
+              "How coupon_code is generated and validated",
+              "Ownership policy for coupon_code"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "User can create coupons with arbitrary coupon_code without ownership validation.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "coupon_code"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "coupon_code should be validated against a specific set of rules",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_schemes",
+                "observed_value": [
+                  "bearerAuth"
+                ],
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication but does not specify role-based authorization for coupon creation.",
+            "missing_information": [
+              "Role-based authorization policy for coupon creation",
+              "Which roles are allowed to create coupons"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Users with insufficient roles may create coupons without proper authorization.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "Only specific roles should be allowed to create coupons",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.amount",
+                "observed_value": "75",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint accepts 'amount' as a string in request body, which may not be validated for numeric values.",
+            "missing_information": [
+              "Validation for numeric values of amount",
+              "How amount is stored and used in the system"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "User can create coupons with non-numeric amount values without validation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [],
+              "target_properties": [
+                "amount"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "Amount should be a numeric value",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/coupon/new-coupon",
+        "path": "/community/api/v2/coupon/new-coupon",
+        "method": "POST",
+        "operation_id": "add_new_coupon",
+        "summary": "Add a New Coupon"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "validate",
+          "resource_type": "coupon",
+          "resource_identifiers": [
+            {
+              "name": "coupon_code",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.coupon_code"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.coupon_code",
+              "observed_value": "coupon_code",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.coupon_code",
+                "observed_value": "coupon_code",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires coupon_code from client to validate coupon, but no object-level authorization is defined for coupon resources in the Resource Tree. The Resource Tree shows coupon resources are managed under a namespace without explicit ownership checks.",
+            "missing_information": [
+              "Ownership policy for coupon resources",
+              "How coupon ownership is determined"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could validate a coupon code without proper ownership checks, potentially accessing coupons they are not authorized to validate.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "coupon_code"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "POST /identity/api/auth/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint depends on the login endpoint for authentication, but the Resource Tree does not define a specific function-level authorization policy for coupon validation. The function 'validate_coupon' may require additional permissions beyond basic authentication.",
+            "missing_information": [
+              "Function-level authorization policy for coupon validation",
+              "Required permissions for coupon validation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The coupon validation function may be accessible without proper role-based authorization, allowing unauthorized users to validate coupons.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.amount",
+                "observed_value": "amount",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes sensitive properties like 'amount' which may be exposed without proper authorization. The endpoint does not define granular property-level access controls for coupon validation.",
+            "missing_information": [
+              "Authorization policy for 'amount' property",
+              "Whether 'amount' is sensitive data"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "The 'amount' property of a coupon may be disclosed to unauthorized users during validation, potentially leading to financial exposure.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [],
+              "target_properties": [
+                "amount"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /community/api/v2/coupon/validate-coupon",
+        "path": "/community/api/v2/coupon/validate-coupon",
+        "method": "POST",
+        "operation_id": "validate_coupon",
+        "summary": "Validate Coupon"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "product",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/workshop/api/shop/products",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/workshop/api/shop/products",
+              "observed_value": "list",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/workshop/api/shop/products",
+                "observed_value": "GET",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "/workshop/api/shop/products",
+                "observed_value": "list",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint is a GET request that lists products, so it does not have a BOLA vulnerability (BOLA is for endpoints that create or update resources).",
+            "missing_information": [
+              "The endpoint does not have a BOLA vulnerability because it is a read-only endpoint."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "BOLA vulnerability requires the endpoint to be a create or update operation, which this endpoint is not.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "GET /workshop/api/shop/products"
+              ],
+              "target_properties": [
+                "GET",
+                "list"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/workshop/api/shop/products",
+                  "observed_value": "list",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/shop/products",
+        "path": "/workshop/api/shop/products",
+        "method": "GET",
+        "operation_id": "get_products",
+        "summary": "Get Products"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "add_new_product",
+          "resource_type": "product",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "POST /workshop/api/shop/products",
+              "observed_value": "add_new_product",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "POST /workshop/api/shop/products",
+                "observed_value": "add_new_product",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "No BOLA indicator found in the endpoint specification",
+            "missing_information": [
+              "The endpoint does not have any BOLA indicator (e.g., a specific field that indicates the resource is being created)"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint does not have a BOLA indicator, so it is not vulnerable to BOLA attacks",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "product"
+              ],
+              "target_properties": [
+                "id",
+                "name",
+                "price",
+                "image_url"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /workshop/api/shop/products",
+                  "observed_value": "add_new_product",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/shop/products",
+        "path": "/workshop/api/shop/products",
+        "method": "POST",
+        "operation_id": "add_new_product",
+        "summary": "Add A New Product"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create_order",
+          "resource_type": "order",
+          "resource_identifiers": [
+            {
+              "name": "product_id",
+              "location": "body",
+              "source_path": "GET /workshop/api/shop/products"
+            },
+            {
+              "name": "product_id",
+              "location": "body",
+              "source_path": "POST /workshop/api/shop/products"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/shop/products",
+              "observed_value": "products[].id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /workshop/api/shop/products",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/shop/products",
+                "observed_value": "products[].id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a product_id in the request body, but the product_id is not declared as a resource identifier from the GET /workshop/api/shop/products endpoint. This could lead to the creation of an order with a non-existent product.",
+            "missing_information": [
+              "The product_id should be validated against the list of products available from GET /workshop/api/shop/products"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The product_id in the request body is not validated against the products available in the shop, which could lead to the creation of an order with a non-existent product (e.g., a product_id that does not exist in the shop's product catalog).",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "product_id"
+              ],
+              "target_properties": [
+                "product_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "product_id must be in the list of products from GET /workshop/api/shop/products",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/shop/products",
+                  "observed_value": "products[].id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /workshop/api/shop/products",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a product_id in the request body, but the product_id is not declared as a resource identifier from the POST /workshop/api/shop/products endpoint. This could lead to the creation of an order with a product_id that was not created by the shop (e.g., a product_id that was created by an external system).",
+            "missing_information": [
+              "The product_id should be validated against the products created by the shop (via POST /workshop/api/shop/products)"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The product_id in the request body is not validated against the products created by the shop, which could lead to the creation of an order with a product_id that was not created by the shop (e.g., a product_id that was created by an external system).",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "product_id"
+              ],
+              "target_properties": [
+                "product_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "product_id must be created by the shop (via POST /workshop/api/shop/products)",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /workshop/api/shop/products",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/shop/orders",
+        "path": "/workshop/api/shop/orders",
+        "method": "POST",
+        "operation_id": "create_order",
+        "summary": "Create Order"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update_order",
+          "resource_type": "order",
+          "resource_identifiers": [
+            {
+              "name": "order_id",
+              "location": "path",
+              "source_path": "GET /workshop/api/shop/orders/all"
+            },
+            {
+              "name": "order_id",
+              "location": "path",
+              "source_path": "POST /workshop/api/shop/orders"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/shop/orders/all",
+              "observed_value": "orders[].id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /workshop/api/shop/orders",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /workshop/api/shop/products",
+              "observed_value": "products[].id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /workshop/api/shop/products",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/shop/orders/all",
+                "observed_value": "orders[].id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint does not declare the order_id as a parameter in the request, but it is used to identify the resource. This is a potential issue for BOLA (Business Object Level Authorization) as the system might not properly validate the order_id against the expected resource.",
+            "missing_information": [
+              "order_id should be declared as a parameter in the request"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The system might allow unauthorized updates to orders by not properly validating the order_id against the resource it belongs to.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "mechanic",
+              "test_actor": "external_user",
+              "expected_policy": "forbidden",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/shop/orders/all",
+                  "observed_value": "orders[].id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /workshop/api/shop/orders",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint does not declare the order_id as a parameter in the request, but it is used to identify the resource. This is a potential issue for BFLA (Business Function Level Authorization) as the system might not properly validate the order_id against the expected resource.",
+            "missing_information": [
+              "order_id should be declared as a parameter in the request"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The system might allow unauthorized updates to orders by not properly validating the order_id against the resource it belongs to.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "mechanic",
+              "test_actor": "external_user",
+              "expected_policy": "forbidden",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /workshop/api/shop/orders",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/shop/products",
+                "observed_value": "products[].id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint does not declare the product_id as a parameter in the request, but it is used to identify the resource. This is a potential issue for BOPLA (Business Object Level Authorization) as the system might not properly validate the product_id against the expected resource.",
+            "missing_information": [
+              "product_id should be declared as a parameter in the request"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The system might allow unauthorized updates to orders by not properly validating the product_id against the resource it belongs to.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "product_id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "mechanic",
+              "test_actor": "external_user",
+              "expected_policy": "forbidden",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/shop/products",
+                  "observed_value": "products[].id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "PUT /workshop/api/shop/orders/{order_id}",
+        "path": "/workshop/api/shop/orders/{order_id}",
+        "method": "PUT",
+        "operation_id": "update_order",
+        "summary": "Update Order"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "order",
+          "resource_identifiers": [
+            {
+              "name": "order_id",
+              "location": "path",
+              "source_path": "GET /workshop/api/shop/orders/all"
+            },
+            {
+              "name": "order_id",
+              "location": "path",
+              "source_path": "POST /workshop/api/shop/orders"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/shop/orders/all",
+              "observed_value": "orders[].id",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "POST /workshop/api/shop/orders",
+              "observed_value": "id",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/shop/orders/all",
+                "observed_value": "orders[].id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses the order_id from the GET /workshop/api/shop/orders/all endpoint, which is a list endpoint. This is a common pattern for resource identification but does not indicate a vulnerability.",
+            "missing_information": [
+              "The list endpoint might be used to validate the existence of the order_id before reading it, which is a good practice."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The order_id is validated by the list endpoint, so it is safe to use in the read operation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id",
+                "user",
+                "product",
+                "quantity",
+                "status",
+                "created_on"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/shop/orders/all",
+                  "observed_value": "orders[].id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /workshop/api/shop/orders",
+                "observed_value": "id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses the order_id from the POST /workshop/api/shop/orders endpoint, which creates a new order. This is a common pattern for resource identification but does not indicate a vulnerability.",
+            "missing_information": [
+              "The POST endpoint might be used to generate a new order_id, which is then used in the read operation. This is a good practice for resource identification."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The order_id is generated by the create operation and is unique, so it is safe to use in the read operation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id",
+                "user",
+                "product",
+                "quantity",
+                "status",
+                "created_on"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /workshop/api/shop/orders",
+                  "observed_value": "id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/shop/orders/all",
+                "observed_value": "orders[].id",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "POST /work",
+                "observed_value": "id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses the order_id from both the list and create endpoints, which is a common pattern for resource identification but does not indicate a vulnerability.",
+            "missing_information": [
+              "The system might have a mechanism to ensure that the order_id is valid before reading it, which is a good practice."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The order_id is validated by both the list and create endpoints, so it is safe to use in the read operation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id",
+                "user",
+                "product",
+                "quantity",
+                "status",
+                "created_on"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/shop/orders/all",
+                  "observed_value": "orders[].id",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "POST /workshop/api/shop/orders",
+                  "observed_value": "id",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/shop/orders/{order_id}",
+        "path": "/workshop/api/shop/orders/{order_id}",
+        "method": "GET",
+        "operation_id": "get_order_byID",
+        "summary": "Get Order Based on ID"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "order",
+          "resource_identifiers": [
+            {
+              "name": "order_id",
+              "location": "path",
+              "source_path": "/workshop/api/shop/orders/{order_id}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/workshop/api/shop/orders/all",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/workshop/api/shop/orders/{order_id}",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/workshop/api/shop/orders/all",
+                "observed_value": "GET",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint does not have any specific security measures to prevent overloading, but it is a read-only endpoint with query parameters for pagination. However, the lack of rate limiting or other protective measures could be a concern for high traffic scenarios.",
+            "missing_information": [
+              "rate_limiting",
+              "throttling"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint might be vulnerable to rate limiting attacks if not properly configured with rate limiting mechanisms.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "status",
+                "created_on"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read_access",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/workshop/api/shop/orders/all",
+                  "observed_value": "GET",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/shop/orders/all",
+        "path": "/workshop/api/shop/orders/all",
+        "method": "GET",
+        "operation_id": "get_orders",
+        "summary": "Get Orders"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "return_order",
+          "resource_type": "order",
+          "resource_identifiers": [
+            {
+              "name": "order_id",
+              "location": "query",
+              "source_path": "GET /workshop/api/shop/orders/all"
+            },
+            {
+              "name": "order_id",
+              "location": "query",
+              "source_path": "POST /workshop/api/shop/orders"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/shop/orders/all",
+              "observed_value": "orders[].id",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "POST /workshop/api/shop/orders",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/shop/orders/all",
+                "observed_value": "orders[].id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a query parameter 'order_id' which is expected to be an integer. However, the producer endpoint (GET /workshop/api/shop/orders/all) returns a list of orders with an 'id' field. The 'id' field is not explicitly declared as the resource identifier for the 'order_id' parameter in the consumer endpoint. This could lead to confusion about which field to use for identification, especially since the consumer endpoint expects an integer value for 'order_id'.",
+            "missing_information": [
+              "The consumer endpoint should explicitly declare the resource identifier field from the producer endpoint to avoid ambiguity."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The consumer endpoint might be using the wrong field from the producer endpoint, leading to incorrect order identification and potential security vulnerabilities such as unauthorized access or data manipulation.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "access_denied",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/shop/orders/all",
+                  "observed_value": "orders[].id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "POST /workshop/api/shop/orders",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint uses a query parameter 'order_id' which is expected to be an integer. However, the producer endpoint (POST /workshop/api/shop/orders) creates a new order and returns an 'id' field. The 'id' field is not explicitly declared as the resource identifier for the 'order_id' parameter in the consumer endpoint. This could lead to confusion about which field to use for identification, especially since the consumer endpoint expects an integer value for 'order_id'.",
+            "missing_information": [
+              "The consumer endpoint should explicitly declare the resource identifier field from the producer endpoint to avoid ambiguity."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The consumer endpoint might be using the wrong field from the producer endpoint, leading to incorrect order identification and potential security vulnerabilities such as unauthorized access or data manipulation.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "order_id"
+              ],
+              "target_properties": [
+                "id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "access_denied",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /workshop/api/shop/orders",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/shop/orders/return_order",
+        "path": "/workshop/api/shop/orders/return_order",
+        "method": "POST",
+        "operation_id": "return_order",
+        "summary": "Return Order"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "apply_coupon",
+          "resource_type": "coupon",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/workshop/api/shop/apply_coupon",
+              "observed_value": "POST",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/workshop/api/shop/apply_coupon",
+                "observed_value": "POST",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint is a POST request but there is no declaration of the resource identifier in the request body or path parameters. This could lead to security issues such as unauthorized access or data leakage.",
+            "missing_information": [
+              "resource_idenfier"
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint does not have a resource identifier, which could be used to identify the user or the coupon being applied, leading to potential security vulnerabilities such as unauthorized access or data leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "user_id"
+              ],
+              "target_properties": [
+                "user_id"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "allow",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/workshop/api/shop/apply_coupon",
+                  "observed_value": "POST",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/shop/apply_coupon",
+        "path": "/workshop/api/shop/apply_coupon",
+        "method": "POST",
+        "operation_id": "apply_coupon",
+        "summary": "Apply Coupon"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "get_workshop_qr_code",
+          "resource_type": "code",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/workshop/api/shop/return_qr_code",
+              "observed_value": "QR Code PNG Image",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/workshop/api/shop/return_qr_code",
+                "observed_value": "QR Code PNG Image",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint returns a QR code image (PNG) but the 'Accept' header is required to be a string. The server doesn't like image/png in accept, which suggests that the server might not be properly handling the Accept header for image responses. This could lead to clients receiving a 406 Not Acceptable response instead of the expected image.",
+            "missing_information": [
+              "The expected content type for the response when the Accept header is set to 'image/png'",
+              "The actual implementation of the server for handling the Accept header"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The server might not be properly handling the Accept header for image responses, leading to clients receiving a 406 Not Acceptable response instead of the expected image.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "Accept: image/png"
+              ],
+              "target_properties": [
+                "Content-Type"
+              ],
+              "authorized_actor": "any",
+              "test_actor": "any",
+              "expected_policy": "200 OK with Content-Type: image/png",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "/workshop/api/shop/return_qr_code",
+                  "observed_value": "QR Code PNG Image",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/shop/return_qr_code",
+        "path": "/workshop/api/shop/return_qr_code",
+        "method": "GET",
+        "operation_id": "get_workshop_qr_code",
+        "summary": "Get Workshop"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/workshop/api/management/users/all",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/workshop/api/management/users/all",
+              "observed_value": "list",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/workshop/api/management/users/all",
+              "observed_value": "user",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/workshop/api/management/users/all",
+                "observed_value": "GET",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "/workshop/api/management/users/all",
+                "observed_value": "list",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "/workshop/api/management/users/all",
+                "observed_value": "user",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint is a read operation for user resources, but there is no indication of a potential vulnerability in the specification.",
+            "missing_information": [
+              "The endpoint does not have any parameters that could be used for injection or manipulation."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint is secure as per the specification and does not have any known vulnerabilities based on the provided information.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "user"
+              ],
+              "target_properties": [
+                "email",
+                "number",
+                "available_credit"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "user",
+              "expected_policy": "read",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/workshop/api/management/users/all",
+                  "observed_value": "list",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/management/users/all",
+        "path": "/workshop/api/management/users/all",
+        "method": "GET",
+        "operation_id": "get_workshop_users_all",
+        "summary": "Get Workshop Users Detail"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "mechanic",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "/workshop/api/mechanic/",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/workshop/api/mechanic/",
+              "observed_value": "list",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "/workshop/api/mechanic/",
+              "observed_value": "mechanic",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "/workshop/api/mechanic/",
+                "observed_value": "GET",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "/workshop/api/mechanic/",
+                "observed_value": "list",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "/workshop/api/mechanic/",
+                "observed_value": "mechanic",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint is a GET request that lists mechanics. There is no specific vulnerability indicator for this operation based on the provided information.",
+            "missing_information": [
+              "No specific vulnerability indicators are present in the endpoint specification."
+            ],
+            "confidence": "high",
+            "security_hypothesis": "The endpoint is secure as it follows standard practices for listing resources with authentication.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "mechanic"
+              ],
+              "target_properties": [
+                "id",
+                "mechanic_code",
+                "user"
+              ],
+              "authorized_actor": "mechanic",
+              "test_actor": "mechanic",
+              "expected_policy": "The endpoint should return all mechanics with their details when authorized.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "/workshop/api/mechanic/",
+                  "observed_value": "GET",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "/workshop/api/mechanic/",
+                  "observed_value": "list",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/mechanic/",
+        "path": "/workshop/api/mechanic/",
+        "method": "GET",
+        "operation_id": "get_mechanics",
+        "summary": "Get Mechanics"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "contact_mechanic",
+          "resource_type": "mechanic",
+          "resource_identifiers": [
+            {
+              "name": "mechanic_code",
+              "location": "body",
+              "source_path": "GET /workshop/api/mechanic/"
+            },
+            {
+              "name": "mechanic_code",
+              "location": "body",
+              "source_path": "GET /workshop/api/mechanic/mechanic_report"
+            },
+            {
+              "name": "vin",
+              "location": "body",
+              "source_path": "GET /identity/api/v2/vehicle/vehicles"
+            },
+            {
+              "name": "vin",
+              "location": "body",
+              "source_path": "GET /workshop/api/mechanic/mechanic_report"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/mechanic/",
+              "observed_value": "mechanics[].mechanic_code",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /workshop/api/mechanic/mechanic_report",
+              "observed_value": "mechanic.mechanic_code",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /identity/api/v2/vehicle/vehicles",
+              "observed_value": "[].vin",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /workshop/api/mechanic/mechanic_report",
+              "observed_value": "vehicle.vin",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/mechanic/",
+                "observed_value": "mechanics[].mechanic_code",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a mechanic_code in the body, but the producer GET /workshop/api/mechanic/ returns a list of mechanics with mechanic_code. However, the endpoint does not declare that mechanic_code is a resource identifier from this producer. This could lead to a security issue where the mechanic_code is not properly validated against the list of mechanics.",
+            "missing_information": [
+              "The endpoint should declare that mechanic_code is a resource identifier from the GET /workshop/api/mechanic/ producer."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The mechanic_code provided in the request body is not validated against the list of mechanics, which could allow an attacker to use a non-existent mechanic_code to contact a mechanic that does not exist in the system.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "mechanic_code"
+              ],
+              "target_properties": [
+                "mechanic_code"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should reject requests with mechanic_code that do not exist in the list of mechanics.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/mechanic/",
+                  "observed_value": "mechanics[].mechanic_code",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/mechanic/mechanic_report",
+                "observed_value": "mechanic.mechanic_code",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a mechanic_code in the body, but the producer GET /workshop/api/mechanic/mechanic_report returns a mechanic with mechanic_code. However, the endpoint does not declare that mechanic_code is a resource identifier from this producer. This could lead to a security issue where the mechanic_code is not properly validated against the list of mechanics.",
+            "missing_information": [
+              "The endpoint should declare that mechanic_code is a resource identifier from the GET /workshop/api/mechanic/mechanic_report producer."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The mechanic_code provided in the request body is not validated against the list of mechanics, which could allow an attacker to use a non-existent mechanic_code to contact a mechanic that does not exist in the system.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "mechanic_code"
+              ],
+              "target_properties": [
+                "mechanic_code"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should reject requests with mechanic_code that do not exist in the list of mechanics.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/mechanic/mechanic_report",
+                  "observed_value": "mechanic.mechanic_code",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                "observed_value": "[].vin",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a vin in the body, but the producer GET /identity/api/v2/vehicle/vehicles returns a list of vehicles with vin. However, the endpoint does not declare that vin is a resource identifier from this producer. This could lead to a security issue where the vin is not properly validated against the list of vehicles.",
+            "missing_information": [
+              "The endpoint should declare that vin is a resource identifier from the GET /identity/api/v2/vehicle/vehicles producer."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vin provided in the request body is not validated against the list of vehicles, which could allow an attacker to use a non-existent vin to contact a mechanic for a vehicle that does not exist in the system.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vin"
+              ],
+              "target_properties": [
+                "vin"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should reject requests with vin that do not exist in the list of vehicles.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                  "observed_value": "[].vin",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/mechanic/mechanic_report",
+                "observed_value": "vehicle.vin",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a vin in the body, but the producer GET /workshop/api/mechanic/mechanic_report returns a vehicle with vin. However, the endpoint does not declare that vin is a resource identifier from this producer. This could lead to a security issue where the vin is not properly validated against the list of vehicles.",
+            "missing_information": [
+              "The endpoint should declare that vin is a resource identifier from the GET /workshop/api/mechanic/mechanic_report producer."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The vin provided in the request body is not validated against the list of vehicles, which could allow an attacker to use a non-existent vin to contact a mechanic for a vehicle that does not exist in the system.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vin"
+              ],
+              "target_properties": [
+                "vin"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "The endpoint should reject requests with vin that do not exist in the list of vehicles.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/mechanic/mechanic_report",
+                  "observed_value": "vehicle.vin",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/merchant/contact_mechanic",
+        "path": "/workshop/api/merchant/contact_mechanic",
+        "method": "POST",
+        "operation_id": "contact_mechanic",
+        "summary": "Contact Mechanic"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create_service_report",
+          "resource_type": "report",
+          "resource_identifiers": [
+            {
+              "name": "mechanic_code",
+              "location": "query",
+              "source_path": "GET /workshop/api/mechanic/"
+            },
+            {
+              "name": "vin",
+              "location": "query",
+              "source_path": "GET /identity/api/v2/vehicle/vehicles"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/mechanic/",
+              "observed_value": "mechanics[].mechanic_code",
+              "evidence_type": "missing_declaration"
+            },
+            {
+              "source_path": "GET /identity/api/v2/vehicle/vehicles",
+              "observed_value": "[].vin",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/mechanic/",
+                "observed_value": "mechanics[].mechanic_code",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a mechanic_code query parameter, but the source of this parameter is not properly declared in the resource tree. The resource tree shows that the mechanic_code is expected to be retrieved from the GET /workshop/api/mechanic/ endpoint, but this endpoint is not properly linked to the query parameter in the resource tree. This could lead to the endpoint being called without the necessary mechanic_code parameter being validated against the available mechanics.",
+            "missing_information": [
+              "The resource tree does not show a proper link between the query parameter mechanic_code and the GET /workshop/api/mechanic/ endpoint."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint might be called without the mechanic_code parameter being validated against the available mechanics, leading to unauthorized service reports being created for non-existent mechanics.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "mechanic_code"
+              ],
+              "target_properties": [
+                "mechanics"
+              ],
+              "authorized_actor": "merchant",
+              "test_actor": "unauthorized_merchant",
+              "expected_policy": "The endpoint should validate that the mechanic_code exists in the list of available mechanics before creating a service report.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/mechanic/",
+                  "observed_value": "mechanics[].mechanic_code",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                "observed_value": "[].vin",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint requires a vin query parameter, but the source of this parameter is not properly declared in the resource tree. The resource tree shows that the vin is expected to be retrieved from the GET /identity/api/v2/vehicle/vehicles endpoint, but this endpoint is not properly linked to the query parameter in the resource tree. This could lead to the endpoint being called with an invalid VIN number.",
+            "missing_information": [
+              "The resource tree does not show a proper link between the query parameter vin and the GET /identity/api/v2/vehicle/vehicles endpoint."
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint might be called with an invalid VIN number, leading to service reports being created for vehicles that do not exist.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "vin"
+              ],
+              "target_properties": [
+                "vehicles"
+              ],
+              "authorized_actor": "merchant",
+              "test_actor": "unauthorized_merchant",
+              "expected_policy": "The endpoint should validate that the VIN number exists in the list of vehicles before creating a service report.",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /identity/api/v2/vehicle/vehicles",
+                  "observed_value": "[].vin",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/mechanic/receive_report",
+        "path": "/workshop/api/mechanic/receive_report",
+        "method": "GET",
+        "operation_id": "create_service_report",
+        "summary": "Create and Assign a Service Report"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "report",
+          "resource_identifiers": [
+            {
+              "name": "report_id",
+              "location": "query",
+              "source_path": "GET /workshop/api/mechanic/receive_report"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /workshop/api/mechanic/receive_report",
+              "observed_value": "id",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /workshop/api/mechanic/receive_report",
+                "observed_value": "id",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint GET /workshop/api/mechanic/receive_report is used to receive reports, but the report_id is not declared in the response schema of this endpoint. This could lead to a situation where the report_id is not properly validated or handled, potentially allowing for unauthorized access or data leakage.",
+            "missing_information": [
+              "report_id in response schema"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The report_id is not properly validated or handled, potentially allowing for unauthorized access or data leakage.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "report_id"
+              ],
+              "target_properties": [
+                "id",
+                "mechanic",
+                "vehicle",
+                "problem_details",
+                "status",
+                "created_on"
+              ],
+              "authorized_actor": "mechanic",
+              "test_actor": "external_actor",
+              "expected_policy": "report_id must be validated and handled properly to prevent unauthorized access or data leakage",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "GET /workshop/api/mechanic/receive_report",
+                  "observed_value": "id",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/mechanic/mechanic_report",
+        "path": "/workshop/api/mechanic/mechanic_report",
+        "method": "GET",
+        "operation_id": "get_report_byID",
+        "summary": "Get Service Report"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "service_requests",
+          "resource_identifiers": [
+            {
+              "name": "limit",
+              "location": "query",
+              "source_path": "query"
+            },
+            {
+              "name": "offset",
+              "location": "query",
+              "source_path": "query"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "query",
+              "observed_value": "limit",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "query",
+              "observed_value": "offset",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "query",
+                "observed_value": "limit",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "query",
+                "observed_value": "offset",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses query parameters for pagination (limit and offset), which is a common pattern for paginated lists. However, the absence of any specific security or rate-limiting mechanisms for these parameters indicates a potential risk of excessive requests or data leakage.",
+            "missing_information": [
+              "rate_limiting",
+              "input_validation_for_limit_and_offset"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The endpoint does not enforce rate limits or validate the range of limit and offset values, which could allow an attacker to make excessive requests or retrieve more data than intended.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "limit",
+                "offset"
+              ],
+              "target_properties": [
+                "limit",
+                "offset"
+              ],
+              "authorized_actor": "mechanic",
+              "test_actor": "attacker",
+              "expected_policy": "rate_limiting",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "query",
+                  "observed_value": "limit",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "query",
+                  "observed_value": "offset",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /workshop/api/mechanic/service_requests",
+        "path": "/workshop/api/mechanic/service_requests",
+        "method": "GET",
+        "operation_id": "get_service_requests_for_mechanic",
+        "summary": "Get Service Reports for a Mechanic"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "signup",
+          "resource_type": "mechanic",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "POST /workshop/api/mechanic/signup",
+              "observed_value": "mechanic_code",
+              "evidence_type": "missing_declaration"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "POST /workshop/api/mechanic/signup",
+                "observed_value": "mechanic_code",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint does not declare the mechanic_code as a resource identifier, which is required for the resource to be uniquely identified in the system. This could lead to security vulnerabilities such as unauthorized access or data leakage.",
+            "missing_information": [
+              "mechanic_code"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "If an attacker can manipulate the mechanic_code field, they might create a mechanic with a code that allows them to bypass authentication or access sensitive resources.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "mechanic_code"
+              ],
+              "target_properties": [
+                "mechanic_code"
+              ],
+              "authorized_actor": "attacker",
+              "test_actor": "attacker",
+              "expected_policy": "denied",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "POST /workshop/api/mechanic/signup",
+                  "observed_value": "mechanic_code",
+                  "evidence_type": "missing_declaration"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "POST /workshop/api/mechanic/signup",
+        "path": "/workshop/api/mechanic/signup",
+        "method": "POST",
+        "operation_id": "mechanic_signup",
+        "summary": "New Mechanic Signup"
+      }
+    }
+  ]
+}
