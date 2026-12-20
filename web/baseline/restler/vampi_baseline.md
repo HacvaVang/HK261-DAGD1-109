@@ -50,7 +50,10 @@ vào các tham số này. Đây cũng là lý do `NameSpaceRule` không tự kí
 | 5 | `GET /users/v1/{username}` | 200 | Báo giả: endpoint công khai |
 | 6 | `GET /books/v1` | 200 | Báo giả: endpoint công khai |
 | 7 | `GET /users/v1` | 200 | Báo giả: endpoint công khai |
-| 8 | `POST /books/v1` | 200, "Book has been added" | Báo giả: thao tác bình thường |
+| 8 | `POST /books/v1` | 500, trùng tên sách (`UNIQUE constraint failed: books.book_title`) | Báo giả: chỉ là lỗi 500, không có bằng chứng vượt quyền (*) |
+
+(*) Đính chính 2026-12-20: bản trước ghi nhầm response 200 "Book has been added" của request gốc (user1). Thịnh phát hiện khi
+kiểm tra chéo; kết luận và số đếm không đổi.
 
 2 đúng / 8 báo, tỷ lệ báo giả 75%. Bucket #2 dựa vào mã 204 (request thành công khi user2 đổi mật khẩu của user1);
 README vAmPI liệt kê đây là lỗ hổng "Unauthorized Password Change" có sẵn, nên khớp với tài liệu. `fuzzstring` trong
