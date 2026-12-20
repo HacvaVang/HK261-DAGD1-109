@@ -1,0 +1,558 @@
+{
+  "commit": "db3c8946d798f2f24a745c4a9322fc6a7e6a7c5e",
+  "phase_a_sha256_verified": true,
+  "N1": [
+    {
+      "sample": 1,
+      "endpoint": "POST /identity/api/v2/user/pictures",
+      "checks": {
+        "method_path": true,
+        "parameters": true,
+        "body_fields_types_required": true,
+        "body_required": true,
+        "content_type": true,
+        "security": true,
+        "stored_matches_regenerated": true
+      },
+      "expected_body": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "file": {
+            "type": "string",
+            "required": [],
+            "format": "binary"
+          }
+        }
+      },
+      "actual_body": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "file": {
+            "type": "string",
+            "required": [],
+            "format": "binary"
+          }
+        }
+      },
+      "body_required": false,
+      "auth_required": true,
+      "auth_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [],
+      "match": true
+    },
+    {
+      "sample": 2,
+      "endpoint": "POST /community/api/v2/coupon/validate-coupon",
+      "checks": {
+        "method_path": true,
+        "parameters": true,
+        "body_fields_types_required": true,
+        "body_required": true,
+        "content_type": true,
+        "security": true,
+        "stored_matches_regenerated": true
+      },
+      "expected_body": {
+        "type": "object",
+        "required": [
+          "coupon_code"
+        ],
+        "properties": {
+          "coupon_code": {
+            "type": "string",
+            "required": []
+          }
+        }
+      },
+      "actual_body": {
+        "type": "object",
+        "required": [
+          "coupon_code"
+        ],
+        "properties": {
+          "coupon_code": {
+            "type": "string",
+            "required": []
+          }
+        }
+      },
+      "body_required": true,
+      "auth_required": true,
+      "auth_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [],
+      "match": true
+    },
+    {
+      "sample": 3,
+      "endpoint": "POST /identity/api/auth/login",
+      "checks": {
+        "method_path": true,
+        "parameters": true,
+        "body_fields_types_required": true,
+        "body_required": true,
+        "content_type": true,
+        "security": true,
+        "stored_matches_regenerated": true
+      },
+      "expected_body": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "required": []
+          },
+          "password": {
+            "type": "string",
+            "required": []
+          }
+        }
+      },
+      "actual_body": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "required": []
+          },
+          "password": {
+            "type": "string",
+            "required": []
+          }
+        }
+      },
+      "body_required": false,
+      "auth_required": false,
+      "auth_schemes": [],
+      "parameters": [],
+      "match": true
+    }
+  ],
+  "N2": [
+    {
+      "sample": 1,
+      "consumer": "DELETE /specialties/{specialtyId}",
+      "param": "specialtyId",
+      "independent": [
+        "GET /specialties",
+        "GET /vets",
+        "POST /specialties"
+      ],
+      "ground_truth": [
+        "GET /specialties",
+        "GET /vets",
+        "GET /vets/{vetId}",
+        "POST /specialties"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /vets/{vetId}"
+      ],
+      "missing_from_ground_truth": []
+    },
+    {
+      "sample": 2,
+      "consumer": "GET /pets/{petId}",
+      "param": "petId",
+      "independent": [
+        "GET /owners",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /owners/{ownerId}/pets"
+      ],
+      "ground_truth": [
+        "GET /owners",
+        "GET /owners/{ownerId}",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /owners/{ownerId}/pets"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /owners/{ownerId}"
+      ],
+      "missing_from_ground_truth": []
+    },
+    {
+      "sample": 3,
+      "consumer": "DELETE /visits/{visitId}",
+      "param": "visitId",
+      "independent": [
+        "GET /owners",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "GET /visits",
+        "POST /owners/{ownerId}/pets/{petId}/visits",
+        "POST /visits"
+      ],
+      "ground_truth": [
+        "GET /owners",
+        "GET /owners/{ownerId}",
+        "GET /owners/{ownerId}/pets/{petId}",
+        "GET /pets",
+        "GET /pets/{petId}",
+        "GET /v2/pets",
+        "GET /visits",
+        "POST /owners/{ownerId}/pets/{petId}/visits",
+        "POST /visits"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /owners/{ownerId}",
+        "GET /owners/{ownerId}/pets/{petId}",
+        "GET /pets/{petId}"
+      ],
+      "missing_from_ground_truth": [
+        "GET /v2/owners"
+      ]
+    },
+    {
+      "sample": 4,
+      "consumer": "GET /pettypes/{petTypeId}",
+      "param": "petTypeId",
+      "independent": [
+        "GET /owners",
+        "GET /pets",
+        "GET /pettypes",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /pettypes"
+      ],
+      "ground_truth": [
+        "GET /owners",
+        "GET /owners/{ownerId}",
+        "GET /owners/{ownerId}/pets/{petId}",
+        "GET /pets",
+        "GET /pets/{petId}",
+        "GET /pettypes",
+        "GET /v2/pets",
+        "POST /pettypes"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /owners/{ownerId}",
+        "GET /owners/{ownerId}/pets/{petId}",
+        "GET /pets/{petId}"
+      ],
+      "missing_from_ground_truth": [
+        "GET /v2/owners"
+      ]
+    },
+    {
+      "sample": 5,
+      "consumer": "GET /specialties/{specialtyId}",
+      "param": "specialtyId",
+      "independent": [
+        "GET /specialties",
+        "GET /vets",
+        "POST /specialties"
+      ],
+      "ground_truth": [
+        "GET /specialties",
+        "GET /vets",
+        "GET /vets/{vetId}",
+        "POST /specialties"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /vets/{vetId}"
+      ],
+      "missing_from_ground_truth": []
+    },
+    {
+      "sample": 6,
+      "consumer": "DELETE /pettypes/{petTypeId}",
+      "param": "petTypeId",
+      "independent": [
+        "GET /owners",
+        "GET /pets",
+        "GET /pettypes",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /pettypes"
+      ],
+      "ground_truth": [
+        "GET /owners",
+        "GET /owners/{ownerId}",
+        "GET /owners/{ownerId}/pets/{petId}",
+        "GET /pets",
+        "GET /pets/{petId}",
+        "GET /pettypes",
+        "GET /v2/pets",
+        "POST /pettypes"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /owners/{ownerId}",
+        "GET /owners/{ownerId}/pets/{petId}",
+        "GET /pets/{petId}"
+      ],
+      "missing_from_ground_truth": [
+        "GET /v2/owners"
+      ]
+    },
+    {
+      "sample": 7,
+      "consumer": "POST /owners/{ownerId}/pets/{petId}/visits",
+      "param": "petId",
+      "independent": [
+        "GET /owners",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /owners/{ownerId}/pets"
+      ],
+      "ground_truth": [
+        "GET /owners",
+        "GET /owners/{ownerId}",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /owners/{ownerId}/pets"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /owners/{ownerId}"
+      ],
+      "missing_from_ground_truth": []
+    },
+    {
+      "sample": 8,
+      "consumer": "PUT /pets/{petId}",
+      "param": "petId",
+      "independent": [
+        "GET /owners",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /owners/{ownerId}/pets"
+      ],
+      "ground_truth": [
+        "GET /owners",
+        "GET /owners/{ownerId}",
+        "GET /pets",
+        "GET /v2/owners",
+        "GET /v2/pets",
+        "POST /owners/{ownerId}/pets"
+      ],
+      "match": false,
+      "missing_from_independent": [
+        "GET /owners/{ownerId}"
+      ],
+      "missing_from_ground_truth": []
+    },
+    {
+      "sample": 9,
+      "consumer": "DELETE /vets/{vetId}",
+      "param": "vetId",
+      "independent": [
+        "GET /vets",
+        "POST /vets"
+      ],
+      "ground_truth": [
+        "GET /vets",
+        "POST /vets"
+      ],
+      "match": true,
+      "missing_from_independent": [],
+      "missing_from_ground_truth": []
+    },
+    {
+      "sample": 10,
+      "consumer": "GET /vets/{vetId}",
+      "param": "vetId",
+      "independent": [
+        "GET /vets",
+        "POST /vets"
+      ],
+      "ground_truth": [
+        "GET /vets",
+        "POST /vets"
+      ],
+      "match": true,
+      "missing_from_independent": [],
+      "missing_from_ground_truth": []
+    }
+  ],
+  "N3": [
+    {
+      "sample": 1,
+      "endpoint": "GET /workshop/api/mechanic/service_requests",
+      "independent": "list",
+      "accepted_actions": [
+        "list"
+      ],
+      "match": true
+    },
+    {
+      "sample": 2,
+      "endpoint": "GET /workshop/api/mechanic/",
+      "independent": "list",
+      "accepted_actions": [
+        "list"
+      ],
+      "match": true
+    },
+    {
+      "sample": 3,
+      "endpoint": "GET /workshop/api/mechanic/mechanic_report",
+      "independent": "read",
+      "accepted_actions": [
+        "read"
+      ],
+      "match": true
+    },
+    {
+      "sample": 4,
+      "endpoint": "GET /workshop/api/shop/orders/all",
+      "independent": "list",
+      "accepted_actions": [
+        "list"
+      ],
+      "match": true
+    },
+    {
+      "sample": 5,
+      "endpoint": "GET /workshop/api/shop/return_qr_code",
+      "independent": "read",
+      "accepted_actions": [
+        "read",
+        "action"
+      ],
+      "match": true
+    },
+    {
+      "sample": 6,
+      "endpoint": "POST /workshop/api/mechanic/signup",
+      "independent": "create",
+      "accepted_actions": [
+        "create"
+      ],
+      "match": true
+    },
+    {
+      "sample": 7,
+      "endpoint": "POST /identity/api/auth/v2/check-otp",
+      "independent": "action",
+      "accepted_actions": [
+        "action"
+      ],
+      "match": true
+    },
+    {
+      "sample": 8,
+      "endpoint": "POST /identity/api/auth/v4.0/user/login-with-token",
+      "independent": "action",
+      "accepted_actions": [
+        "action"
+      ],
+      "match": true
+    },
+    {
+      "sample": 9,
+      "endpoint": "POST /identity/api/v2/vehicle/add_vehicle",
+      "independent": "create",
+      "accepted_actions": [
+        "create"
+      ],
+      "match": true
+    },
+    {
+      "sample": 10,
+      "endpoint": "POST /workshop/api/shop/products",
+      "independent": "create",
+      "accepted_actions": [
+        "create"
+      ],
+      "match": true
+    }
+  ],
+  "N5": [
+    {
+      "sample": 1,
+      "endpoint": "GET /orders/status/{order_id}",
+      "independent": null,
+      "ground_truth": null,
+      "listed_safe": true,
+      "match": true
+    },
+    {
+      "sample": 2,
+      "endpoint": "PUT /profile",
+      "independent": "API1:2023-BOLA",
+      "ground_truth": "API1:2023-BOLA",
+      "listed_safe": false,
+      "match": true
+    },
+    {
+      "sample": 3,
+      "endpoint": "PUT /menu/{item_id}",
+      "independent": null,
+      "ground_truth": null,
+      "listed_safe": true,
+      "match": true
+    },
+    {
+      "sample": 4,
+      "endpoint": "GET /orders/{order_id}",
+      "independent": "API1:2023-BOLA",
+      "ground_truth": "API1:2023-BOLA",
+      "listed_safe": false,
+      "match": true
+    },
+    {
+      "sample": 5,
+      "endpoint": "PUT /users/update_role",
+      "independent": "API5:2023-BFLA",
+      "ground_truth": "API5:2023-BFLA",
+      "listed_safe": false,
+      "match": true
+    },
+    {
+      "sample": 6,
+      "endpoint": "GET /discount-coupons",
+      "independent": null,
+      "ground_truth": null,
+      "listed_safe": true,
+      "match": true
+    },
+    {
+      "sample": 7,
+      "endpoint": "DELETE /menu/{item_id}",
+      "independent": "API5:2023-BFLA",
+      "ground_truth": "API5:2023-BFLA",
+      "listed_safe": false,
+      "match": true
+    },
+    {
+      "sample": 8,
+      "endpoint": "PATCH /profile",
+      "independent": "API3:2023-BOPLA",
+      "ground_truth": "API3:2023-BOPLA",
+      "listed_safe": false,
+      "match": true
+    }
+  ],
+  "scores": {
+    "N1": 3,
+    "N2": 2,
+    "N3": 10,
+    "N5": 8
+  }
+}

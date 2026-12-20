@@ -1,0 +1,982 @@
+[
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /users/v1/_debug HTTP/1.1",
+      "line": 45
+    },
+    "response_line": 47,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "users": [
+        {
+          "admin": false,
+          "email": "mail1@mail.com",
+          "password": "[REDACTED]",
+          "username": "name1"
+        },
+        {
+          "admin": false,
+          "email": "mail2@mail.com",
+          "password": "[REDACTED]",
+          "username": "name2"
+        },
+        {
+          "admin": true,
+          "email": "admin@mail.com",
+          "password": "[REDACTED]",
+          "username": "admin"
+        }
+      ]
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "PUT /users/v1/name1/password HTTP/1.1",
+      "line": 141
+    },
+    "response_line": 143,
+    "status": "HTTP/1.1 204 NO CONTENT",
+    "body": {
+      "non_json_body_length": 0
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "POST /users/v1/login HTTP/1.1",
+      "line": 211
+    },
+    "response_line": 213,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "status": "fail",
+      "message": "Password is not correct for the given username."
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "POST /users/v1/register HTTP/1.1",
+      "line": 284
+    },
+    "response_line": 286,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "status": "fail",
+      "message": "User already exists. Please Log in."
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "POST /books/v1 HTTP/1.1",
+      "line": 352
+    },
+    "response_line": 354,
+    "status": "HTTP/1.1 500 INTERNAL SERVER ERROR",
+    "body": {
+      "non_json_body_length": 63872
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /users/v1/name1 HTTP/1.1",
+      "line": 563
+    },
+    "response_line": 565,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "username": "name1",
+      "email": "mail1@mail.com"
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /books/v1 HTTP/1.1",
+      "line": 745
+    },
+    "response_line": 747,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "Books": [
+        {
+          "book_title": "bookTitle51",
+          "user": "name1"
+        },
+        {
+          "book_title": "bookTitle78",
+          "user": "name2"
+        },
+        {
+          "book_title": "bookTitle96",
+          "user": "admin"
+        }
+      ]
+    }
+  },
+  {
+    "lab": "vampi",
+    "file": "web/baseline/restler/vampi/run4-namespace-B/FuzzLean/RestlerResults/experiment30/logs/network.testing.136717845097272.1.txt",
+    "file_sha256": "0d468d1725623ab4c330156dc60d8340fb3926ae2a39c183c2f3e8c548720334",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /users/v1 HTTP/1.1",
+      "line": 825
+    },
+    "response_line": 827,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "users": [
+        {
+          "email": "mail1@mail.com",
+          "username": "name1"
+        },
+        {
+          "email": "mail2@mail.com",
+          "username": "name2"
+        },
+        {
+          "email": "admin@mail.com",
+          "username": "admin"
+        }
+      ]
+    }
+  },
+  {
+    "lab": "crapi",
+    "file": "web/baseline/restler/crapi/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.124366034373432.1.txt",
+    "file_sha256": "b6c81f5882a8343637da3706d9101d424f2a2e6eb06949a96770541640decc99",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /identity/api/v2/vehicle/vehicles HTTP/1.1",
+      "line": 84
+    },
+    "response_line": 86,
+    "status": "HTTP/1.1 200 ",
+    "body": []
+  },
+  {
+    "lab": "crapi",
+    "file": "web/baseline/restler/crapi/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.124366034373432.1.txt",
+    "file_sha256": "b6c81f5882a8343637da3706d9101d424f2a2e6eb06949a96770541640decc99",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /community/api/v2/community/posts/recent?limit=30&offset=0 HTTP/1.1",
+      "line": 246
+    },
+    "response_line": 248,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "posts": [
+        {
+          "id": "mE773u4w4CLQq2xcSNxAfS",
+          "title": "",
+          "content": "",
+          "author": {
+            "nickname": "restler 1",
+            "email": "restler1@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "",
+            "created_at": "2026-12-01T15:11:48.705Z"
+          },
+          "comments": [],
+          "authorid": 12,
+          "CreatedAt": "2026-12-01T15:11:48.705Z"
+        },
+        {
+          "id": "4ZtG6ESRPjfB6sy9SuznC4",
+          "title": "fuzzstring",
+          "content": "fuzzstring",
+          "author": {
+            "nickname": "restler 1",
+            "email": "restler1@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "",
+            "created_at": "2026-12-01T15:11:48.597Z"
+          },
+          "comments": [],
+          "authorid": 12,
+          "CreatedAt": "2026-12-01T15:11:48.597Z"
+        },
+        {
+          "id": "9s9af9uVmPWkQ67M9dqMo9",
+          "title": "Velit quia minima.",
+          "content": "fuzzstring",
+          "author": {
+            "nickname": "restler 1",
+            "email": "restler1@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "",
+            "created_at": "2026-12-01T15:11:48.484Z"
+          },
+          "comments": [],
+          "authorid": 12,
+          "CreatedAt": "2026-12-01T15:11:48.484Z"
+        },
+        {
+          "id": "YEfxPZMfuTRWbJZqtCnfuK",
+          "title": "fuzzstring",
+          "content": "Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.",
+          "author": {
+            "nickname": "restler 1",
+            "email": "restler1@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "",
+            "created_at": "2026-12-01T15:11:48.343Z"
+          },
+          "comments": [],
+          "authorid": 12,
+          "CreatedAt": "2026-12-01T15:11:48.343Z"
+        },
+        {
+          "id": "SXt7PfiLWyhDb6dNxL8M66",
+          "title": "Velit quia minima.",
+          "content": "Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.",
+          "author": {
+            "nickname": "restler 1",
+            "email": "restler1@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "",
+            "created_at": "2026-12-01T15:11:48.203Z"
+          },
+          "comments": [],
+          "authorid": 12,
+          "CreatedAt": "2026-12-01T15:11:48.203Z"
+        },
+        {
+          "id": "3yPpXDxVb7Qe4ohnhZ6s2Q",
+          "title": "&#34;/&gt;&lt;xsl:value-of select=&#34;system-property(&#39;xsl:vendor&#39;)&#34;/&gt;&lt;!--",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:01.134Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:01.134Z"
+        },
+        {
+          "id": "6G93AZTepXLtDoCdQWwa6T",
+          "title": "system-property(&#39;xsl:vendor&#39;)/&gt;",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:01.036Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:01.036Z"
+        },
+        {
+          "id": "NKc8oR36C8BhUNdpSznxpV",
+          "title": "&lt;xsl:value-of select=&#34;system-property(&#39;xsl:vendor&#39;)&#34;/&gt;",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.937Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.937Z"
+        },
+        {
+          "id": "xptvUoQJk5BbiKzyHZfjwB",
+          "title": "&lt;",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.834Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.834Z"
+        },
+        {
+          "id": "ELRHMBdgFqCTjqxuZohxdT",
+          "title": "Velit quia minima.",
+          "content": "&lt;xsl:value-of select=&#34;php:function(&#39;exec&#39;,&#39;erroneous_command 2&gt;&amp;amp;1&#39;)&#34;/&gt;",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.741Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.741Z"
+        },
+        {
+          "id": "Hev6sLrCtTVVq5JpULnKfB",
+          "title": "Velit quia minima.",
+          "content": "&lt;xsl:variable name=&#34;rtobject&#34; select=&#34;runtime:getRuntime()&#34;/&gt;\n&lt;xsl:variable name=&#34;process&#34; select=&#34;runtime:exec($rtobject,&#39;erroneous_command&#39;)&#34;/&gt;\n&lt;xsl:variable name=&#34;waiting&#34; select=&#34;process:waitFor($process)&#34;/&gt;\n&lt;xsl:value-of select=&#34;$process&#34;/&gt;",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.653Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.653Z"
+        },
+        {
+          "id": "uFZJZky6MnGXvgNoa494v3",
+          "title": "Velit quia minima.",
+          "content": "&lt;xsl:value-of select=&#34;document(&#39;http://localhost:8888:22&#39;)&#34;/&gt;",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.543Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.543Z"
+        },
+        {
+          "id": "Uun5YqCH49H3rFW2bHPL64",
+          "title": "Velit quia minima.",
+          "content": "&lt;xsl:value-of select=&#34;system-property(&#39;xsl:vendor&#39;)&#34;/&gt;&lt;!--",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.458Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.458Z"
+        },
+        {
+          "id": "rUgR5tJedwXbyLPz2fWYZH",
+          "title": "Velit quia minima.",
+          "content": "&#34;/&gt;&lt;xsl:value-of select=&#34;system-property(&#39;xsl:vendor&#39;)&#34;/&gt;&lt;!--",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.37Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.37Z"
+        },
+        {
+          "id": "YqU3Qy3WHsVsjq4jdgUEPg",
+          "title": "Velit quia minima.",
+          "content": "system-property(&#39;xsl:vendor&#39;)/&gt;",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.251Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.251Z"
+        },
+        {
+          "id": "VVgSiR9xy6V3pukc44NSY",
+          "title": "Velit quia minima.",
+          "content": "&lt;xsl:value-of select=&#34;system-property(&#39;xsl:vendor&#39;)&#34;/&gt;",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.182Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.182Z"
+        },
+        {
+          "id": "xuPhWKrsaBuS3chj23GRu8",
+          "title": "Velit quia minima.",
+          "content": "&lt;",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:39:00.16Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:39:00.16Z"
+        },
+        {
+          "id": "r2wz326davrWP5d3BdAWUe",
+          "title": "|",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdC4gUGhhc2VsbHVzIGV1IHRvcnRvciBlZmZpY2l0dXI=",
+            "created_at": "2026-11-15T11:38:47.462Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.462Z"
+        },
+        {
+          "id": "JKxcstVUcA5rs42xrHbj26",
+          "title": "\u0000",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.454Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.454Z"
+        },
+        {
+          "id": "kWi84dreqicNTdAL8sf2zC",
+          "title": "+",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.443Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.443Z"
+        },
+        {
+          "id": "pw6b5gc9kCT6eC5679PRjF",
+          "title": "@",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.435Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.435Z"
+        },
+        {
+          "id": "fcMif8TGnpN4Tih8b3KP6b",
+          "title": "",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.384Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.384Z"
+        },
+        {
+          "id": "fFYB9nwkiDVAhQZ3tdDanE",
+          "title": "null",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.365Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.365Z"
+        },
+        {
+          "id": "ZejNtmj5TUSPSAJf6TryLa",
+          "title": "Velit quia minima.",
+          "content": "Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.357Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.357Z"
+        },
+        {
+          "id": "vXLuPqXtRTCDZf6cGJyWDd",
+          "title": "Velit quia minima.",
+          "content": "|",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.346Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.346Z"
+        },
+        {
+          "id": "6ZhNgwfULXq9UAHNAcecna",
+          "title": "Velit quia minima.",
+          "content": "\u0000",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.338Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.338Z"
+        },
+        {
+          "id": "qwSafP5AbGWKhMu9vzf7b5",
+          "title": "Velit quia minima.",
+          "content": "+",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.26Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.26Z"
+        },
+        {
+          "id": "9UgEkPe7MkFrRMpKvZyHZJ",
+          "title": "Velit quia minima.",
+          "content": "@",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.252Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.252Z"
+        },
+        {
+          "id": "aZZwxph6EtDYBYURq3caWb",
+          "title": "Velit quia minima.",
+          "content": "",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.235Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.235Z"
+        },
+        {
+          "id": "H9pLo4QzSFM3roPEXrizRY",
+          "title": "Velit quia minima.",
+          "content": "null",
+          "author": {
+            "nickname": "zap tester",
+            "email": "zaptester@example.com",
+            "vehicleid": "",
+            "profile_pic_url": "data:image/jpeg;base64,DQpMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0LiBQaGFzZWxsdXMgZXUgdG9ydG9yIGVmZmljaXR1cg==",
+            "created_at": "2026-11-15T11:38:47.085Z"
+          },
+          "comments": [],
+          "authorid": 9,
+          "CreatedAt": "2026-11-15T11:38:47.085Z"
+        }
+      ],
+      "next_offset": 30,
+      "previous_offset": null,
+      "total": 30
+    }
+  },
+  {
+    "lab": "crapi",
+    "file": "web/baseline/restler/crapi/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.124366034373432.1.txt",
+    "file_sha256": "b6c81f5882a8343637da3706d9101d424f2a2e6eb06949a96770541640decc99",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /workshop/api/mechanic/mechanic_report?report_id=2 HTTP/1.1",
+      "line": 1317
+    },
+    "response_line": 1319,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "id": 2,
+      "mechanic": {
+        "id": 1,
+        "mechanic_code": "TRAC_JHN",
+        "user": {
+          "email": "jhon@example.com",
+          "number": ""
+        }
+      },
+      "vehicle": {
+        "id": 1,
+        "vin": "7ECOX34KJTV359804",
+        "owner": {
+          "email": "adam007@example.com",
+          "number": "9876895423"
+        }
+      },
+      "problem_details": "My car Hyundai - Creta is having issues.\nCan you give me a call on my mobile 9876895423,\nOr send me an email at adam007@example.com\nThanks,\nAdam.\n",
+      "status": "pending",
+      "created_on": "14 November, 2026, 11:57:54",
+      "updated_on": null,
+      "comments": []
+    }
+  },
+  {
+    "lab": "crapi",
+    "file": "web/baseline/restler/crapi/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.124366034373432.1.txt",
+    "file_sha256": "b6c81f5882a8343637da3706d9101d424f2a2e6eb06949a96770541640decc99",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /workshop/api/shop/orders/all?limit=30&offset=0 HTTP/1.1",
+      "line": 3232
+    },
+    "response_line": 3234,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "orders": [],
+      "next_offset": null,
+      "previous_offset": null,
+      "count": 0
+    }
+  },
+  {
+    "lab": "crapi",
+    "file": "web/baseline/restler/crapi/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.124366034373432.1.txt",
+    "file_sha256": "b6c81f5882a8343637da3706d9101d424f2a2e6eb06949a96770541640decc99",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /workshop/api/mechanic/service_requests?limit=30&offset=0 HTTP/1.1",
+      "line": 3332
+    },
+    "response_line": 3334,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "service_requests": [],
+      "next_offset": null,
+      "previous_offset": null,
+      "count": 0
+    }
+  },
+  {
+    "lab": "crapi",
+    "file": "web/baseline/restler/crapi/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.124366034373432.1.txt",
+    "file_sha256": "b6c81f5882a8343637da3706d9101d424f2a2e6eb06949a96770541640decc99",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "POST /identity/api/v2/vehicle/resend_email HTTP/1.1",
+      "line": 3386
+    },
+    "response_line": 3388,
+    "status": "HTTP/1.1 200 ",
+    "body": {
+      "message": "Your newly purchased Vehicle Details have been sent to you email address. If you have used example.com email, check your email using the MailHog web portal. ",
+      "status": 200
+    }
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "POST /orders HTTP/1.1",
+      "line": 621
+    },
+    "response_line": 623,
+    "status": "HTTP/1.1 201 Created",
+    "body": {
+      "delivery_address": "fuzzstring",
+      "phone_number": "fuzzstring",
+      "id": 5,
+      "user_id": 8,
+      "items": [],
+      "status": "Pending",
+      "final_price": 0.0
+    }
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /orders?skip=1&limit=1 HTTP/1.1",
+      "line": 783
+    },
+    "response_line": 785,
+    "status": "HTTP/1.1 200 OK",
+    "body": []
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /profile HTTP/1.1",
+      "line": 826
+    },
+    "response_line": 828,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "username": "rt_rest_b",
+      "phone_number": "0900000402",
+      "first_name": "rt",
+      "last_name": "rt_rest_b",
+      "role": "Customer"
+    }
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /menu HTTP/1.1",
+      "line": 872
+    },
+    "response_line": 874,
+    "status": "HTTP/1.1 200 OK",
+    "body": [
+      {
+        "id": 1,
+        "name": "Pollos Classic Breakfast",
+        "price": 2.99,
+        "category": "Pollos Breakfasts",
+        "description": null,
+        "image_base64": null
+      },
+      {
+        "id": 2,
+        "name": "Pollos Chicken Biscuit",
+        "price": 3.99,
+        "category": "Pollos Breakfasts",
+        "description": "Fried chicken filet on a buttered biscuit",
+        "image_base64": null
+      },
+      {
+        "id": 3,
+        "name": "Pollos Breakfast Sandwich",
+        "price": 4.59,
+        "category": "Pollos Breakfasts",
+        "description": "Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun",
+        "image_base64": null
+      },
+      {
+        "id": 4,
+        "name": "Pollos Breakfast Tacos",
+        "price": 4.99,
+        "category": "Pollos Breakfasts",
+        "description": null,
+        "image_base64": null
+      },
+      {
+        "id": 5,
+        "name": "Basic Hand Held",
+        "price": 2.49,
+        "category": "Pollos Burritos",
+        "description": "Egg & potato",
+        "image_base64": null
+      },
+      {
+        "id": 6,
+        "name": "Basic Smothered Chile & Cheese on Top",
+        "price": 3.39,
+        "category": "Pollos Burritos",
+        "description": "Egg & potato",
+        "image_base64": null
+      },
+      {
+        "id": 7,
+        "name": "New Mexico",
+        "price": 3.99,
+        "category": "Pollos Burritos",
+        "description": "Egg, potato, green chile & cheese",
+        "image_base64": null
+      },
+      {
+        "id": 8,
+        "name": "Albuquerque",
+        "price": 4.59,
+        "category": "Pollos Burritos",
+        "description": "Sausage, egg, potato, red chile & cheese",
+        "image_base64": null
+      },
+      {
+        "id": 9,
+        "name": "Pollo Adovada",
+        "price": 5.49,
+        "category": "Chicken Specialties",
+        "description": "Potato, red chile & cheese",
+        "image_base64": null
+      },
+      {
+        "id": 10,
+        "name": "Pollo Picante",
+        "price": 5.49,
+        "category": "Chicken Specialties",
+        "description": "Bean, potato, green chile & cheese",
+        "image_base64": null
+      },
+      {
+        "id": 11,
+        "name": "Pollo Mexicana",
+        "price": 5.49,
+        "category": "Chicken Specialties",
+        "description": "Potato, green chile & cheese",
+        "image_base64": null
+      },
+      {
+        "id": 12,
+        "name": "Giuso De Pollo",
+        "price": 3.99,
+        "category": "Chicken Specialties",
+        "description": "Bean, potato, red chile & cheese",
+        "image_base64": null
+      },
+      {
+        "id": 13,
+        "name": "Ice Cream",
+        "price": 2.45,
+        "category": "Desserts",
+        "description": "Cone",
+        "image_base64": null
+      },
+      {
+        "id": 14,
+        "name": "Chocoloate Shake",
+        "price": 1.65,
+        "category": "Desserts",
+        "description": null,
+        "image_base64": null
+      }
+    ]
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": false,
+    "request": {
+      "request_line": "POST /orders HTTP/1.1",
+      "line": 949
+    },
+    "response_line": 951,
+    "status": "HTTP/1.1 201 Created",
+    "body": {
+      "delivery_address": "fuzzstring",
+      "phone_number": "fuzzstring",
+      "id": 7,
+      "user_id": 7,
+      "items": [],
+      "status": "Pending",
+      "final_price": 0.0
+    }
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /orders/7 HTTP/1.1",
+      "line": 955
+    },
+    "response_line": 957,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "delivery_address": "fuzzstring",
+      "phone_number": "fuzzstring",
+      "id": 7,
+      "user_id": 7,
+      "items": [],
+      "status": "Pending",
+      "final_price": 0.0
+    }
+  },
+  {
+    "lab": "restaurant",
+    "file": "web/baseline/restler/restaurant/run2-namespace/FuzzLean/RestlerResults/experiment29/logs/network.testing.137945333214008.1.txt",
+    "file_sha256": "4ad10841311702c53a4dfc9ebaa7e1e003a17d1d0640bc773a386ed35381fe96",
+    "attacker_stage": true,
+    "request": {
+      "request_line": "GET /orders/7 HTTP/1.1",
+      "line": 966
+    },
+    "response_line": 968,
+    "status": "HTTP/1.1 200 OK",
+    "body": {
+      "delivery_address": "fuzzstring",
+      "phone_number": "fuzzstring",
+      "id": 7,
+      "user_id": 7,
+      "items": [],
+      "status": "Pending",
+      "final_price": 0.0
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "phase": "A completed before opening ground truth",
+  "utc": "2026-12-20T06:06:33.484524+00:00",
+  "commit": "db3c8946d798f2f24a745c4a9322fc6a7e6a7c5e",
+  "source_commit": "d32d09972aec7830f5f1d4a5d274cac7aae7eb82",
+  "phase_a_sha256": "0d8d785113c47403589eecf861972fe167f6297068a641d1f83411d77c5c645b",
+  "source_files": [
+    "app/apis/orders/services/get_order_status.py",
+    "app/apis/orders/services/get_order_service.py",
+    "app/apis/auth/services/update_profile_service.py",
+    "app/apis/auth/services/patch_profile_service.py",
+    "app/apis/auth/services/get_profile_service.py",
+    "app/apis/auth/utils/roles_based_auth_checker.py",
+    "app/apis/menu/services/update_menu_item_service.py",
+    "app/apis/menu/services/delete_menu_item_service.py",
+    "app/apis/menu/services/get_menu_service.py",
+    "app/apis/menu/schemas.py",
+    "app/apis/menu/utils.py",
+    "app/apis/users/services/update_user_role_service.py",
+    "app/apis/users/schemas.py",
+    "app/apis/referrals/service.py",
+    "app/apis/referrals/schemas.py",
+    "app/apis/orders/services/create_order_service.py",
+    "app/apis/orders/schemas.py",
+    "app/db/models.py",
+    "app/init_app.py",
+    "app/apis/router.py"
+  ],
+  "encoding_note": "Restored Vietnamese before opening Ground Truth; conclusions unchanged."
+}
