@@ -19,15 +19,15 @@
   {"consumer": "DELETE /pets/{petId}", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
   {"consumer": "POST /visits", "param": "petId", "accepted_producers": ["POST /owners/{ownerId}/pets", "GET /pets", "GET /v2/pets", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
 
-  {"consumer": "GET /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
-  {"consumer": "PUT /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
-  {"consumer": "DELETE /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "GET /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "PUT /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "DELETE /visits/{visitId}", "param": "visitId", "accepted_producers": ["POST /visits", "GET /visits", "POST /owners/{ownerId}/pets/{petId}/visits", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
 
-  {"consumer": "GET /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
-  {"consumer": "PUT /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
-  {"consumer": "DELETE /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
-  {"consumer": "POST /owners/{ownerId}/pets", "param": "id", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
-  {"consumer": "PUT /owners/{ownerId}/pets/{petId}", "param": "id", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}"]},
+  {"consumer": "GET /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "PUT /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "DELETE /pettypes/{petTypeId}", "param": "petTypeId", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "POST /owners/{ownerId}/pets", "param": "id", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
+  {"consumer": "PUT /owners/{ownerId}/pets/{petId}", "param": "id", "accepted_producers": ["POST /pettypes", "GET /pettypes", "GET /pets", "GET /v2/pets", "GET /pets/{petId}", "GET /owners/{ownerId}/pets/{petId}", "GET /owners", "GET /owners/{ownerId}", "GET /v2/owners"]},
 
   {"consumer": "GET /specialties/{specialtyId}", "param": "specialtyId", "accepted_producers": ["POST /specialties", "GET /specialties", "GET /vets", "GET /vets/{vetId}"]},
   {"consumer": "PUT /specialties/{specialtyId}", "param": "specialtyId", "accepted_producers": ["POST /specialties", "GET /specialties", "GET /vets", "GET /vets/{vetId}"]},
@@ -45,6 +45,7 @@
   "Khóa ngoại trỏ sang tài nguyên khác (Pet.ownerId, Visit.petId) KHÔNG phải nguồn, cùng quy tắc với petId trong /store/order của Petstore.",
   "Thao tác sửa/xóa/đọc theo id không phải nguồn của chính id đó (giá trị được trả lại).",
   "Param 'id' của POST /owners/{ownerId}/pets và PUT /owners/{ownerId}/pets/{petId} là PetFields.type.id (body chỉ có một trường id). Không đưa vào ground truth các body có nhiều trường 'id' (PUT /pets/{petId} có id của pet và type.id; POST/PUT /vets có id của vet và specialties[].id) vì khóa (consumer, 'id') không phân biệt được.",
-  "Spec không khai báo xác thực nên không có cạnh auth."
+  "Spec không khai báo xác thực nên không có cạnh auth.",
+  "Bổ sung 2026-12-20, sau khi đã biết kết quả: thêm GET /v2/owners (content[].pets[].visits[].id, content[].pets[].type.id) vào 8 quan hệ visitId, petTypeId và id của PetType; thiếu sót do Thịnh phát hiện khi kiểm tra chéo (.cross_validation). Số đo lần đầu 27/29 và 67/109 thuộc bản ngày 2026-12-08, được giữ nguyên."
  ]
 }
