@@ -5,190 +5,9 @@
     "spec_version": "3.0.1",
     "title": "VAmPI",
     "endpoint_count": 14,
+    "warnings": [],
     "dependency_stats": {
       "edges": [
-        {
-          "consumer": "GET /users/v1/{username}",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /me",
-          "producer_field": "data.username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (data.username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "GET /users/v1/{username}",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "GET /users/v1/{username}",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1/_debug",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "DELETE /users/v1/{username}",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /me",
-          "producer_field": "data.username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (data.username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "DELETE /users/v1/{username}",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "DELETE /users/v1/{username}",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1/_debug",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "PUT /users/v1/{username}/email",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /me",
-          "producer_field": "data.username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (data.username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "PUT /users/v1/{username}/email",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "PUT /users/v1/{username}/email",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1/_debug",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "PUT /users/v1/{username}/password",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /me",
-          "producer_field": "data.username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (data.username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "PUT /users/v1/{username}/password",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "PUT /users/v1/{username}/password",
-          "param": "username",
-          "location": "path",
-          "producer": "GET /users/v1/_debug",
-          "producer_field": "users[].username",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (users[].username)",
-            "producer là GET danh sách"
-          ]
-        },
-        {
-          "consumer": "GET /books/v1/{book_title}",
-          "param": "book_title",
-          "location": "path",
-          "producer": "GET /books/v1",
-          "producer_field": "Books[].book_title",
-          "kind": "resource_id",
-          "confidence": "medium",
-          "score": 4,
-          "evidence": [
-            "tên field trùng tên tham số (Books[].book_title)",
-            "producer là GET danh sách"
-          ]
-        },
         {
           "consumer": "GET /me",
           "param": "Authorization",
@@ -203,6 +22,90 @@
           ]
         },
         {
+          "consumer": "GET /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "GET /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "DELETE /users/v1/{username}",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
           "consumer": "DELETE /users/v1/{username}",
           "param": "Authorization",
           "location": "header",
@@ -217,6 +120,48 @@
         },
         {
           "consumer": "PUT /users/v1/{username}/email",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/email",
           "param": "Authorization",
           "location": "header",
           "producer": "POST /users/v1/login",
@@ -226,6 +171,48 @@
           "score": 5,
           "evidence": [
             "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /me",
+          "producer_field": "data.username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (data.username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
+          ]
+        },
+        {
+          "consumer": "PUT /users/v1/{username}/password",
+          "param": "username",
+          "location": "path",
+          "producer": "GET /users/v1/_debug",
+          "producer_field": "users[].username",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (users[].username)",
+            "producer là GET danh sách"
           ]
         },
         {
@@ -252,6 +239,20 @@
           "score": 5,
           "evidence": [
             "endpoint yêu cầu xác thực; producer cấp token đăng nhập"
+          ]
+        },
+        {
+          "consumer": "GET /books/v1/{book_title}",
+          "param": "book_title",
+          "location": "path",
+          "producer": "GET /books/v1",
+          "producer_field": "Books[].book_title",
+          "kind": "resource_id",
+          "confidence": "medium",
+          "score": 4,
+          "evidence": [
+            "tên field trùng tên tham số (Books[].book_title)",
+            "producer là GET danh sách"
           ]
         },
         {
@@ -289,7 +290,7 @@
           {
             "endpoint_id": "GET /",
             "method": "GET",
-            "action": "list",
+            "action": "read",
             "auth_required": false
           }
         ],
@@ -365,7 +366,7 @@
               {
                 "endpoint_id": "GET /createdb",
                 "method": "GET",
-                "action": "list",
+                "action": "read",
                 "auth_required": false
               }
             ],
@@ -382,7 +383,7 @@
               {
                 "endpoint_id": "GET /me",
                 "method": "GET",
-                "action": "list",
+                "action": "read",
                 "auth_required": true
               }
             ],
@@ -568,6 +569,7 @@
         "method": "GET",
         "operation_id": "api_views.main.populate_db",
         "summary": "Creates and populates the database with dummy data",
+        "description": "Creates and populates the database with dummy data",
         "tags": [
           "db-init"
         ],
@@ -606,6 +608,7 @@
         "method": "GET",
         "operation_id": "api_views.main.basic",
         "summary": "VAmPI home",
+        "description": "VAmPI is a vulnerable on purpose API. It was created in order to evaluate the efficiency of third party tools in identifying vulnerabilities in APIs but it can also be used in learning/teaching purposes.",
         "tags": [
           "home"
         ],
@@ -656,6 +659,7 @@
         "method": "GET",
         "operation_id": "api_views.users.get_all_users",
         "summary": "Retrieves all users",
+        "description": "Displays all users with basic information",
         "tags": [
           "users"
         ],
@@ -712,6 +716,7 @@
         "method": "GET",
         "operation_id": "api_views.users.debug",
         "summary": "Retrieves all details for all users",
+        "description": "Displays all details for all users",
         "tags": [
           "users"
         ],
@@ -780,6 +785,7 @@
         "method": "POST",
         "operation_id": "api_views.users.register_user",
         "summary": "Register new user",
+        "description": "Register new user",
         "tags": [
           "users"
         ],
@@ -791,6 +797,7 @@
         "header_params": [],
         "request_body": {
           "required": true,
+          "description": "Username of the user",
           "content_type": "application/json",
           "other_content_types": [],
           "json_schema": {
@@ -863,6 +870,7 @@
         "method": "POST",
         "operation_id": "api_views.users.login_user",
         "summary": "Login to VAmPI",
+        "description": "Login to VAmPI",
         "tags": [
           "users"
         ],
@@ -874,6 +882,7 @@
         "header_params": [],
         "request_body": {
           "required": true,
+          "description": "Username of the user",
           "content_type": "application/json",
           "other_content_types": [],
           "json_schema": {
@@ -967,6 +976,7 @@
         "method": "GET",
         "operation_id": "api_views.users.me",
         "summary": "Retrieves currently logged in user",
+        "description": "Displays information about the currently authenticated user",
         "tags": [
           "users"
         ],
@@ -1072,6 +1082,7 @@
         "method": "GET",
         "operation_id": "api_views.users.get_by_username",
         "summary": "Retrieves user by username",
+        "description": "Displays user by username",
         "tags": [
           "users"
         ],
@@ -1082,6 +1093,7 @@
           {
             "name": "username",
             "location": "path",
+            "description": "retrieve username data",
             "type": "string",
             "format": null,
             "required": true,
@@ -1201,6 +1213,7 @@
         "method": "DELETE",
         "operation_id": "api_views.users.delete_user",
         "summary": "Deletes user by username (Only Admins)",
+        "description": "Deletes user by username (Only Admins)",
         "tags": [
           "users"
         ],
@@ -1213,6 +1226,7 @@
           {
             "name": "username",
             "location": "path",
+            "description": "Delete username",
             "type": "string",
             "format": null,
             "required": true,
@@ -1375,6 +1389,7 @@
         "method": "PUT",
         "operation_id": "api_views.users.update_email",
         "summary": "Update users email",
+        "description": "Update a single users email",
         "tags": [
           "users"
         ],
@@ -1387,6 +1402,7 @@
           {
             "name": "username",
             "location": "path",
+            "description": "username to update email",
             "type": "string",
             "format": null,
             "required": true,
@@ -1406,6 +1422,7 @@
         "header_params": [],
         "request_body": {
           "required": true,
+          "description": "field to update",
           "content_type": "application/json",
           "other_content_types": [],
           "json_schema": {
@@ -1544,6 +1561,7 @@
         "method": "PUT",
         "operation_id": "api_views.users.update_password",
         "summary": "Update users password",
+        "description": "Update users password",
         "tags": [
           "users"
         ],
@@ -1556,6 +1574,7 @@
           {
             "name": "username",
             "location": "path",
+            "description": "username to update password",
             "type": "string",
             "format": null,
             "required": true,
@@ -1575,6 +1594,7 @@
         "header_params": [],
         "request_body": {
           "required": true,
+          "description": "field to update",
           "content_type": "application/json",
           "other_content_types": [],
           "json_schema": {
@@ -1713,6 +1733,7 @@
         "method": "GET",
         "operation_id": "api_views.books.get_all_books",
         "summary": "Retrieves all books",
+        "description": "Retrieves all books",
         "tags": [
           "books"
         ],
@@ -1767,6 +1788,7 @@
         "method": "POST",
         "operation_id": "api_views.books.add_new_book",
         "summary": "Add new book",
+        "description": "Add new book",
         "tags": [
           "books"
         ],
@@ -1780,6 +1802,7 @@
         "header_params": [],
         "request_body": {
           "required": true,
+          "description": "Add new book with title and secret content only available to the user who added it.",
           "content_type": "application/json",
           "other_content_types": [],
           "json_schema": {
@@ -1907,6 +1930,7 @@
         "method": "GET",
         "operation_id": "api_views.books.get_by_title",
         "summary": "Retrieves book by title along with secret",
+        "description": "Retrieves book by title along with secret. Only the owner may retrieve it",
         "tags": [
           "books"
         ],
@@ -1919,6 +1943,7 @@
           {
             "name": "book_title",
             "location": "path",
+            "description": "retrieve book data",
             "type": "string",
             "format": null,
             "required": true,

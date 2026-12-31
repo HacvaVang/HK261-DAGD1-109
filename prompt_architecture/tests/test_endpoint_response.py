@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import test_prompt
-from test_prompt import _normalize_endpoint_result
+import prompt_architecture.prompt as prompt
+from prompt_architecture.prompt import _normalize_endpoint_result
 from api_context_selector import APIContextSelector, api_context_selector
 
 
@@ -67,15 +67,15 @@ class NormalizeEndpointResultTests(unittest.TestCase):
 
 class OutputDirectoryTests(unittest.TestCase):
     def setUp(self):
-        self.original_result_dir = test_prompt.RESULT_DIR
+        self.original_result_dir = prompt.RESULT_DIR
 
     def tearDown(self):
-        test_prompt.RESULT_DIR = self.original_result_dir
+        prompt.RESULT_DIR = self.original_result_dir
 
     def test_creates_folder_from_model_and_ir_title(self):
         with TemporaryDirectory() as temp_dir:
-            test_prompt.RESULT_DIR = Path(temp_dir)
-            output_directory = test_prompt.create_output_directory(
+            prompt.RESULT_DIR = Path(temp_dir)
+            output_directory = prompt.create_output_directory(
                 "llama3.1:8b",
                 "VAmPI",
             )

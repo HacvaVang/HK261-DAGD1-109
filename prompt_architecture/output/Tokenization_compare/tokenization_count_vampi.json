@@ -1,0 +1,159 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "system_prompt": "latest assembled Markdown",
+  "dependency_hops": 1,
+  "chat_template": {
+    "return_dict": false,
+    "add_generation_prompt": true,
+    "truncation": false,
+    "enable_thinking": true
+  },
+  "count_scope": "Complete system + user chat input per target, including IR, ODG, resource tree and generation prompt; no output tokens.",
+  "files": [
+    {
+      "source": "prompt_architecture\\openapi_ir\\vampi.json",
+      "endpoints": [
+        {
+          "endpoint_id": "GET /createdb",
+          "original_operations": 14,
+          "selected_operations": 1,
+          "without_selector_tokens": 22702,
+          "with_selector_tokens": 10088,
+          "tokens_saved": 12614,
+          "reduction_percent": 55.56
+        },
+        {
+          "endpoint_id": "GET /",
+          "original_operations": 14,
+          "selected_operations": 1,
+          "without_selector_tokens": 22831,
+          "with_selector_tokens": 10277,
+          "tokens_saved": 12554,
+          "reduction_percent": 54.99
+        },
+        {
+          "endpoint_id": "GET /users/v1",
+          "original_operations": 14,
+          "selected_operations": 8,
+          "without_selector_tokens": 22795,
+          "with_selector_tokens": 17613,
+          "tokens_saved": 5182,
+          "reduction_percent": 22.73
+        },
+        {
+          "endpoint_id": "GET /users/v1/_debug",
+          "original_operations": 14,
+          "selected_operations": 8,
+          "without_selector_tokens": 22870,
+          "with_selector_tokens": 17688,
+          "tokens_saved": 5182,
+          "reduction_percent": 22.66
+        },
+        {
+          "endpoint_id": "POST /users/v1/register",
+          "original_operations": 14,
+          "selected_operations": 8,
+          "without_selector_tokens": 22960,
+          "with_selector_tokens": 17778,
+          "tokens_saved": 5182,
+          "reduction_percent": 22.57
+        },
+        {
+          "endpoint_id": "POST /users/v1/login",
+          "original_operations": 14,
+          "selected_operations": 8,
+          "without_selector_tokens": 23179,
+          "with_selector_tokens": 17997,
+          "tokens_saved": 5182,
+          "reduction_percent": 22.36
+        },
+        {
+          "endpoint_id": "GET /me",
+          "original_operations": 14,
+          "selected_operations": 6,
+          "without_selector_tokens": 23089,
+          "with_selector_tokens": 16325,
+          "tokens_saved": 6764,
+          "reduction_percent": 29.3
+        },
+        {
+          "endpoint_id": "GET /users/v1/{username}",
+          "original_operations": 14,
+          "selected_operations": 9,
+          "without_selector_tokens": 23272,
+          "with_selector_tokens": 19718,
+          "tokens_saved": 3554,
+          "reduction_percent": 15.27
+        },
+        {
+          "endpoint_id": "DELETE /users/v1/{username}",
+          "original_operations": 14,
+          "selected_operations": 9,
+          "without_selector_tokens": 23531,
+          "with_selector_tokens": 19977,
+          "tokens_saved": 3554,
+          "reduction_percent": 15.1
+        },
+        {
+          "endpoint_id": "PUT /users/v1/{username}/email",
+          "original_operations": 14,
+          "selected_operations": 9,
+          "without_selector_tokens": 23522,
+          "with_selector_tokens": 19968,
+          "tokens_saved": 3554,
+          "reduction_percent": 15.11
+        },
+        {
+          "endpoint_id": "PUT /users/v1/{username}/password",
+          "original_operations": 14,
+          "selected_operations": 9,
+          "without_selector_tokens": 23515,
+          "with_selector_tokens": 19961,
+          "tokens_saved": 3554,
+          "reduction_percent": 15.11
+        },
+        {
+          "endpoint_id": "GET /books/v1",
+          "original_operations": 14,
+          "selected_operations": 3,
+          "without_selector_tokens": 22774,
+          "with_selector_tokens": 12260,
+          "tokens_saved": 10514,
+          "reduction_percent": 46.17
+        },
+        {
+          "endpoint_id": "POST /books/v1",
+          "original_operations": 14,
+          "selected_operations": 4,
+          "without_selector_tokens": 23292,
+          "with_selector_tokens": 14101,
+          "tokens_saved": 9191,
+          "reduction_percent": 39.46
+        },
+        {
+          "endpoint_id": "GET /books/v1/{book_title}",
+          "original_operations": 14,
+          "selected_operations": 4,
+          "without_selector_tokens": 23425,
+          "with_selector_tokens": 14234,
+          "tokens_saved": 9191,
+          "reduction_percent": 39.24
+        }
+      ],
+      "summary": {
+        "requests": 14,
+        "without_selector_tokens": 323757,
+        "with_selector_tokens": 227985,
+        "tokens_saved": 95772,
+        "reduction_percent": 29.58
+      }
+    }
+  ],
+  "summary": {
+    "requests": 14,
+    "without_selector_tokens": 323757,
+    "with_selector_tokens": 227985,
+    "tokens_saved": 95772,
+    "reduction_percent": 29.58
+  }
+}

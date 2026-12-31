@@ -1,0 +1,429 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "system_prompt": "latest assembled Markdown",
+  "dependency_hops": 1,
+  "chat_template": {
+    "return_dict": false,
+    "add_generation_prompt": true,
+    "truncation": false,
+    "enable_thinking": true
+  },
+  "count_scope": "Complete system + user chat input per target, including IR, ODG, resource tree and generation prompt; no output tokens.",
+  "files": [
+    {
+      "source": "prompt_architecture\\openapi_ir\\crapi.json",
+      "endpoints": [
+        {
+          "endpoint_id": "POST /identity/api/auth/signup",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63788,
+          "with_selector_tokens": 15851,
+          "tokens_saved": 47937,
+          "reduction_percent": 75.15
+        },
+        {
+          "endpoint_id": "POST /identity/api/auth/login",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63547,
+          "with_selector_tokens": 15610,
+          "tokens_saved": 47937,
+          "reduction_percent": 75.44
+        },
+        {
+          "endpoint_id": "POST /identity/api/auth/forget-password",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63527,
+          "with_selector_tokens": 15590,
+          "tokens_saved": 47937,
+          "reduction_percent": 75.46
+        },
+        {
+          "endpoint_id": "POST /identity/api/auth/v3/check-otp",
+          "original_operations": 44,
+          "selected_operations": 1,
+          "without_selector_tokens": 63819,
+          "with_selector_tokens": 11405,
+          "tokens_saved": 52414,
+          "reduction_percent": 82.13
+        },
+        {
+          "endpoint_id": "POST /identity/api/auth/v2/check-otp",
+          "original_operations": 44,
+          "selected_operations": 1,
+          "without_selector_tokens": 63683,
+          "with_selector_tokens": 11133,
+          "tokens_saved": 52550,
+          "reduction_percent": 82.52
+        },
+        {
+          "endpoint_id": "POST /identity/api/auth/v4.0/user/login-with-token",
+          "original_operations": 44,
+          "selected_operations": 1,
+          "without_selector_tokens": 63581,
+          "with_selector_tokens": 10941,
+          "tokens_saved": 52640,
+          "reduction_percent": 82.79
+        },
+        {
+          "endpoint_id": "POST /identity/api/auth/v2.7/user/login-with-token",
+          "original_operations": 44,
+          "selected_operations": 1,
+          "without_selector_tokens": 63533,
+          "with_selector_tokens": 10845,
+          "tokens_saved": 52688,
+          "reduction_percent": 82.93
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/user/reset-password",
+          "original_operations": 44,
+          "selected_operations": 11,
+          "without_selector_tokens": 63541,
+          "with_selector_tokens": 21766,
+          "tokens_saved": 41775,
+          "reduction_percent": 65.74
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/user/change-email",
+          "original_operations": 44,
+          "selected_operations": 11,
+          "without_selector_tokens": 63533,
+          "with_selector_tokens": 21758,
+          "tokens_saved": 41775,
+          "reduction_percent": 65.75
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/user/verify-email-token",
+          "original_operations": 44,
+          "selected_operations": 11,
+          "without_selector_tokens": 63595,
+          "with_selector_tokens": 21820,
+          "tokens_saved": 41775,
+          "reduction_percent": 65.69
+        },
+        {
+          "endpoint_id": "GET /identity/api/v2/user/dashboard",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63866,
+          "with_selector_tokens": 18345,
+          "tokens_saved": 45521,
+          "reduction_percent": 71.28
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/user/pictures",
+          "original_operations": 44,
+          "selected_operations": 2,
+          "without_selector_tokens": 63730,
+          "with_selector_tokens": 12046,
+          "tokens_saved": 51684,
+          "reduction_percent": 81.1
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/user/videos",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63864,
+          "with_selector_tokens": 18299,
+          "tokens_saved": 45565,
+          "reduction_percent": 71.35
+        },
+        {
+          "endpoint_id": "GET /identity/api/v2/user/videos/{video_id}",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 64070,
+          "with_selector_tokens": 19092,
+          "tokens_saved": 44978,
+          "reduction_percent": 70.2
+        },
+        {
+          "endpoint_id": "PUT /identity/api/v2/user/videos/{video_id}",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 64265,
+          "with_selector_tokens": 19287,
+          "tokens_saved": 44978,
+          "reduction_percent": 69.99
+        },
+        {
+          "endpoint_id": "DELETE /identity/api/v2/user/videos/{video_id}",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63874,
+          "with_selector_tokens": 18896,
+          "tokens_saved": 44978,
+          "reduction_percent": 70.42
+        },
+        {
+          "endpoint_id": "GET /identity/api/v2/user/videos/convert_video",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63602,
+          "with_selector_tokens": 18624,
+          "tokens_saved": 44978,
+          "reduction_percent": 70.72
+        },
+        {
+          "endpoint_id": "DELETE /identity/api/v2/admin/videos/{video_id}",
+          "original_operations": 44,
+          "selected_operations": 4,
+          "without_selector_tokens": 63945,
+          "with_selector_tokens": 15065,
+          "tokens_saved": 48880,
+          "reduction_percent": 76.44
+        },
+        {
+          "endpoint_id": "GET /identity/api/v2/vehicle/vehicles",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 64198,
+          "with_selector_tokens": 18581,
+          "tokens_saved": 45617,
+          "reduction_percent": 71.06
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/vehicle/add_vehicle",
+          "original_operations": 44,
+          "selected_operations": 5,
+          "without_selector_tokens": 63657,
+          "with_selector_tokens": 15363,
+          "tokens_saved": 48294,
+          "reduction_percent": 75.87
+        },
+        {
+          "endpoint_id": "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "original_operations": 44,
+          "selected_operations": 9,
+          "without_selector_tokens": 64264,
+          "with_selector_tokens": 23570,
+          "tokens_saved": 40694,
+          "reduction_percent": 63.32
+        },
+        {
+          "endpoint_id": "POST /identity/api/v2/vehicle/resend_email",
+          "original_operations": 44,
+          "selected_operations": 5,
+          "without_selector_tokens": 63508,
+          "with_selector_tokens": 15214,
+          "tokens_saved": 48294,
+          "reduction_percent": 76.04
+        },
+        {
+          "endpoint_id": "GET /community/api/v2/community/posts/{postId}",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64350,
+          "with_selector_tokens": 20404,
+          "tokens_saved": 43946,
+          "reduction_percent": 68.29
+        },
+        {
+          "endpoint_id": "POST /community/api/v2/community/posts",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 63905,
+          "with_selector_tokens": 19959,
+          "tokens_saved": 43946,
+          "reduction_percent": 68.77
+        },
+        {
+          "endpoint_id": "POST /community/api/v2/community/posts/{postId}/comment",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64497,
+          "with_selector_tokens": 20551,
+          "tokens_saved": 43946,
+          "reduction_percent": 68.14
+        },
+        {
+          "endpoint_id": "GET /community/api/v2/community/posts/recent",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64298,
+          "with_selector_tokens": 20352,
+          "tokens_saved": 43946,
+          "reduction_percent": 68.35
+        },
+        {
+          "endpoint_id": "POST /community/api/v2/coupon/new-coupon",
+          "original_operations": 44,
+          "selected_operations": 3,
+          "without_selector_tokens": 63604,
+          "with_selector_tokens": 12726,
+          "tokens_saved": 50878,
+          "reduction_percent": 79.99
+        },
+        {
+          "endpoint_id": "POST /community/api/v2/coupon/validate-coupon",
+          "original_operations": 44,
+          "selected_operations": 3,
+          "without_selector_tokens": 63719,
+          "with_selector_tokens": 12841,
+          "tokens_saved": 50878,
+          "reduction_percent": 79.85
+        },
+        {
+          "endpoint_id": "GET /workshop/api/shop/products",
+          "original_operations": 44,
+          "selected_operations": 5,
+          "without_selector_tokens": 63628,
+          "with_selector_tokens": 16431,
+          "tokens_saved": 47197,
+          "reduction_percent": 74.18
+        },
+        {
+          "endpoint_id": "POST /workshop/api/shop/products",
+          "original_operations": 44,
+          "selected_operations": 5,
+          "without_selector_tokens": 63843,
+          "with_selector_tokens": 16646,
+          "tokens_saved": 47197,
+          "reduction_percent": 73.93
+        },
+        {
+          "endpoint_id": "POST /workshop/api/shop/orders",
+          "original_operations": 44,
+          "selected_operations": 8,
+          "without_selector_tokens": 63917,
+          "with_selector_tokens": 21801,
+          "tokens_saved": 42116,
+          "reduction_percent": 65.89
+        },
+        {
+          "endpoint_id": "PUT /workshop/api/shop/orders/{order_id}",
+          "original_operations": 44,
+          "selected_operations": 8,
+          "without_selector_tokens": 64792,
+          "with_selector_tokens": 22676,
+          "tokens_saved": 42116,
+          "reduction_percent": 65.0
+        },
+        {
+          "endpoint_id": "GET /workshop/api/shop/orders/{order_id}",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64320,
+          "with_selector_tokens": 19599,
+          "tokens_saved": 44721,
+          "reduction_percent": 69.53
+        },
+        {
+          "endpoint_id": "GET /workshop/api/shop/orders/all",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64017,
+          "with_selector_tokens": 19296,
+          "tokens_saved": 44721,
+          "reduction_percent": 69.86
+        },
+        {
+          "endpoint_id": "POST /workshop/api/shop/orders/return_order",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64512,
+          "with_selector_tokens": 19791,
+          "tokens_saved": 44721,
+          "reduction_percent": 69.32
+        },
+        {
+          "endpoint_id": "POST /workshop/api/shop/apply_coupon",
+          "original_operations": 44,
+          "selected_operations": 10,
+          "without_selector_tokens": 63666,
+          "with_selector_tokens": 22836,
+          "tokens_saved": 40830,
+          "reduction_percent": 64.13
+        },
+        {
+          "endpoint_id": "GET /workshop/api/shop/return_qr_code",
+          "original_operations": 44,
+          "selected_operations": 9,
+          "without_selector_tokens": 63312,
+          "with_selector_tokens": 20273,
+          "tokens_saved": 43039,
+          "reduction_percent": 67.98
+        },
+        {
+          "endpoint_id": "GET /workshop/api/management/users/all",
+          "original_operations": 44,
+          "selected_operations": 2,
+          "without_selector_tokens": 63758,
+          "with_selector_tokens": 12104,
+          "tokens_saved": 51654,
+          "reduction_percent": 81.02
+        },
+        {
+          "endpoint_id": "GET /workshop/api/mechanic/",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 63569,
+          "with_selector_tokens": 19189,
+          "tokens_saved": 44380,
+          "reduction_percent": 69.81
+        },
+        {
+          "endpoint_id": "POST /workshop/api/merchant/contact_mechanic",
+          "original_operations": 44,
+          "selected_operations": 5,
+          "without_selector_tokens": 64441,
+          "with_selector_tokens": 17646,
+          "tokens_saved": 46795,
+          "reduction_percent": 72.62
+        },
+        {
+          "endpoint_id": "GET /workshop/api/mechanic/receive_report",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64145,
+          "with_selector_tokens": 18069,
+          "tokens_saved": 46076,
+          "reduction_percent": 71.83
+        },
+        {
+          "endpoint_id": "GET /workshop/api/mechanic/mechanic_report",
+          "original_operations": 44,
+          "selected_operations": 7,
+          "without_selector_tokens": 64275,
+          "with_selector_tokens": 19895,
+          "tokens_saved": 44380,
+          "reduction_percent": 69.05
+        },
+        {
+          "endpoint_id": "GET /workshop/api/mechanic/service_requests",
+          "original_operations": 44,
+          "selected_operations": 6,
+          "without_selector_tokens": 64450,
+          "with_selector_tokens": 18086,
+          "tokens_saved": 46364,
+          "reduction_percent": 71.94
+        },
+        {
+          "endpoint_id": "POST /workshop/api/mechanic/signup",
+          "original_operations": 44,
+          "selected_operations": 5,
+          "without_selector_tokens": 63651,
+          "with_selector_tokens": 15971,
+          "tokens_saved": 47680,
+          "reduction_percent": 74.91
+        }
+      ],
+      "summary": {
+        "requests": 44,
+        "without_selector_tokens": 2811659,
+        "with_selector_tokens": 776243,
+        "tokens_saved": 2035416,
+        "reduction_percent": 72.39
+      }
+    }
+  ],
+  "summary": {
+    "requests": 44,
+    "without_selector_tokens": 2811659,
+    "with_selector_tokens": 776243,
+    "tokens_saved": 2035416,
+    "reduction_percent": 72.39
+  }
+}
