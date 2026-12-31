@@ -1,0 +1,222 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "system_prompt": "latest assembled Markdown",
+  "dependency_hops": 1,
+  "chat_template": {
+    "return_dict": false,
+    "add_generation_prompt": true,
+    "truncation": false,
+    "enable_thinking": true
+  },
+  "count_scope": "Complete system + user chat input per target, including IR, ODG, resource tree and generation prompt; no output tokens.",
+  "files": [
+    {
+      "source": "prompt_architecture\\openapi_ir\\restaurant.json",
+      "endpoints": [
+        {
+          "endpoint_id": "GET /healthcheck",
+          "original_operations": 21,
+          "selected_operations": 1,
+          "without_selector_tokens": 32335,
+          "with_selector_tokens": 9911,
+          "tokens_saved": 22424,
+          "reduction_percent": 69.35
+        },
+        {
+          "endpoint_id": "GET /menu",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 32582,
+          "with_selector_tokens": 15108,
+          "tokens_saved": 17474,
+          "reduction_percent": 53.63
+        },
+        {
+          "endpoint_id": "PUT /menu",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33192,
+          "with_selector_tokens": 15681,
+          "tokens_saved": 17511,
+          "reduction_percent": 52.76
+        },
+        {
+          "endpoint_id": "DELETE /menu/{item_id}",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 32944,
+          "with_selector_tokens": 15433,
+          "tokens_saved": 17511,
+          "reduction_percent": 53.15
+        },
+        {
+          "endpoint_id": "PUT /menu/{item_id}",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33394,
+          "with_selector_tokens": 15883,
+          "tokens_saved": 17511,
+          "reduction_percent": 52.44
+        },
+        {
+          "endpoint_id": "POST /orders",
+          "original_operations": 21,
+          "selected_operations": 7,
+          "without_selector_tokens": 33649,
+          "with_selector_tokens": 19669,
+          "tokens_saved": 13980,
+          "reduction_percent": 41.55
+        },
+        {
+          "endpoint_id": "GET /orders",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33399,
+          "with_selector_tokens": 17815,
+          "tokens_saved": 15584,
+          "reduction_percent": 46.66
+        },
+        {
+          "endpoint_id": "GET /orders/{order_id}",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33453,
+          "with_selector_tokens": 17869,
+          "tokens_saved": 15584,
+          "reduction_percent": 46.58
+        },
+        {
+          "endpoint_id": "GET /orders/status/{order_id}",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33151,
+          "with_selector_tokens": 17567,
+          "tokens_saved": 15584,
+          "reduction_percent": 47.01
+        },
+        {
+          "endpoint_id": "GET /profile",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 32614,
+          "with_selector_tokens": 15368,
+          "tokens_saved": 17246,
+          "reduction_percent": 52.88
+        },
+        {
+          "endpoint_id": "PUT /profile",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33340,
+          "with_selector_tokens": 15861,
+          "tokens_saved": 17479,
+          "reduction_percent": 52.43
+        },
+        {
+          "endpoint_id": "PATCH /profile",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33093,
+          "with_selector_tokens": 15847,
+          "tokens_saved": 17246,
+          "reduction_percent": 52.11
+        },
+        {
+          "endpoint_id": "POST /token",
+          "original_operations": 21,
+          "selected_operations": 1,
+          "without_selector_tokens": 33021,
+          "with_selector_tokens": 11282,
+          "tokens_saved": 21739,
+          "reduction_percent": 65.83
+        },
+        {
+          "endpoint_id": "POST /register",
+          "original_operations": 21,
+          "selected_operations": 3,
+          "without_selector_tokens": 33071,
+          "with_selector_tokens": 13586,
+          "tokens_saved": 19485,
+          "reduction_percent": 58.92
+        },
+        {
+          "endpoint_id": "POST /reset-password",
+          "original_operations": 21,
+          "selected_operations": 2,
+          "without_selector_tokens": 32758,
+          "with_selector_tokens": 11522,
+          "tokens_saved": 21236,
+          "reduction_percent": 64.83
+        },
+        {
+          "endpoint_id": "POST /reset-password/new-password",
+          "original_operations": 21,
+          "selected_operations": 2,
+          "without_selector_tokens": 32836,
+          "with_selector_tokens": 11600,
+          "tokens_saved": 21236,
+          "reduction_percent": 64.67
+        },
+        {
+          "endpoint_id": "GET /admin/stats/disk",
+          "original_operations": 21,
+          "selected_operations": 2,
+          "without_selector_tokens": 32930,
+          "with_selector_tokens": 12210,
+          "tokens_saved": 20720,
+          "reduction_percent": 62.92
+        },
+        {
+          "endpoint_id": "PUT /users/update_role",
+          "original_operations": 21,
+          "selected_operations": 5,
+          "without_selector_tokens": 33238,
+          "with_selector_tokens": 15783,
+          "tokens_saved": 17455,
+          "reduction_percent": 52.52
+        },
+        {
+          "endpoint_id": "GET /referral-code",
+          "original_operations": 21,
+          "selected_operations": 3,
+          "without_selector_tokens": 32515,
+          "with_selector_tokens": 12523,
+          "tokens_saved": 19992,
+          "reduction_percent": 61.49
+        },
+        {
+          "endpoint_id": "POST /apply-referral",
+          "original_operations": 21,
+          "selected_operations": 3,
+          "without_selector_tokens": 33064,
+          "with_selector_tokens": 13072,
+          "tokens_saved": 19992,
+          "reduction_percent": 60.46
+        },
+        {
+          "endpoint_id": "GET /discount-coupons",
+          "original_operations": 21,
+          "selected_operations": 3,
+          "without_selector_tokens": 32688,
+          "with_selector_tokens": 13349,
+          "tokens_saved": 19339,
+          "reduction_percent": 59.16
+        }
+      ],
+      "summary": {
+        "requests": 21,
+        "without_selector_tokens": 693267,
+        "with_selector_tokens": 306939,
+        "tokens_saved": 386328,
+        "reduction_percent": 55.73
+      }
+    }
+  ],
+  "summary": {
+    "requests": 21,
+    "without_selector_tokens": 693267,
+    "with_selector_tokens": 306939,
+    "tokens_saved": 386328,
+    "reduction_percent": 55.73
+  }
+}

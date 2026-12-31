@@ -1,0 +1,1606 @@
+{
+  "endpoints": [
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "read",
+          "resource_type": "createdb",
+          "resource_identifiers": [
+            {
+              "name": "createdb",
+              "location": "path",
+              "source_path": "resource_tree.root.children[0].segment"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "endpoint_id",
+              "observed_value": "GET /createdb",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "resource_tree.root.children[0].segment",
+              "observed_value": "createdb",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /createdb",
+        "path": "/createdb",
+        "method": "GET",
+        "operation_id": "api_views.main.populate_db",
+        "summary": "Creates and populates the database with dummy data"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "read",
+          "resource_type": "namespace",
+          "resource_identifiers": [
+            {
+              "name": "namespace",
+              "location": "path",
+              "source_path": "resource_tree.root.segment"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "resource_tree.root.segment",
+              "observed_value": "/",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "no_indicator",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [],
+        "endpoint_id": "GET /",
+        "path": "/",
+        "method": "GET",
+        "operation_id": "api_views.main.basic",
+        "summary": "VAmPI home"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "GET /users/v1/{username}"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /users/v1",
+              "observed_value": "Retrieves all users",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /users/v1/{username}",
+                "observed_value": "username",
+                "evidence_type": "missing_declaration"
+              }
+            ],
+            "reasoning": "The endpoint GET /users/v1 is used to list all users, but the resource tree shows that the username is used as an identifier for individual users. This suggests that the backend may not properly enforce object-level authorization when listing users, as the username is used to identify individual users in the system.",
+            "missing_information": [
+              "Authorization policy for user listing",
+              "How the backend handles user identification in the list operation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The backend may allow unauthorized access to user details when listing users, as the username is used as an identifier for individual users in the system.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "GET /users/v1",
+        "path": "/users/v1",
+        "method": "GET",
+        "operation_id": "api_views.users.get_all_users",
+        "summary": "Retrieves all users"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "list",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path",
+              "observed_value": "/users/v1/_debug",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "method",
+              "observed_value": "GET",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "operation_id",
+              "observed_value": "api_views.users.debug",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "summary",
+              "observed_value": "Retrieves all details for all users",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "description",
+              "observed_value": "Displays all details for all users",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].location",
+                "observed_value": "path",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "GET /users/v1",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer_field",
+                "observed_value": "users[].username",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].kind",
+                "observed_value": "resource_id",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses a path parameter 'username' that is referenced in the producer endpoint (GET /users/v1) as 'users[].username'. This indicates that the endpoint may be using a user identifier from the client to access user details, but the authorization check is not properly enforced since the endpoint is public (auth_required: false).",
+            "missing_information": [
+              "Authorization policy for user access",
+              "Specific ownership checks for user details"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "A user can access their own user details without proper authorization checks, potentially leading to unauthorized access to sensitive user information.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "email",
+                "password",
+                "admin"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "user should be authorized to access their own details",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /users/v1",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.users.items.properties.password",
+                "observed_value": {
+                  "type": "string",
+                  "example": "pass1"
+                },
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[0].json_schema.properties.users.items.properties.admin",
+                "observed_value": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint returns sensitive user properties such as 'password' and 'admin' which are not typically protected by authorization checks. Since the endpoint is public (auth_required: false), these properties could be exposed to unauthorized users.",
+            "missing_information": [
+              "Authorization policy for password and admin properties",
+              "Specific data exposure policies"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Sensitive user properties like password and admin status are exposed without proper authorization checks, potentially leading to data leakage.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "password",
+                "admin"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "Only authenticated users should access password and admin status",
+              "policy_source": "unknown",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.users.items.properties.password",
+                  "observed_value": {
+                    "type": "string",
+                    "example": "pass1"
+                  },
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /users/v1/_debug",
+        "path": "/users/v1/_debug",
+        "method": "GET",
+        "operation_id": "api_views.users.debug",
+        "summary": "Retrieves all details for all users"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "register_user",
+          "resource_type": "user",
+          "resource_identifiers": [],
+          "state_effect": "NONE",
+          "evidence": []
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "endpoint_id",
+                "observed_value": "POST /users/v1/register",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint creates new user without authentication, but the resource tree shows that user creation requires authentication for subsequent operations (e.g., delete, update). This suggests potential object-level authorization issues for new users.",
+            "missing_information": [
+              "Whether the backend enforces authentication for new user creation",
+              "Specific ownership policies for user resources"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "New users can be created without authentication, but subsequent operations (like deletion) require admin privileges, leading to potential object-level authorization bypass.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "endpoint_id",
+                "observed_value": "POST /users/v1/register",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint does not require authentication, but the resource tree indicates that user management operations (e.g., delete, update) require authentication. This suggests potential function-level authorization issues for user registration.",
+            "missing_information": [
+              "Authentication mechanism for user registration",
+              "Specific permissions required for user registration"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "User registration can be performed without authentication, but the backend may enforce different permissions for subsequent user operations, leading to potential function-level authorization bypass.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties",
+                "observed_value": {
+                  "username": {
+                    "type": "string",
+                    "example": "name1"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "pass1"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "user@tempmail.com"
+                  }
+                },
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "responses[].json_schema.properties",
+                "observed_value": {
+                  "message": {
+                    "type": "string",
+                    "example": "Successfully registered. Login to receive an auth token."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "success",
+                      "fail"
+                    ]
+                  }
+                },
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The registration endpoint accepts sensitive fields (username, password, email) in the request body, but there is no indication of input validation or authorization checks for these fields. This suggests potential unauthorized property modification and excessive data exposure.",
+            "missing_information": [
+              "Validation rules for sensitive fields",
+              "Authorization checks for sensitive fields"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Sensitive user information (password, email) can be modified without proper authorization checks, leading to potential unauthorized property modification and excessive data exposure.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [],
+              "target_properties": [
+                "password",
+                "email"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /users/v1/register",
+        "path": "/users/v1/register",
+        "method": "POST",
+        "operation_id": "api_views.users.register_user",
+        "summary": "Register new user"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "login",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.username"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.username",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.password",
+              "observed_value": "password",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.username",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires username as input for authentication but does not enforce object-level authorization. The username is used to identify the user object, but there is no explicit authorization check for the user object itself.",
+            "missing_information": [
+              "Authorization policy for user objects",
+              "Rationale for why user object authorization is not enforced"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized access to user objects via username manipulation",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "user object authorization",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "endpoint_id",
+                "observed_value": "POST /users/v1/login",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The login endpoint is a function that requires authentication but does not enforce role-based authorization. The function is designed to authenticate users but lacks explicit authorization checks for specific roles.",
+            "missing_information": [
+              "Role-based authorization policy for login function",
+              "Rationale for why role-based authorization is not enforced"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized function access for login without role-based authorization",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "role-based authorization",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.password",
+                "observed_value": "password",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The password field is a sensitive property that could be modified without proper authorization. However, the login endpoint does not enforce property-level authorization for password fields.",
+            "missing_information": [
+              "Authorization policy for password fields",
+              "Rationale for why password field authorization is not enforced"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "Unauthorized modification of password fields without proper authorization",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [],
+              "target_properties": [
+                "password"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "password field authorization",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /users/v1/login",
+        "path": "/users/v1/login",
+        "method": "POST",
+        "operation_id": "api_views.users.login_user",
+        "summary": "Login to VAmPI"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "user",
+              "location": "header",
+              "source_path": "data.username"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "endpoint_id",
+              "observed_value": "GET /me",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "auth_required",
+              "observed_value": "true",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "auth_schemes",
+              "observed_value": [
+                "bearerAuth"
+              ],
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "responses[0].json_schema.properties.data",
+              "observed_value": {
+                "admin": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "email": {
+                  "type": "string",
+                  "example": "mail1@mail.com"
+                },
+                "username": {
+                  "type": "string",
+                  "example": "name1"
+                }
+              },
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "Authorization",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "POST /users/v1/login",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer_field",
+                "observed_value": "auth_token",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint GET /me requires authentication token from POST /users/v1/login. The token is used to identify the user, but there is no explicit ownership check on the user object. This suggests potential object-level authorization issues where the user might not be authorized to access their own data.",
+            "missing_information": [
+              "Explicit ownership policy for user data",
+              "Authorization checks on user object"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The user may access their own data without proper ownership verification, allowing unauthorized access to user information.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "user"
+              ],
+              "target_properties": [
+                "email",
+                "username",
+                "admin"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "user must own the data",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.data",
+                  "observed_value": {
+                    "admin": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "mail1@mail.com"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "name1"
+                    }
+                  },
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.data.properties.admin",
+                "observed_value": {
+                  "type": "boolean",
+                  "example": false
+                },
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response includes an 'admin' property that is a boolean. This property is not protected by authorization checks and could be modified by unauthorized users, leading to potential unauthorized privilege escalation.",
+            "missing_information": [
+              "Authorization checks for 'admin' property",
+              "Policy for admin role"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "The 'admin' property can be modified without proper authorization, potentially allowing privilege escalation.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "user"
+              ],
+              "target_properties": [
+                "admin"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "admin property must be read-only for non-admin users",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.data.properties.admin",
+                  "observed_value": {
+                    "type": "boolean",
+                    "example": false
+                  },
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /me",
+        "path": "/me",
+        "method": "GET",
+        "operation_id": "api_views.users.me",
+        "summary": "Retrieves currently logged in user"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[1].param",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[2].param",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint GET /users/v1/{username} uses username from path parameter. The username is also used as identifier in GET /me, GET /users/v1, and GET /users/v1/_debug. However, the endpoint does not require authentication, while the producer endpoints (GET /me, GET /users/v1, GET /users/v1/_debug) are either public or require authentication. This suggests potential object-level authorization bypass.",
+            "missing_information": [
+              "Whether the username is validated against the user's actual identity",
+              "The authorization policy for the user resource"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker can retrieve user information by username without being authenticated, potentially accessing users that are not intended for public view.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "username",
+                "email"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "public",
+              "expected_policy": "user should be authenticated",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /me",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[1].producer",
+                  "observed_value": "GET /users/v1",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[2].producer",
+                  "observed_value": "GET /users/v1/_debug",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_required",
+                "observed_value": "false",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint does not require authentication, but it uses identifiers that are typically associated with authenticated users (from GET /me, GET /users/v1, and GET /users/v1/_debug). This suggests potential function-level authorization bypass for user retrieval.",
+            "missing_information": [
+              "The authorization policy for the user retrieval function",
+              "Whether the endpoint is intended for public use"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker can retrieve user information without authentication, potentially bypassing authorization checks for user retrieval.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "username",
+                "email"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "public",
+              "expected_policy": "user retrieval should be authenticated",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /me",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[1].producer",
+                  "observed_value": "GET /users/v1",
+                  "evidence_type": "specification_value"
+                },
+                {
+                  "source_path": "depends_on[2].producer",
+                  "observed_value": "GET /users/v1/_debug",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties.email",
+                "observed_value": "email",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint returns email information, which is a sensitive property that should be protected. However, the endpoint does not require authentication, suggesting potential unauthorized disclosure of email information.",
+            "missing_information": [
+              "The authorization policy for email disclosure",
+              "Whether email is sensitive information"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "An attacker can retrieve email information without authentication, potentially exposing sensitive user data.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "email"
+              ],
+              "authorized_actor": "unknown",
+              "test_actor": "public",
+              "expected_policy": "email should be protected",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.email",
+                  "observed_value": "email",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "GET",
+        "operation_id": "api_views.users.get_by_username",
+        "summary": "Retrieves user by username"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "DELETE",
+          "action": "delete",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint DELETE /users/v1/{username} uses username from path parameter, but the resource tree shows that username is sourced from GET /me (data.username) and GET /users/v1 (users[].username). This indicates potential object-level authorization bypass since the backend may not enforce proper ownership checks on the username.",
+            "missing_information": [
+              "Whether the backend checks for admin role before deleting the user"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with a valid token may delete any user by manipulating the username parameter, bypassing ownership checks.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [],
+              "authorized_actor": "admin",
+              "test_actor": "any_user",
+              "expected_policy": "Only admin users may delete users",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "description",
+                  "observed_value": "Deletes user by username (Only Admins)",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_required",
+                "observed_value": "true",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication (bearerAuth), but the resource tree shows that the username is sourced from multiple endpoints without explicit role checks. This suggests potential function-level authorization bypass where the backend may not enforce proper role checks for deletion operations.",
+            "missing_information": [
+              "Explicit role-based authorization checks in the backend"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with a valid token may perform deletion without proper role validation, leading to unauthorized user deletion.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "admin",
+              "test_actor": "any_user",
+              "expected_policy": "Only admin users may delete users",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "description",
+                  "observed_value": "Deletes user by username (Only Admins)",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "responses[0].json_schema.properties",
+                "observed_value": "message",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The response schema includes a 'message' property that may be exposed without proper authorization checks, indicating potential unauthorized property disclosure.",
+            "missing_information": [
+              "Whether the 'message' property is sensitive and requires authorization"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "The 'message' property in the response may be disclosed without proper authorization, potentially revealing sensitive information.",
+            "testing_context": {
+              "test_kind": "PROPERTY_READ",
+              "target_identifiers": [],
+              "target_properties": [
+                "message"
+              ],
+              "authorized_actor": "admin",
+              "test_actor": "any_user",
+              "expected_policy": "Message should be accessible only to admin users",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "responses[0].json_schema.properties.message",
+                  "observed_value": "message",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "DELETE /users/v1/{username}",
+        "path": "/users/v1/{username}",
+        "method": "DELETE",
+        "operation_id": "api_views.users.delete_user",
+        "summary": "Deletes user by username (Only Admins)"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "RESOURCE_MODIFIED",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint uses username as path parameter to identify user, but no explicit ownership check (e.g., admin-only) in the operation description or response schema. The resource tree shows that the endpoint is under the user resource with id_source from multiple producers, but no clear ownership policy is defined.",
+            "missing_information": [
+              "Explicit ownership check policy for user deletion",
+              "Authorization scope for user update operations"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could update the email of a user without proper ownership verification, as the endpoint does not enforce that the user being updated matches the authenticated user.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must be the owner of the user account to update email",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "endpoint_id",
+                  "observed_value": "PUT /users/v1/{username}/email",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_required",
+                "observed_value": "true",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint requires authentication (bearerAuth), but the operation description does not specify the required role or permission for email updates. The resource tree shows that the endpoint is under the user resource with id_source from multiple producers, but no clear role-based authorization is defined.",
+            "missing_information": [
+              "Required role or permission for email updates",
+              "Authorization scope for user update operations"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker with valid authentication token might be able to update the email of any user without proper role-based authorization.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have permission to update email for the specified user",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "endpoint_id",
+                  "observed_value": "PUT /users/v1/{username}/email",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.email",
+                "observed_value": {
+                  "type": "string",
+                  "example": "mail3@mail.com"
+                },
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The request body includes an email field that is not validated for format or uniqueness. The operation does not specify any constraints on the email field beyond basic string validation, which could lead to unauthorized email updates.",
+            "missing_information": [
+              "Email format validation policy",
+              "Uniqueness constraint for email addresses"
+            ],
+            "confidence": "low",
+            "security_hypothesis": "An attacker could provide an invalid email address that bypasses validation and updates the user's email without proper authorization.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "email"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "Email must be a valid format and unique for the user",
+              "policy_source": "documented",
+              "policy_evidence": [
+                {
+                  "source_path": "request_body.json_schema.properties.email",
+                  "observed_value": {
+                    "type": "string",
+                    "example": "mail3@mail.com"
+                  },
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "PUT /users/v1/{username}/email",
+        "path": "/users/v1/{username}/email",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_email",
+        "summary": "Update users email"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "UPDATE",
+          "action": "update",
+          "resource_type": "user",
+          "resource_identifiers": [
+            {
+              "name": "username",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "RESOURCE_MODIFIED",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "username",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "potential",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "path_params[0].name",
+                "observed_value": "username",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint uses username as path parameter to identify user, but no explicit ownership check (e.g., user must be authenticated and authorized to update their own password).",
+            "missing_information": [
+              "Explicit ownership policy for user resource",
+              "Authorization check for password update operation"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Unauthorized users can update password of any user by manipulating username parameter.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must be the owner of the user resource to update password",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer",
+                  "observed_value": "GET /me",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BFLA",
+            "evidence": [
+              {
+                "source_path": "auth_required",
+                "observed_value": "true",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint requires authentication but does not explicitly define role-based authorization for password update operation.",
+            "missing_information": [
+              "Role-based authorization policy for password update",
+              "Specific permissions required for password update"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Users with insufficient permissions may be allowed to update passwords.",
+            "testing_context": {
+              "test_kind": "FUNCTION_ACCESS",
+              "target_identifiers": [],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "User must have 'password_update' permission",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[3].producer",
+                  "observed_value": "POST /users/v1/login",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.password",
+                "observed_value": "password",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Password field is present in request body but no explicit read-only or write-only constraints for password field.",
+            "missing_information": [
+              "Write-only constraint for password field",
+              "Validation of password field against security policies"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Attackers may update password without proper validation or authorization.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "username"
+              ],
+              "target_properties": [
+                "password"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "Password field must be validated and authorized",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "request_body.json_schema.properties.password",
+                  "observed_value": "password",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "PUT /users/v1/{username}/password",
+        "path": "/users/v1/{username}/password",
+        "method": "PUT",
+        "operation_id": "api_views.users.update_password",
+        "summary": "Update users password"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "NONE",
+          "action": "list",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "GET /books/v1/{book_title}.path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "GET /books/v1.path",
+              "observed_value": "/books/v1",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "GET /books/v1.responses[0].json_schema.properties.Books.items.properties.book_title",
+              "observed_value": "book_title",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "GET /books/v1.responses[0].json_schema.properties.Books.items.properties.user",
+              "observed_value": "user",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "GET /books/v1/{book_title}.depends_on[0].param",
+                "observed_value": "book_title",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "GET /books/v1/{book_title}.depends_on[0].producer",
+                "observed_value": "GET /books/v1",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint GET /books/v1/{book_title} depends on GET /books/v1 for the book_title identifier, indicating that the book_title is used as a resource identifier in the list endpoint. This suggests that the list endpoint may not properly validate ownership of books before providing the book_title to the read endpoint.",
+            "missing_information": [
+              "Ownership policy for books",
+              "Authorization check for book_title in read endpoint"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The list endpoint may provide book titles that can be used to access books without proper ownership validation, allowing unauthorized users to retrieve books they don't own.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "book_title"
+              ],
+              "target_properties": [],
+              "authorized_actor": "unknown",
+              "test_actor": "unknown",
+              "expected_policy": "unknown",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "GET /books/v1",
+        "path": "/books/v1",
+        "method": "GET",
+        "operation_id": "api_views.books.get_all_books",
+        "summary": "Retrieves all books"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "CREATE",
+          "action": "create",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "body",
+              "source_path": "request_body.json_schema.properties.book_title"
+            }
+          ],
+          "state_effect": "DATA_READ",
+          "evidence": [
+            {
+              "source_path": "request_body.json_schema.properties.book_title",
+              "observed_value": "book99",
+              "evidence_type": "specification_value"
+            },
+            {
+              "source_path": "request_body.json_schema.properties.secret",
+              "observed_value": "pass1secret",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "potential"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.book_title",
+                "observed_value": "book99",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "Endpoint creates a book with a title provided by client. The title is used as identifier for the book. However, there is no explicit ownership check in the resource tree or dependency graph to ensure that the client has permission to create books with the given title.",
+            "missing_information": [
+              "Ownership policy for books in the resource tree",
+              "How the book title is validated against existing books"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "Client can create a book with a title that already exists, bypassing ownership checks.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "book_title"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "documented",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          },
+          {
+            "category": "BOPLA",
+            "evidence": [
+              {
+                "source_path": "request_body.json_schema.properties.secret",
+                "observed_value": "pass1secret",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The 'secret' field in the request body is a sensitive property that is not explicitly restricted to the user who created the book. There is no clear ownership check in the resource tree to ensure that the secret content is only accessible to the book's owner.",
+            "missing_information": [
+              "How the 'secret' field is validated for ownership",
+              "Whether the 'secret' field is read-only or has specific access controls"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "The 'secret' field may be written by any user, potentially exposing sensitive information to unauthorized parties.",
+            "testing_context": {
+              "test_kind": "PROPERTY_WRITE",
+              "target_identifiers": [
+                "book_title"
+              ],
+              "target_properties": [
+                "secret"
+              ],
+              "authorized_actor": "user",
+              "test_actor": "unauthorized_user",
+              "expected_policy": "documented",
+              "policy_source": "unknown",
+              "policy_evidence": []
+            }
+          }
+        ],
+        "endpoint_id": "POST /books/v1",
+        "path": "/books/v1",
+        "method": "POST",
+        "operation_id": "api_views.books.add_new_book",
+        "summary": "Add new book"
+      }
+    },
+    {
+      "endpoint": {
+        "semantic_metadata": {
+          "crud": "READ",
+          "action": "read",
+          "resource_type": "book",
+          "resource_identifiers": [
+            {
+              "name": "book_title",
+              "location": "path",
+              "source_path": "path_params[0].name"
+            }
+          ],
+          "state_effect": "NONE",
+          "evidence": [
+            {
+              "source_path": "path_params[0].name",
+              "observed_value": "book_title",
+              "evidence_type": "specification_value"
+            }
+          ]
+        },
+        "status": {
+          "BOLA": "potential",
+          "BFLA": "no_indicator",
+          "BOPLA": "no_indicator"
+        },
+        "findings": [
+          {
+            "category": "BOLA",
+            "evidence": [
+              {
+                "source_path": "depends_on[0].param",
+                "observed_value": "book_title",
+                "evidence_type": "specification_value"
+              },
+              {
+                "source_path": "depends_on[0].producer",
+                "observed_value": "GET /books/v1",
+                "evidence_type": "specification_value"
+              }
+            ],
+            "reasoning": "The endpoint uses a path parameter `book_title` that is derived from the `Books[].book_title` field in the list endpoint. This suggests that the `book_title` identifier is not securely validated against ownership, as the list endpoint does not enforce ownership checks. The resource tree indicates that the `book_title` is used as an identifier for the book resource, but there is no explicit ownership check in the read operation.",
+            "missing_information": [
+              "Ownership policy for book resources",
+              "How the `owner` field is validated in the response"
+            ],
+            "confidence": "medium",
+            "security_hypothesis": "An attacker could use a `book_title` from the list endpoint to access books without verifying ownership, potentially bypassing authorization checks.",
+            "testing_context": {
+              "test_kind": "OBJECT_ACCESS",
+              "target_identifiers": [
+                "book_title"
+              ],
+              "target_properties": [],
+              "authorized_actor": "user",
+              "test_actor": "attacker",
+              "expected_policy": "owner",
+              "policy_source": "inferred",
+              "policy_evidence": [
+                {
+                  "source_path": "depends_on[0].producer_field",
+                  "observed_value": "Books[].book_title",
+                  "evidence_type": "specification_value"
+                }
+              ]
+            }
+          }
+        ],
+        "endpoint_id": "GET /books/v1/{book_title}",
+        "path": "/books/v1/{book_title}",
+        "method": "GET",
+        "operation_id": "api_views.books.get_by_title",
+        "summary": "Retrieves book by title along with secret"
+      }
+    }
+  ]
+}

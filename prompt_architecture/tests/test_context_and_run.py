@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import test_prompt as runner
+import prompt_architecture.prompt as runner
 from api_context_selector import APIContextSelector
 
 IR = ROOT.parent / "web" / "ir"

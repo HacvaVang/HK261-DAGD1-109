@@ -2,6 +2,57 @@
 
 Thư mục `prompt_architecture` quản lý các thành phần dùng để xây dựng prompt phân tích bảo mật API, lưu prompt đã ghép và gửi dữ liệu OpenAPI IR tới mô hình LLM chạy local bằng Ollama.
 
+## Changelog 31/12/2026 — Đo mức giảm token với API Context Selector
+
+Bổ sung [`tokenization_count.py`](tokenization_count.py) để đo số token đầu vào cho **từng operation**, so sánh hai cách cung cấp ngữ cảnh: toàn bộ OpenAPI IR và ngữ cảnh được chọn bằng [`api_context_selector.py`](api_context_selector.py). Script lưu kết quả ngay sau mỗi operation vào `tokenization_count_<filename>.json`, kèm tổng token và phần trăm giảm của từng đặc tả.
+
+### Cách sử dụng
+
+Chạy từ thư mục gốc của repository, trong môi trường Python đã kích hoạt:
+
+```powershell
+python -m pip install transformers
+
+# Đo riêng một đặc tả
+python prompt_architecture/tokenization_count.py --ir prompt_architecture/openapi_ir/crapi.json
+python prompt_architecture/tokenization_count.py --ir prompt_architecture/openapi_ir/vampi.json
+python prompt_architecture/tokenization_count.py --ir prompt_architecture/openapi_ir/restaurant.json
+
+# Đo toàn bộ đặc tả trong openapi_ir/
+python prompt_architecture/tokenization_count.py
+
+# Chọn thư mục lưu báo cáo
+python prompt_architecture/tokenization_count.py --output prompt_architecture/output/tokenization
+```
+
+Mặc định, báo cáo được lưu trong `prompt_architecture/`, ví dụ `tokenization_count_crapi.json`, `tokenization_count_vampi.json` và `tokenization_count_restaurant.json`. Hai tham số tùy chọn là `--ir` (file hoặc thư mục IR) và `--output` (thư mục đầu ra). Các thiết lập còn lại nằm trong mã nguồn: `MODEL`, `SYSTEM_PROMPT_FILE`, `LOCAL_FILES_ONLY`; số bước phụ thuộc dùng `DEPENDENCY_HOPS` từ selector, mặc định bằng **1**. Lần đầu cần tải tokenizer `Qwen/Qwen3-4B`; phép đo không tải trọng số mô hình và không gọi Ollama.
+
+### Phương pháp đo
+
+Mỗi operation tương ứng một yêu cầu gồm system prompt và user prompt. Hai trường hợp dùng cùng system prompt và target operation, đồng thời tái sử dụng `build_static_context()` và `build_user_prompt()` từ [`prompt.py`](prompt.py):
+
+- **Không chọn ngữ cảnh:** đưa toàn bộ endpoints, ODG (`dependency_stats`) và Resource Tree vào prompt.
+- **Có chọn ngữ cảnh:** giữ target operation, các operation được chọn theo quan hệ phụ thuộc và tài nguyên, cùng ODG và Resource Tree đã lọc tương ứng.
+
+Đếm bằng `AutoTokenizer` của **Qwen/Qwen3-4B**, với `tokenize=True`, `return_dict=False`, `add_generation_prompt=True`, `truncation=False`, `enable_thinking=True`. Số đếm bao gồm toàn bộ system prompt, user prompt và phần chat template mở đầu phản hồi; không bao gồm token đầu ra. `return_dict=False` bảo đảm `len()` đếm danh sách token thay vì số trường của `BatchEncoding`.
+
+Kết quả dưới đây lấy từ nhật ký đo ngày **31/12/2026** được cung cấp, sử dụng system prompt [`v5_20261215_010826.md`](assembled/v5_20261215_010826.md) và đường dẫn IR tương đối như các lệnh trên. Do đường dẫn nguồn cũng nằm trong user prompt, cách viết đường dẫn có thể làm số đếm thay đổi nhẹ khi chạy lại.
+
+### Kết quả đo
+
+Đơn vị của các cột trung bình là **token/yêu cầu**, mỗi yêu cầu phân tích một operation. Dấu phẩy phân tách hàng nghìn; dấu chấm phân tách phần thập phân.
+
+| Đặc tả | Số operation | Trung bình không chọn ngữ cảnh | Trung bình có chọn ngữ cảnh | Trung bình token tiết kiệm | Tỷ lệ giảm |
+|---|---:|---:|---:|---:|---:|
+| crAPI | 44 | 63,901.34 | 17,641.89 | 46,259.45 | 72.39% |
+| VAmPI | 14 | 23,125.50 | 16,284.64 | 6,840.86 | 29.58% |
+| Restaurant | 21 | 33,012.71 | 14,616.14 | 18,396.57 | 55.73% |
+| **Toàn bộ** | **79** | **48,464.34** | **16,597.05** | **31,867.29** | **65.75%** |
+
+Cách tính: `token trung bình = tổng token / số operation`; `tỷ lệ giảm = (tổng token không chọn − tổng token có chọn) / tổng token không chọn × 100%`. Dòng toàn bộ tính trên 79 yêu cầu, không lấy trung bình cộng tỷ lệ giảm của ba đặc tả.
+
+Tổng token đầu vào giảm từ **3,828,683** xuống **1,311,167**, tiết kiệm **2,517,516 token**. Phép đo này đánh giá lượng token đầu vào; chưa đo tác động đến độ chính xác phát hiện lỗ hổng hoặc thời gian suy luận.
+
 Luồng sử dụng chính:
 
 ```text
