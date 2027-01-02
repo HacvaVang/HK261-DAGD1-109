@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 # Experiment configuration: edit here, no command-line arguments.
-IR_FILE = Path(__file__).with_name('response_1796387236965.json')
+IR_FILE = Path(__file__).parent / 'openapi_ir' / 'vampi.json'
 OUTPUT_FILE = Path(__file__).with_name('selected_context.json')
 TARGET_ENDPOINT = 'GET /books/v1/{book_title}'
 DEPENDENCY_HOPS = 1  # Maximum graph distance in each direction.

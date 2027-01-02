@@ -36,7 +36,7 @@ Ví dụ sử dụng IR gốc, kết quả phân tích ngữ nghĩa hiện có v
 
 ```powershell
 python -B -m scenarization `
-  --ir ../prompt_architecture/response_1796387236965.json `
+  --ir ../prompt_architecture/openapi_ir/vampi.json `
   --semantic ../prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json `
   --actors fixtures/actors.logical.json `
   --out fixtures/vampi_mvp.generated.json
@@ -45,7 +45,7 @@ python -B -m scenarization `
 Hoặc chạy bằng đường dẫn tương đối ngắn gọn hơn:
 
 ```powershell
-python -B -m scenarization --ir ../prompt_architecture/response_1796387236965.json --semantic ../prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json --actors fixtures/actors.logical.json --out fixtures/vampi_mvp.generated.json
+python -B -m scenarization --ir ../prompt_architecture/openapi_ir/vampi.json --semantic ../prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json --actors fixtures/actors.logical.json --out fixtures/vampi_mvp.generated.json
 ```
 
 Có thể thay các tham số `--ir`, `--semantic` và `--out` bằng tệp của thí nghiệm khác.

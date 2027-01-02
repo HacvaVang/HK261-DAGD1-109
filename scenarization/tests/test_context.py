@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.fixture
 def context():
     return load_context(
-        ROOT / "prompt_architecture/response_1796387236965.json",
+        ROOT / "prompt_architecture/openapi_ir/vampi.json",
         ROOT / "prompt_architecture/output/qwen3_4b_vAmPI/result_20261215_011352.json",
     )
 
